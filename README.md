@@ -13,6 +13,7 @@ Static HTML/CSS/JS online lab workbook (no backend required). Saves student prog
 8. `lab8.html` — หม้อแปลงไฟฟ้า (Transformer)
 9. `lab9.html` — ระบบไฟฟ้ากระแสสลับ 3 เฟส (Wye / Delta / Neutral)
 10. `lab10.html` — การควบคุมทิศทางการหมุนมอเตอร์เหนี่ยวนำ 3 เฟส (CADe_SIMU Style)
+11. `lab11.html` — การสตาร์ทมอเตอร์เหนี่ยวนำ 3 เฟสแบบ Star–Delta (Y–Δ Starter)
 
 ## Moodle Integration
 Deploy via **GitHub Pages** (`Settings → Pages → Branch: main / root`), then embed in Moodle as a **URL Resource** or inside a Page/Label using an `<iframe>`.

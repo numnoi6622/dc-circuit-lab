@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 11: การสตาร์ทมอเตอร์ 3 เฟสแบบ Star–Delta (CADe_SIMU Style) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cade-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:14px; }
+    .cade-panel { background:#ffffff; border:2px solid #cbd5e1; border-radius:12px; overflow:hidden; }
+    .cade-head { background:#0f172a; color:#f8fafc; padding:8px 14px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .cade-panel svg { width:100%; height:auto; display:block; background:#f8fafc; }
+    .op-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; background:#0f172a; border-radius:12px; padding:12px 16px; margin-bottom:12px; }
+    .pb { border:none; border-radius:9px; padding:10px 16px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+    .pb:active { transform:translateY(2px); }
+    .pb-cb { background:#475569; } .pb-cb.on { background:#0284c7; }
+    .pb-stop { background:#dc2626; } .pb-start { background:#16a34a; }
+    .pb-trip { background:#991b1b; } .pb-rst { background:#0f766e; }
+    .lamp-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .pilot { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#e2e8f0; font-family:var(--font-mono); }
+    .bulb { width:13px; height:13px; border-radius:999px; background:#334155; border:1px solid #64748b; }
+    .bulb.y.on { background:#facc15; box-shadow:0 0 12px #facc15; }
+    .bulb.d.on { background:#22c55e; box-shadow:0 0 12px #22c55e; }
+    .bulb.err.on { background:#ef4444; box-shadow:0 0 12px #ef4444; }
+    .status-banner { text-align:center; font-size:13px; font-weight:700; min-height:22px; margin-bottom:10px; color:#0369a1; }
+    @media (max-width:980px){ .cade-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 11</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-sim"><span class="nav-dot" id="dot-sim">2</span>จำลองสตาร์ท Star–Delta</a></li>
+          <li><a href="#sec-table"><span class="nav-dot" id="dot-table">3</span>ตารางบันทึกเหตุการณ์</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">4</span>คำถามและสรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 11/11</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • Simulation ครบชุด</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+          <li class="lab-item active"><a href="lab11.html" class="lab-link"><span class="lab-num">11</span><div><strong>สตาร์ทมอเตอร์ Star–Delta (Y–Δ)</strong><small>พร้อมใช้งาน • Timer Auto Switch</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">Motor Control Simulator • Star–Delta Starter</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 11</span>
+            <strong>การสตาร์ทมอเตอร์ 3 เฟสแบบ Star–Delta (Y–Δ)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 11: การสตาร์ทมอเตอร์เหนี่ยวนำ 3 เฟสแบบ Star–Delta (Y–Δ)</h2>
+          <p>แบบจำลองคล้าย CADe_SIMU — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 11 • CADe_SIMU STYLE STAR–DELTA STARTER</div>
+            <h2>การสตาร์ทมอเตอร์ 3 เฟสแบบ Star–Delta (ลดกระแสขณะเริ่มเดิน)</h2>
+            <p>
+              จำลองการทำงานของ <strong>KM1 (Main)</strong>, <strong>KM2 (Star / Y)</strong>, <strong>KM3 (Delta / Δ)</strong>
+              และ <strong>ไทเมอร์ KT1</strong> ที่สลับจากโหมด Y เป็น Δ อัตโนมัติ พร้อมแสดงกราฟ/ค่ากระแสสตาร์ทที่ลดลงเหลือ <strong>1/3 เท่า</strong>
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">โหมดมอเตอร์</span><strong id="statMode">STOP</strong></div>
+            <div class="stat-pill"><span class="stat-label">ตัวจับเวลา KT1</span><strong id="statTimer">0.0 / 5.0 s</strong></div>
+            <div class="stat-pill"><span class="stat-label">กระแสขณะนี้</span><strong id="statCurr">0.0 A</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0 -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–10</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1 -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และหลักการสตาร์ทแบบ Star–Delta (Y–Δ)</h3><p>ใช้กับมอเตอร์ขนาดกลาง–ใหญ่เพื่อลดกระแสกระชากขณะเริ่มหมุน</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>เข้าใจลำดับการทำงานของคอนแทคเตอร์ <strong>KM1 (Main)</strong>, <strong>KM2 (Star)</strong>, <strong>KM3 (Delta)</strong> และไทเมอร์ <strong>KT1</strong></li>
+                <li>เข้าใจว่าเหตุใดการสตาร์ทแบบ Y จึงลดกระแสและแรงบิดเริ่มต้นเหลือ <strong>1/3 (33.3%)</strong> ของแบบ Δ</li>
+                <li>เข้าใจความสำคัญของ <strong>Electrical Interlock (21–22 NC)</strong> ระหว่าง KM2 กับ KM3</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ (เปรียบเทียบ Y vs Δ)</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">V<sub>P(Y)</sub> = V<sub>L</sub> / √3</span><small>220 V ต่อขดลวด</small></div>
+                <div class="formula-card"><span class="formula-eq">I<sub>start(Y)</sub> = ⅓ I<sub>start(Δ)</sub></span><small>ลดกระแสสตาร์ท 66.7%</small></div>
+                <div class="formula-card"><span class="formula-eq">T<sub>start(Y)</sub> = ⅓ T<sub>start(Δ)</sub></span><small>แรงบิดสตาร์ทลดลงเหลือ 1/3</small></div>
+                <div class="formula-card"><span class="formula-eq">KM2 ⊥ KM3</span><small>ห้ามต่อพร้อมกันเด็ดขาด</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Simulator -->
+        <section class="card sim-card" id="sec-sim">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>ห้องจำลองสตาร์ทมอเตอร์ Star–Delta (Y–Δ Starter)</h3>
+                <p>ตั้งเวลาหน่วงไทเมอร์ <strong>KT1</strong> แล้วกด <strong>Q1 ON → S1 START</strong> เพื่อดูการสลับ Y → Δ อัตโนมัติ</p>
+              </div>
+              <div class="sim-toolbar-group no-print">
+                <span>ตั้งเวลา KT1:</span>
+                <input type="number" id="timerSet" value="5" min="2" max="15" step="1" style="width:62px;">
+                <span>วินาที</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลอง (Simulation: Star–Delta Starter)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กด <strong>Q1 (ON)</strong> จากนั้นกด <strong>S1 (START)</strong> — สังเกต KM1 + KM2 (Star) ทำงานและกระแสสตาร์ทลดลง</span></label></li>
+              <li><label><input type="checkbox"><span>2. รอจนไทเมอร์ <strong>KT1</strong> นับครบเวลา — สังเกตการสลับจาก <strong>KM2 (Y) → KM3 (Δ)</strong> อัตโนมัติ</span></label></li>
+              <li><label><input type="checkbox"><span>3. กด <strong>TEST TRIP (FR1)</strong> เพื่อทดสอบการตัดวงจรป้องกันโอเวอร์โหลด แล้วกด <strong>RESET FR1</strong></span></label></li>
+            </ul>
+          </div>
+
+          <div class="op-bar no-print">
+            <button type="button" class="pb pb-cb" id="btnCB">Q1: OFF</button>
+            <button type="button" class="pb pb-stop" id="btnS0">S0 STOP</button>
+            <button type="button" class="pb pb-start" id="btnS1">S1 START (Y→Δ)</button>
+            <button type="button" class="pb pb-trip" id="btnTrip">⚡ TEST TRIP (FR1)</button>
+            <button type="button" class="pb pb-rst" id="btnResetFR">↻ RESET FR1</button>
+            <div class="lamp-row">
+              <span class="pilot"><span class="bulb y" id="bulbY"></span>H1:STAR</span>
+              <span class="pilot"><span class="bulb d" id="bulbD"></span>H2:DELTA</span>
+              <span class="pilot"><span class="bulb err" id="bulbErr"></span>H3:TRIP</span>
+            </div>
+          </div>
+          <div class="status-banner" id="statusBanner">กด Q1 เพื่อเริ่มจ่ายไฟเข้าวงจร</div>
+
+          <div class="cade-grid">
+            <!-- Motor & Contactors Visual -->
+            <div class="cade-panel">
+              <div class="cade-head"><span>วงจรกำลัง (Power — 380V 3~ / 6 ขั้ว U1–V1–W1, U2–V2–W2)</span><span id="pwrTag">OFF</span></div>
+              <svg viewBox="0 0 420 340" aria-label="วงจรกำลัง Star-Delta">
+                <defs><pattern id="sg" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.6"/></pattern></defs>
+                <rect width="420" height="340" fill="url(#sg)"/>
+                <text x="14" y="24" font-size="10.5" font-weight="700" fill="#0f172a">สถานะคอนแทคเตอร์:</text>
+                <!-- Contactor status boxes -->
+                <rect id="boxKM1" x="14" y="34" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                <text x="59" y="54" text-anchor="middle" font-size="11.5" font-weight="700">KM1 Main</text>
+                <text id="txtKM1" x="59" y="70" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">OFF</text>
+
+                <rect id="boxKM2" x="116" y="34" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#ca8a04" stroke-width="2"/>
+                <text x="161" y="54" text-anchor="middle" font-size="11.5" font-weight="700">KM2 Star</text>
+                <text id="txtKM2" x="161" y="70" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">OFF</text>
+
+                <rect id="boxKM3" x="218" y="34" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#16a34a" stroke-width="2"/>
+                <text x="263" y="54" text-anchor="middle" font-size="11.5" font-weight="700">KM3 Delta</text>
+                <text id="txtKM3" x="263" y="70" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">OFF</text>
+
+                <rect id="boxKT1" x="320" y="34" width="86" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <text x="363" y="54" text-anchor="middle" font-size="11.5" font-weight="700">KT1 Timer</text>
+                <text id="txtKT1" x="363" y="70" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">0.0 s</text>
+
+                <!-- Winding connection diagram (switches Y <-> Delta) -->
+                <g id="windingDiagram" transform="translate(0, 20)"></g>
+
+                <!-- Spinning Motor -->
+                <circle cx="110" cy="245" r="54" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+                <circle cx="110" cy="245" r="41" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <g id="sdRotor" transform="translate(110,245) rotate(0)">
+                  <line x1="-29" y1="0" x2="29" y2="0" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+                  <line x1="0" y1="-29" x2="0" y2="29" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle r="8" fill="#facc15"/>
+                </g>
+                <text id="sdMotorLbl" x="110" y="320" text-anchor="middle" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">M 3~ : STOP</text>
+              </svg>
+            </div>
+
+            <!-- Current Comparison Chart -->
+            <div class="cade-panel">
+              <div class="cade-head"><span>กราฟกระแสสตาร์ท: DOL (Δ) เทียบกับ Star–Delta (Y→Δ)</span><span id="currTag">0.0 A</span></div>
+              <div style="padding:12px;">
+                <canvas id="sdCurrCanvas" width="460" height="260" style="width:100%;height:auto;display:block;"></canvas>
+                <div class="meter-strip three-meters" style="margin-top:10px;">
+                  <div class="meter-box amber"><span class="m-label">I<sub>start</sub> แบบ Y (33%)</span><strong class="m-val">20.0 A</strong></div>
+                  <div class="meter-box blue"><span class="m-label">I<sub>start</sub> แบบ Δ (DOL)</span><strong class="m-val">60.0 A</strong></div>
+                  <div class="meter-box teal"><span class="m-label">I<sub>rated</sub> ปกติ</span><strong class="m-val">10.0 A</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Auto-log Table -->
+        <section class="card" id="sec-table">
+          <div class="card-header">
+            <div class="section-num">3</div>
+            <div class="header-flex">
+              <div><h3>ตารางบันทึกลำดับการทำงาน (Auto-log)</h3><p>บันทึกทุกจังหวะการเปลี่ยนสถานะ Y → Δ และ Overload Trip อัตโนมัติ</p></div>
+              <button type="button" class="btn btn-ghost btn-sm no-print" id="btnClearLog">ล้างตาราง</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>ลำดับ</th><th>เหตุการณ์</th><th>KM1</th><th>KM2 (Y)</th><th>KM3 (Δ)</th><th>KT1 (s)</th><th>กระแส (A)</th></tr></thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Quiz -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">4</div>
+            <div><h3>คำถามท้ายการทดลองและสรุปผล</h3><p>ตรวจสอบความเข้าใจการสตาร์ทมอเตอร์แบบ Star–Delta</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> การสตาร์ทแบบ Star (Y) ช่วยลดกระแสเริ่มต้นลงเหลือประมาณกี่เปอร์เซ็นต์ของการสตาร์ทตรงแบบ Delta (Δ)?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q1" value="33" data-save="q1"> ประมาณ 33.3% (1/3 เท่า)</label>
+                <label><input type="radio" name="q1" value="50" data-save="q1"> ประมาณ 50% (1/2 เท่า)</label>
+                <label><input type="radio" name="q1" value="100" data-save="q1"> เท่าเดิม (100%)</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 11 (Star–Delta Starter)</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปขั้นตอนการสลับ Y → Δ และเหตุผลที่ต้องมี Interlock ระหว่าง KM2 กับ KM3..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz" style="margin-top:10px;">ตรวจคำตอบ</button>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 11: การสตาร์ทมอเตอร์ 3 เฟสแบบ Star–Delta (Y–Δ)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab11.js"></script>
+  <script src="moodle-submit.js"></script>
+</body>
+</html>

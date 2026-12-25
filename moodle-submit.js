@@ -12,6 +12,7 @@
     'lab8.html':  { title: 'ใบงานที่ 8: หม้อแปลงไฟฟ้า (Transformer)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11846' },
     'lab9.html':  { title: 'ใบงานที่ 9: ระบบไฟฟ้ากระแสสลับ 3 เฟส (Wye / Delta)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11847' },
     'lab10.html': { title: 'ใบงานที่ 10: การควบคุมทิศทางการหมุนมอเตอร์เหนี่ยวนำ 3 เฟส', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11848' },
+    'lab11.html': { title: 'ใบงานที่ 11: การสตาร์ทมอเตอร์ 3 เฟสแบบ Star–Delta (Y–Δ)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11850' },
   };
 
   const pageName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
