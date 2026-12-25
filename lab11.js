@@ -198,12 +198,108 @@
     }
 
     drawCurrChart();
+    renderControlSvg();
 
     const tbody = document.getElementById('logTableBody');
     if (!state.logs.length) tbody.innerHTML = `<tr class="empty-row"><td colspan="7">ยังไม่มีเหตุการณ์ — กด Q1 ON แล้วกด S1 START</td></tr>`;
     else tbody.innerHTML = state.logs.map((l, i) => `
       <tr><td>${i + 1}</td><td style="text-align:left;font-weight:600;">${l.action}</td><td>${l.km1}</td><td>${l.km2}</td><td>${l.km3}</td><td style="font-family:var(--font-mono);">${l.t}</td><td style="font-family:var(--font-mono);font-weight:700;">${l.amps} A</td></tr>
     `).join('');
+  }
+
+  function renderControlSvg() {
+    const g = document.getElementById('sdCtlDynamic');
+    if (!g) return;
+    const live = state.cbOn;
+    const afterFR = live && state.mode !== 'TRIP';
+    const km1 = afterFR && (state.mode === 'STAR' || state.mode === 'DELTA');
+    const km2 = afterFR && state.mode === 'STAR';
+    const km3 = afterFR && state.mode === 'DELTA';
+    const trip = live && state.mode === 'TRIP';
+
+    const tag = document.getElementById('ctlTag');
+    if (tag) tag.textContent = trip ? 'OVERLOAD TRIP' : km2 ? 'STAR (Y) STARTING' : km3 ? 'DELTA (Δ) RUNNING' : live ? 'READY' : 'OFF';
+
+    const wCol = (on) => (on ? '#dc2626' : '#94a3b8');
+    const cBox = (x, y, w, h, lbl, active, strokeCol, fillOn) => `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${active ? fillOn : '#ffffff'}" stroke="${strokeCol}" stroke-width="2"/>
+      <text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${lbl}</text>
+    `;
+    const coil = (x, y, lbl, sub, active, bgOn, strokeCol) => `
+      <rect x="${x - 30}" y="${y}" width="60" height="42" rx="7" fill="${active ? bgOn : '#e2e8f0'}" stroke="${strokeCol}" stroke-width="2.5"/>
+      <text x="${x}" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${active ? '#ffffff' : '#0f172a'}">${lbl}</text>
+      <text x="${x}" y="${y + 34}" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="${active ? '#fef9c3' : '#475569'}">${sub}</text>
+    `;
+
+    g.innerHTML = `
+      <!-- Feed down through FR1 (95-96 NC) & S0 (STOP NC) -->
+      <line x1="95" y1="26" x2="95" y2="52" stroke="${wCol(live)}" stroke-width="3"/>
+      <line x1="95" y1="84" x2="${state.mode === 'TRIP' ? 80 : 95}" y2="52" stroke="${state.mode === 'TRIP' ? '#dc2626' : '#15803d'}" stroke-width="3.5"/>
+      <text x="110" y="71" font-size="10.5" font-weight="700" fill="#991b1b">FR1 (95-96 NC)</text>
+
+      <line x1="95" y1="84" x2="95" y2="108" stroke="${wCol(afterFR)}" stroke-width="3"/>
+      <line x1="95" y1="138" x2="95" y2="108" stroke="#15803d" stroke-width="3.5"/>
+      <text x="110" y="126" font-size="10.5" font-weight="700" fill="#b91c1c">S0 STOP (NC)</text>
+
+      <!-- Main Horizontal Control Bus -->
+      <line x1="95" y1="138" x2="585" y2="138" stroke="${wCol(afterFR)}" stroke-width="3"/>
+
+      <!-- Rung 1: S1 START || KM1 (13-14) -> KM1 Coil -->
+      <line x1="95" y1="138" x2="95" y2="176" stroke="${wCol(afterFR)}" stroke-width="3"/>
+      ${cBox(66, 176, 58, 28, 'S1 NO', km1, '#16a34a', '#dcfce7')}
+      <path d="M 95 156 L 175 156 L 175 176 M 175 204 L 175 224 L 95 224" fill="none" stroke="${wCol(km1)}" stroke-width="2.5"/>
+      ${cBox(142, 176, 66, 28, 'KM1 13-14', km1, '#16a34a', '#dcfce7')}
+      <line x1="95" y1="204" x2="95" y2="290" stroke="${wCol(km1)}" stroke-width="3"/>
+      ${coil(95, 290, 'KM1', 'Main', km1, '#16a34a', '#15803d')}
+      <line x1="95" y1="332" x2="95" y2="358" stroke="${wCol(km1)}" stroke-width="3"/>
+
+      <!-- Rung 2: KT1 Timer Coil (parallel with KM1) -->
+      <line x1="255" y1="138" x2="255" y2="176" stroke="${wCol(afterFR)}" stroke-width="2.5"/>
+      ${cBox(222, 176, 66, 28, 'KM1 23-24', km1, '#0284c7', '#e0f2fe')}
+      <line x1="255" y1="204" x2="255" y2="290" stroke="${wCol(km1)}" stroke-width="3"/>
+      ${coil(255, 290, 'KT1', `${Math.min(state.elapsed, state.timerSet).toFixed(1)}s/${state.timerSet}s`, km1, '#0284c7', '#0369a1')}
+      <line x1="255" y1="332" x2="255" y2="358" stroke="${wCol(km1)}" stroke-width="3"/>
+
+      <!-- Rung 3: Star Contactor KM2 (KT1 55-56 NC -> KM3 21-22 NC -> KM2 Coil + H1) -->
+      <line x1="415" y1="138" x2="415" y2="164" stroke="${wCol(afterFR)}" stroke-width="2.5"/>
+      ${cBox(382, 164, 66, 26, 'KM1 23-24', km1, '#ca8a04', '#fef9c3')}
+      <line x1="415" y1="190" x2="415" y2="206" stroke="${wCol(km1)}" stroke-width="2.5"/>
+      ${cBox(380, 206, 70, 26, 'KT1 55-56', km2, '#0284c7', '#fef08a')}
+      <line x1="415" y1="232" x2="415" y2="248" stroke="${wCol(km2)}" stroke-width="2.5"/>
+      ${cBox(380, 248, 70, 26, 'KM3 21-22', km2, '#16a34a', '#fef08a')}
+      <line x1="415" y1="274" x2="415" y2="290" stroke="${wCol(km2)}" stroke-width="3"/>
+      ${coil(415, 290, 'KM2', 'Star (Y)', km2, '#ca8a04', '#854d0e')}
+      <line x1="415" y1="332" x2="415" y2="358" stroke="${wCol(km2)}" stroke-width="3"/>
+      <!-- H1 Star Lamp -->
+      <path d="M 415 282 L 478 282 L 478 296" fill="none" stroke="${wCol(km2)}" stroke-width="2"/>
+      <circle cx="478" cy="312" r="15" fill="${km2 ? '#facc15' : '#e2e8f0'}" stroke="#a16207" stroke-width="2"/>
+      <text x="478" y="316" text-anchor="middle" font-size="9.5" font-weight="700">H1</text>
+      <line x1="478" y1="327" x2="478" y2="358" stroke="${wCol(km2)}" stroke-width="2"/>
+
+      <!-- Rung 4: Delta Contactor KM3 (KT1 67-68 NO -> KM2 21-22 NC -> KM3 Coil + H2) -->
+      <line x1="585" y1="138" x2="585" y2="164" stroke="${wCol(afterFR)}" stroke-width="2.5"/>
+      ${cBox(552, 164, 66, 26, 'KM1 23-24', km1, '#16a34a', '#dcfce7')}
+      <line x1="585" y1="190" x2="585" y2="206" stroke="${wCol(km1)}" stroke-width="2.5"/>
+      ${cBox(550, 206, 70, 26, 'KT1 67-68', km3, '#0284c7', '#bbf7d0')}
+      <line x1="585" y1="232" x2="585" y2="248" stroke="${wCol(km3)}" stroke-width="2.5"/>
+      ${cBox(550, 248, 70, 26, 'KM2 21-22', km3, '#ca8a04', '#bbf7d0')}
+      <line x1="585" y1="274" x2="585" y2="290" stroke="${wCol(km3)}" stroke-width="3"/>
+      ${coil(585, 290, 'KM3', 'Delta (Δ)', km3, '#16a34a', '#15803d')}
+      <line x1="585" y1="332" x2="585" y2="358" stroke="${wCol(km3)}" stroke-width="3"/>
+      <!-- H2 Delta Lamp -->
+      <path d="M 585 282 L 648 282 L 648 296" fill="none" stroke="${wCol(km3)}" stroke-width="2"/>
+      <circle cx="648" cy="312" r="15" fill="${km3 ? '#22c55e' : '#e2e8f0'}" stroke="#15803d" stroke-width="2"/>
+      <text x="648" y="316" text-anchor="middle" font-size="9.5" font-weight="700" fill="${km3 ? '#fff' : '#0f172a'}">H2</text>
+      <line x1="648" y1="327" x2="648" y2="358" stroke="${wCol(km3)}" stroke-width="2"/>
+
+      <!-- Rung 5: Overload Fault Lamp H3 (FR1 97-98 NO) -->
+      <line x1="748" y1="26" x2="748" y2="112" stroke="${wCol(live)}" stroke-width="2.5"/>
+      ${cBox(714, 112, 68, 28, 'FR1 97-98', trip, '#dc2626', '#fee2e2')}
+      <line x1="748" y1="140" x2="748" y2="296" stroke="${wCol(trip)}" stroke-width="2.5"/>
+      <circle cx="748" cy="312" r="16" fill="${trip ? '#ef4444' : '#e2e8f0'}" stroke="#991b1b" stroke-width="2"/>
+      <text x="748" y="316" text-anchor="middle" font-size="10" font-weight="700" fill="${trip ? '#fff' : '#0f172a'}">H3</text>
+      <line x1="748" y1="328" x2="748" y2="358" stroke="${wCol(trip)}" stroke-width="2.5"/>
+    `;
   }
 
   function updateProgress() {
