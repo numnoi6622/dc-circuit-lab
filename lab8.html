@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 8: หม้อแปลงไฟฟ้า (Transformer) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 8</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-ratio"><span class="nav-dot" id="dot-ratio">2</span>การทดลอง 1: อัตราส่วนหม้อแปลง</a></li>
+          <li><a href="#sec-polarity"><span class="nav-dot" id="dot-pol">3</span>การทดลอง 2: หาขั้ว (Polarity)</a></li>
+          <li><a href="#sec-load"><span class="nav-dot" id="dot-load">4</span>การทดลอง 3: โหลด &amp; ประสิทธิภาพ</a></li>
+          <li><a href="#sec-auto"><span class="nav-dot">5</span>การทดลอง 4: ออโต้ทรานส์ฟอร์เมอร์</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">6</span>คำถามและสรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item active"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">อ้างอิง: LAB 9 Tr_sim2 (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 08</span>
+            <strong>หม้อแปลงไฟฟ้า (Transformer)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 8: หม้อแปลงไฟฟ้า (Transformer)</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 9 Tr_sim2 — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 8 • อ้างอิง LAB 9 Tr_sim2 (Fundamental of Electrical)</div>
+            <h2>หม้อแปลงไฟฟ้า (Transformer Lab)</h2>
+            <p>
+              ทดลองหาอัตราส่วนการแปลง (<code>a = N₁/N₂</code>), ทดสอบขั้วแบบหักล้าง/เสริม (<code>Subtractive / Additive</code>),
+              ทดสอบโหลด–ไม่มีโหลด–ลัดวงจรพร้อมกราฟความสูญเสีย และศึกษาหม้อแปลงออโต้ (<code>Auto-Transformer</code>)
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">อัตราส่วน a</span><strong id="statRatio">2.00</strong></div>
+            <div class="stat-pill"><span class="stat-label">ตารางโหลด (4)</span><strong id="statLoadRows">0 / 6 แถว</strong></div>
+            <div class="stat-pill"><span class="stat-label">ประสิทธิภาพ η</span><strong id="statEff">—</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–7</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Objectives & Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และทฤษฎีหม้อแปลงไฟฟ้า</h3><p>อ้างอิงคู่มือปฏิบัติการ LAB 9 Tr_sim2</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>ศึกษาหลักการทำงานและอัตราส่วนการแปลงของหม้อแปลงไฟฟ้า</li>
+                <li>ทดสอบการหาขั้วหม้อแปลง (Subtractive &amp; Additive Polarity)</li>
+                <li>หาค่าความสูญเสีย (<code>W₁ − W₂</code>) และประสิทธิภาพ (<code>η</code>) ที่โหลดต่าง ๆ</li>
+                <li>เข้าใจการทำงานและการไหลของกระแสในหม้อแปลงออโต้ (Auto-Transformer)</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">a = N₁/N₂ = V₁/V₂</span><small>อัตราส่วนการแปลง</small></div>
+                <div class="formula-card"><span class="formula-eq">I₁ / I₂ = N₂ / N₁</span><small>กระแสแปรผกผันรอบขด</small></div>
+                <div class="formula-card"><span class="formula-eq">P<sub>loss</sub> = W₁ − W₂</span><small>ความสูญเสียในหม้อแปลง</small></div>
+                <div class="formula-card"><span class="formula-eq">η = (W₂/W₁)×100%</span><small>ประสิทธิภาพ (%)</small></div>
+              </div>
+              <p class="formula-note">
+                <code>a &gt; 1</code> = Step-down (แปลงลง) | <code>a &lt; 1</code> = Step-up (แปลงขึ้น)
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 1 Turn Ratio Test -->
+        <section class="card sim-card" id="sec-ratio">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 1: หาอัตราส่วนหม้อแปลง (Turn Ratio Test)</h3>
+                <p>ปรับแรงดัน Variac (<code>25% / 50% / 75% / 100%</code>) และจำนวนรอบ <strong>N₁, N₂</strong> บนผังวงจรโดยตรง</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="btnRecordRatio">＋ บันทึกค่าลงตารางที่ 1</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 1 (Simulation: Turn Ratio)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กำหนดรอบขดลวดปฐมภูมิ <strong>N₁</strong> และทุติยภูมิ <strong>N₂</strong> บนวงจร (ค่าเริ่มต้น 400 : 200 รอบ)</span></label></li>
+              <li><label><input type="checkbox"><span>2. กดปรับ Variac ที่ <strong>25%, 50%, 75%</strong> และ <strong>100%</strong> แล้วกดบันทึกลงตารางที่ 1 เปรียบเทียบอัตราส่วน a = V₁/V₂</span></label></li>
+            </ul>
+          </div>
+
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 220" aria-label="วงจรทดสอบอัตราส่วนหม้อแปลง">
+              <defs>
+                <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/></pattern>
+                <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748b"/><stop offset="50%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+                <linearGradient id="copperGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+                <linearGradient id="meterBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient>
+              </defs>
+              <rect width="760" height="220" fill="url(#g1)"/>
+              <!-- Variac Lab Box -->
+              <rect x="26" y="42" width="154" height="134" rx="14" fill="url(#meterBg)" stroke="#475569" stroke-width="2.5"/>
+              <text x="103" y="64" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700">VARIAC 0–240 V</text>
+              <circle cx="103" cy="148" r="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <line x1="103" y1="148" x2="112" y2="139" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              <text x="103" y="170" text-anchor="middle" fill="#94a3b8" font-size="9.5">50 Hz AC</text>
+              <!-- Primary Wires -->
+              <path d="M 180 74 L 278 74 M 180 146 L 278 146" stroke="#dc2626" stroke-width="4"/>
+              <line x1="180" y1="146" x2="278" y2="146" stroke="#0f172a" stroke-width="4"/>
+              <!-- Binding posts Primary -->
+              <circle cx="278" cy="74" r="6" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+              <text x="278" y="61" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="700">H₁</text>
+              <circle cx="278" cy="146" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+              <text x="278" y="166" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">H₂</text>
+
+              <!-- Transformer Base & Laminated Iron Core -->
+              <rect x="292" y="28" width="184" height="164" rx="10" fill="rgba(226,232,240,0.45)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <rect x="364" y="42" width="12" height="136" rx="2" fill="url(#coreGrad)"/>
+              <rect x="380" y="42" width="12" height="136" rx="2" fill="url(#coreGrad)"/>
+              <rect x="396" y="42" width="8" height="136" rx="2" fill="url(#coreGrad)"/>
+              <!-- Primary Helical Copper Coil -->
+              <path d="M 278 74 L 315 74 C 335 74, 335 90, 315 90 C 335 90, 335 106, 315 106 C 335 106, 335 122, 315 122 C 335 122, 335 138, 315 138 L 315 146 L 278 146"
+                fill="none" stroke="url(#copperGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="328" y="40" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">N₁ (Primary)</text>
+              <!-- Secondary Helical Copper Coil -->
+              <path d="M 488 74 L 448 74 C 428 74, 428 92, 448 92 C 428 92, 428 110, 448 110 C 428 110, 428 128, 448 128 L 448 146 L 488 146"
+                fill="none" stroke="url(#copperGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="438" y="40" text-anchor="middle" fill="#075985" font-size="11" font-weight="700">N₂ (Secondary)</text>
+              <!-- Polarity Dots -->
+              <circle cx="305" cy="63" r="5" fill="#dc2626"/>
+              <circle cx="460" cy="63" r="5" fill="#dc2626"/>
+
+              <!-- Binding posts Secondary -->
+              <circle cx="488" cy="74" r="6" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+              <text x="488" y="61" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">X₁</text>
+              <circle cx="488" cy="146" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+              <text x="488" y="166" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">X₂</text>
+
+              <!-- Secondary Wires & Digital Voltmeter -->
+              <line x1="488" y1="74" x2="578" y2="74" stroke="#0284c7" stroke-width="4"/>
+              <line x1="488" y1="146" x2="578" y2="146" stroke="#0f172a" stroke-width="4"/>
+              <rect x="578" y="50" width="154" height="118" rx="14" fill="url(#meterBg)" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="655" y="75" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">DIGITAL VOLTMETER</text>
+              <rect x="594" y="86" width="122" height="44" rx="8" fill="#041713" stroke="#1e293b"/>
+              <text id="trSvgV2" x="655" y="116" text-anchor="middle" fill="#38bdf8" font-size="22" font-weight="700" font-family="JetBrains Mono, monospace">110.0 V</text>
+              <text id="trSvgRatio" x="655" y="150" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">a = 2.00</text>
+            </svg>
+            <div class="ckt-node-input dark" style="left:13.6%; top:46%;"><input type="number" id="trV1" value="220" min="0" max="240" step="5"><span>V</span></div>
+            <div class="ckt-node-input" style="left:41.5%; top:84%;"><input type="number" id="trN1" value="400" min="50" step="50"><span>T</span></div>
+            <div class="ckt-node-input" style="left:59.5%; top:84%;"><input type="number" id="trN2" value="200" min="50" step="50"><span>T</span></div>
+          </div>
+
+          <div class="mini-chips no-print" style="margin-bottom:12px;">
+            <span class="quick-label">Variac:</span>
+            <button type="button" class="mini-chip" data-variac="55">25% (55V)</button>
+            <button type="button" class="mini-chip" data-variac="110">50% (110V)</button>
+            <button type="button" class="mini-chip" data-variac="165">75% (165V)</button>
+            <button type="button" class="mini-chip" data-variac="220">100% (220V)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>V₁ (V)</th><th>N₁</th><th>N₂</th><th>V₂ (V)</th><th>a = V₁ / V₂</th><th>ชนิดหม้อแปลง</th><th class="no-print" style="width:40px;"></th></tr></thead>
+              <tbody id="ratioTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 2 Polarity Test -->
+        <section class="card sim-card" id="sec-polarity">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 2: การหาขั้วของหม้อแปลง (Polarity Test)</h3>
+                <p>สลับการต่อขดลวดระหว่าง <strong>(ก) Subtractive</strong> และ <strong>(ข) Additive</strong> แล้วบันทึกที่ 25%, 50%, 75%</p>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-pol="sub">(ก) Subtractive (|V₁−V₂|)</button>
+                <button type="button" class="seg-btn" data-pol="add">(ข) Additive (V₁+V₂)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 2 (Simulation: Polarity Test)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือกแบบ <strong>(ก) Subtractive</strong> กดปุ่ม <strong>⚡ บันทึกชุด 25% / 50% / 75%</strong> สังเกตว่า V₃ = |V₁ − V₂| (ผลต่าง)</span></label></li>
+              <li><label><input type="checkbox"><span>2. สลับเป็นแบบ <strong>(ข) Additive</strong> แล้วบันทึกอีกครั้ง สังเกตว่า V₃ = V₁ + V₂ (ผลบวก)</span></label></li>
+            </ul>
+          </div>
+
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 205" aria-label="วงจรทดสอบหาขั้วหม้อแปลง Polarity Test">
+              <rect width="760" height="205" fill="url(#g1)"/>
+              <!-- AC Source V1 -->
+              <rect x="30" y="54" width="126" height="96" rx="12" fill="url(#meterBg)" stroke="#475569" stroke-width="2"/>
+              <text x="93" y="80" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700">VARIAC V₁</text>
+              <text id="polSvgV1" x="93" y="114" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace">110.0 V</text>
+              <!-- Wires to Primary -->
+              <path d="M 156 72 L 265 72" stroke="#dc2626" stroke-width="4"/>
+              <path d="M 156 134 L 265 134" stroke="#0f172a" stroke-width="4"/>
+              <!-- Transformer Coils -->
+              <rect x="336" y="42" width="12" height="122" fill="url(#coreGrad)"/>
+              <rect x="352" y="42" width="12" height="122" fill="url(#coreGrad)"/>
+              <path d="M 265 72 L 298 72 C 318 72, 318 88, 298 88 C 318 88, 318 104, 298 104 C 318 104, 318 120, 298 120 L 298 134 L 265 134"
+                fill="none" stroke="url(#copperGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 442 72 L 404 72 C 384 72, 384 90, 404 90 C 384 90, 384 108, 404 108 C 384 108, 384 126, 404 126 L 404 134 L 442 134"
+                fill="none" stroke="url(#copperGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="288" cy="58" r="5" fill="#dc2626"/>
+              <circle cx="418" cy="58" r="5" fill="#dc2626"/>
+              <text x="265" y="59" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="700">H₁</text>
+              <text x="265" y="154" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">H₂</text>
+              <text x="442" y="59" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">X₁</text>
+              <text x="442" y="154" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">X₂</text>
+              <!-- Dynamic Jumper Wire & Voltmeter V3 (updated by JS) -->
+              <g id="polSvgDynamic"></g>
+              <!-- V3 Voltmeter -->
+              <rect x="572" y="56" width="146" height="92" rx="12" fill="url(#meterBg)" stroke="#7c3aed" stroke-width="2.5"/>
+              <text x="645" y="80" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">VOLTMETER V₃</text>
+              <text id="polSvgV3" x="645" y="114" text-anchor="middle" fill="#a78bfa" font-size="20" font-weight="700" font-family="JetBrains Mono, monospace">55.0 V</text>
+              <text id="polSvgType" x="645" y="135" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">Subtractive</text>
+            </svg>
+          </div>
+          <div class="meter-strip three-meters" style="margin-bottom:12px;">
+            <div class="meter-box blue"><span class="m-label">แรงดัน V₁ (Primary)</span><strong class="m-val" id="polV1">110.0 V</strong></div>
+            <div class="meter-box teal"><span class="m-label">แรงดัน V₂ (Secondary)</span><strong class="m-val" id="polV2">55.0 V</strong></div>
+            <div class="meter-box violet"><span class="m-label" id="polV3Lbl">แรงดัน V₃ (ผลต่าง)</span><strong class="m-val" id="polV3">55.0 V</strong></div>
+          </div>
+          <div style="margin-bottom:12px;" class="no-print">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRecordPolSweep">⚡ บันทึกชุด 25% / 50% / 75% ลงตารางที่ 2–3</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>รูปแบบขั้ว</th><th>ระดับ Variac</th><th>V₁ (V)</th><th>V₂ (V)</th><th>V₃ (V)</th><th>ความสัมพันธ์</th></tr></thead>
+              <tbody id="polTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Exp 3 Load, Losses & Efficiency -->
+        <section class="card sim-card" id="sec-load">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3: ทดสอบคุณลักษณะหม้อแปลง (ตารางที่ 4 + กราฟความสูญเสีย)</h3>
+                <p>ทดสอบสภาวะ <strong>ไม่มีโหลด</strong>, <strong>เปิด 1–4 หลอด</strong> และ <strong>ลัดวงจร (I ≈ 5 A)</strong></p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="btnSimLoadAll">⚡ จำลองครบทั้ง 6 สภาวะ</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3 (Simulation: Load / SC Test)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กด <strong>⚡ จำลองครบทั้ง 6 สภาวะ</strong> (หรือคลิกเลือกทีละสภาวะ) เพื่อเติมค่า V₁, I₁, W₁, V₂, I₂, W₂ ลงตารางที่ 4</span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกต <strong>กราฟความสูญเสีย (W₁ − W₂)</strong> และจุดที่มีประสิทธิภาพสูงสุด (η %)</span></label></li>
+            </ul>
+          </div>
+
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 205" aria-label="วงจรทดสอบโหลดและลัดวงจรหม้อแปลง">
+              <rect width="760" height="205" fill="url(#g1)"/>
+              <!-- CB + Variac + W1 -->
+              <rect x="24" y="58" width="96" height="86" rx="10" fill="url(#meterBg)"/>
+              <text x="72" y="84" text-anchor="middle" fill="#94a3b8" font-size="10">CB + VARIAC</text>
+              <text x="72" y="110" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">220 V</text>
+              <rect x="148" y="48" width="76" height="36" rx="8" fill="#041713" stroke="#16a34a" stroke-width="2"/>
+              <text x="186" y="70" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">W₁ / A₁</text>
+              <path d="M 120 66 L 148 66 M 224 66 L 268 66 M 120 132 L 268 132" stroke="#334155" stroke-width="3.5"/>
+              <!-- Transformer -->
+              <rect x="316" y="44" width="11" height="114" fill="url(#coreGrad)"/>
+              <rect x="331" y="44" width="11" height="114" fill="url(#coreGrad)"/>
+              <path d="M 268 66 L 298 66 C 314 66, 314 82, 298 82 C 314 82, 314 98, 298 98 C 314 98, 314 114, 298 114 L 298 132 L 268 132" fill="none" stroke="url(#copperGrad)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 390 66 L 362 66 C 346 66, 346 84, 362 84 C 346 84, 346 102, 362 102 C 346 102, 346 120, 362 120 L 362 132 L 390 132" fill="none" stroke="url(#copperGrad)" stroke-width="6" stroke-linecap="round"/>
+              <!-- W2/A2 + 4 Lamps + SC Switch -->
+              <rect x="414" y="48" width="76" height="36" rx="8" fill="#041713" stroke="#0284c7" stroke-width="2"/>
+              <text x="452" y="70" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">W₂ / A₂</text>
+              <path d="M 390 66 L 414 66 M 490 66 L 705 66 M 390 132 L 705 132" stroke="#334155" stroke-width="3.5"/>
+              <!-- 4 Lamp Branches -->
+              <g id="trLampBank">
+                <line x1="530" y1="66" x2="530" y2="132" stroke="#64748b" stroke-width="2.5"/><circle cx="530" cy="100" r="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="530" y="104" text-anchor="middle" font-size="9" font-weight="700">L1</text>
+                <line x1="576" y1="66" x2="576" y2="132" stroke="#64748b" stroke-width="2.5"/><circle cx="576" cy="100" r="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="576" y="104" text-anchor="middle" font-size="9" font-weight="700">L2</text>
+                <line x1="622" y1="66" x2="622" y2="132" stroke="#64748b" stroke-width="2.5"/><circle cx="622" cy="100" r="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="622" y="104" text-anchor="middle" font-size="9" font-weight="700">L3</text>
+                <line x1="668" y1="66" x2="668" y2="132" stroke="#64748b" stroke-width="2.5"/><circle cx="668" cy="100" r="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="668" y="104" text-anchor="middle" font-size="9" font-weight="700">L4</text>
+                <line x1="705" y1="66" x2="705" y2="132" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,4"/>
+                <text x="705" y="152" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">SW-SC</text>
+              </g>
+              <text x="380" y="185" text-anchor="middle" fill="#475569" font-size="11">โหลดหลอดไฟ 1–4 หลอด (100 W/หลอด) และสวิตช์ลัดวงจร SW-SC</text>
+            </svg>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>สภาวะการทำงาน</th><th>V₁ (V)</th><th>I₁ (A)</th><th>W₁ (W)</th><th>V₂ (V)</th><th>I₂ (A)</th><th>W₂ (W)</th><th>W₁−W₂ (W)</th><th>η (%)</th></tr></thead>
+              <tbody id="loadTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="graph-section">
+            <div class="table-header-row">
+              <div><h4>กราฟความสูญเสียในหม้อแปลง (W₁ − W₂) และประสิทธิภาพ (η %)</h4><p class="muted-small">อัปเดตอัตโนมัติจากตารางที่ 4</p></div>
+            </div>
+            <div class="canvas-wrap"><canvas id="trLossCanvas" width="840" height="270"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Section 5: Exp 4 Auto-Transformer -->
+        <section class="card sim-card" id="sec-auto">
+          <div class="card-header">
+            <div class="section-num accent">5</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 4: หม้อแปลงออโต้ (Auto-Transformer, V₁ = 120 V)</h3>
+                <p>แสดงค่ากระแสปฐมภูมิ <strong>I₁</strong>, กระแสโหลด <strong>I₂</strong> และกระแสขดลวดร่วม <strong>I₃ = I₂ − I₁</strong></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm no-print" id="btnSimAuto">⚡ จำลองโหลด 1–4 หลอด</button>
+            </div>
+          </div>
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 190" aria-label="วงจรหม้อแปลงออโต้ Auto-Transformer">
+              <rect width="760" height="190" fill="url(#g1)"/>
+              <rect x="34" y="44" width="126" height="96" rx="12" fill="url(#meterBg)"/>
+              <text x="97" y="72" text-anchor="middle" fill="#94a3b8" font-size="10.5">VARIAC V₁</text>
+              <text x="97" y="108" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace">120 V</text>
+              <path d="M 160 60 L 315 60 M 160 128 L 620 128" stroke="#334155" stroke-width="4"/>
+              <!-- Single Tapped Winding -->
+              <rect x="348" y="34" width="14" height="122" fill="url(#coreGrad)"/>
+              <path d="M 315 60 C 338 60, 338 76, 315 76 C 338 76, 338 92, 315 92 C 338 92, 338 108, 315 108 C 338 108, 338 124, 315 124 L 315 128"
+                fill="none" stroke="url(#copperGrad)" stroke-width="6.5" stroke-linecap="round"/>
+              <circle cx="315" cy="92" r="6" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+              <text x="242" y="50" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700">I₁ →</text>
+              <text x="385" y="114" text-anchor="start" fill="#0f766e" font-size="11" font-weight="700">I₃ = I₂ − I₁ (ขดร่วม)</text>
+              <line x1="315" y1="92" x2="620" y2="92" stroke="#0284c7" stroke-width="4"/>
+              <text x="480" y="84" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">I₂ → (V₂ = 60 V)</text>
+              <rect x="572" y="86" width="96" height="48" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="620" y="115" text-anchor="middle" fill="#854d0e" font-size="11.5" font-weight="700">โหลด 1–4 หลอด</text>
+            </svg>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>โหลด</th><th>V₁ (V)</th><th>V₂ (V)</th><th>I₁ (A)</th><th>I₂ (A)</th><th>I₃ = I₂−I₁ (A)</th></tr></thead>
+              <tbody id="autoTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 6: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">6</div>
+            <div><h3>คำถามท้ายการทดลองและสรุปผล</h3><p>ตรงตามคำถามในคู่มือ LAB 9 Tr_sim2</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> ในการเลือกซื้อหม้อแปลงไฟฟ้า พิกัดสำคัญที่ควรบอกผู้ขายมีอะไรบ้าง และเพราะเหตุใด?</p>
+              <textarea id="q1" data-save="q1" rows="3" placeholder="เช่น พิกัดกำลัง (kVA), แรงดัน V₁/V₂, ความถี่ (Hz), จำนวนเฟส, % Impedance..."></textarea>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 8 (Transformer)</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปเรื่องอัตราส่วนการแปลง ขั้วหม้อแปลง ความสูญเสีย และประสิทธิภาพ..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 8: หม้อแปลงไฟฟ้า (อ้างอิง LAB 9 Tr_sim2)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab8.js"></script>
+</body>
+</html>

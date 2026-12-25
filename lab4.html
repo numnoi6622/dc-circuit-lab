@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 4: การแบ่งแรงดันไฟฟ้าและกระแสไฟฟ้า | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 4</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>ทฤษฎี Voltage / Current Divider</a></li>
+          <li><a href="#sec-vd"><span class="nav-dot" id="dot-vd">2</span>การทดลอง 4.1: แบ่งแรงดันไฟฟ้า</a></li>
+          <li><a href="#sec-loading"><span class="nav-dot" id="dot-loading">3</span>การทดลอง 4.2: Loading Effect</a></li>
+          <li><a href="#sec-cd"><span class="nav-dot" id="dot-cd">4</span>การทดลอง 4.3: แบ่งกระแสไฟฟ้า</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">5</span>คำถามท้ายการทดลอง</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item active"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • Divider Lab</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">Online Lab Workbook • ครบทั้ง 4 ใบงาน</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 04</span>
+            <strong>การแบ่งแรงดันไฟฟ้าและกระแสไฟฟ้า</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson">💾 JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 4: การแบ่งแรงดันไฟฟ้าและกระแสไฟฟ้า (Voltage &amp; Current Divider)</h2>
+          <p>ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 4 • VOLTAGE &amp; CURRENT DIVIDER LAB</div>
+            <h2>การแบ่งแรงดันไฟฟ้า (Voltage Divider) และกระแสไฟฟ้า (Current Divider)</h2>
+            <p>
+              ปรับค่า R₁, R₂ และแหล่งจ่ายเพื่อดูการแบ่งแรงดันแบบเรียลไทม์ พร้อมเปิด/ปิดโหลด <strong>R<sub>L</sub></strong>
+              เพื่อศึกษาผลของการต่อโหลด (Loading Effect) และทดลองการแบ่งกระแสในวงจรขนาน 2 สาขา
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">ตาราง 4.1 (แบ่งแรงดัน)</span><strong id="statVd">0 จุดวัด</strong></div>
+            <div class="stat-pill"><span class="stat-label">ตาราง 4.2 (Loading)</span><strong id="statLoadRows">0 จุดวัด</strong></div>
+            <div class="stat-pill"><span class="stat-label">ตาราง 4.3 (แบ่งกระแส)</span><strong id="statCd">0 จุดวัด</strong></div>
+            <div class="stat-pill"><span class="stat-label">สถานะโหลด R<sub>L</sub></span><strong id="statLoad">ไม่มีโหลด</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานอื่นในระบบ</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>ทฤษฎีกฎการแบ่งแรงดันและกระแสไฟฟ้า</h3><p>สูตรลัดที่ใช้งานบ่อยในการวิเคราะห์วงจรไฟฟ้ากระแสตรง</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>📉 กฎการแบ่งแรงดันไฟฟ้า (Voltage Divider)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">V<sub>out</sub> = V<sub>in</sub> × R₂ / (R₁ + R₂)</span>
+                <small>กรณีไม่มีโหลดต่อคร่อม</small>
+              </div>
+              <p class="muted-small">เมื่อต่อโหลด R<sub>L</sub> ขนานกับ R₂ ให้แทน R₂ ด้วย <code>R<sub>eq</sub> = R₂ ‖ R<sub>L</sub></code> แรงดัน V<sub>out</sub> จะลดลง</p>
+            </div>
+            <div class="info-box">
+              <h4>🔀 กฎการแบ่งกระแสไฟฟ้า (Current Divider)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">I₁ = I<sub>T</sub> · R₂/(R₁+R₂) &nbsp;|&nbsp; I₂ = I<sub>T</sub> · R₁/(R₁+R₂)</span>
+                <small>สังเกตว่าตัวเศษคือความต้านทานของสาขาตรงข้าม</small>
+              </div>
+              <p class="muted-small">สาขาที่มีความต้านทานน้อยกว่าจะมีกระแสไหลผ่านมากกว่าเสมอ</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 4.1 Voltage Divider -->
+        <section class="card sim-card" id="sec-vd">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 4.1: วงจรแบ่งแรงดันไฟฟ้า (Voltage Divider)</h3>
+                <p>ปรับ V<sub>in</sub>, R₁, R₂ และทดลองเปิดสวิตช์โหลด R<sub>L</sub> เพื่อสังเกตผลของการต่อโหลด</p>
+              </div>
+              <label class="toggle-row" style="margin:0;font-weight:600;">
+                <input type="checkbox" id="vdLoadChk">
+                <span>ต่อโหลด R<sub>L</sub> ขนานกับ R₂</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 4.1 (Simulation: แบ่งแรงดันไฟฟ้า)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. ตั้งค่า V<sub>in</sub> = 12 V, R₁ = 1 kΩ, R₂ = 1 kΩ โดย <strong>ยังไม่ติ๊กต่อโหลด R<sub>L</sub></strong> แล้วกดบันทึกลงตาราง 4.1</span></label></li>
+              <li><label><input type="checkbox"><span>2. ติ๊ก <strong>ต่อโหลด R<sub>L</sub> ขนานกับ R₂</strong> สังเกตแรงดัน V<sub>out</sub> ที่ตกลง (ΔV) และ % Loading Error</span></label></li>
+              <li><label><input type="checkbox"><span>3. ทดลองเปลี่ยนปุ่มลัด R<sub>L</sub> (<code>0.1× – 100× R₂</code>) แล้วบันทึกลงตาราง 4.1 เปรียบเทียบกัน</span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg viewBox="0 0 680 280" class="circuit-svg" aria-label="วงจรแบ่งแรงดันไฟฟ้า">
+                <defs>
+                  <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+                  </pattern>
+                </defs>
+                <rect width="680" height="280" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="280" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Power Supply -->
+                <g transform="translate(45, 92)">
+                  <rect width="115" height="94" rx="12" fill="#0f172a"/>
+                  <text x="57" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">แหล่งจ่าย Vin</text>
+                  <rect x="10" y="28" width="95" height="36" rx="6" fill="#020617"/>
+                  <text id="vdSvgVin" x="57" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                </g>
+
+                <!-- Wires -->
+                <path d="M 102 92 L 102 48 L 320 48 L 320 232 L 102 232 L 102 186" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Output tap -->
+                <line x1="320" y1="140" x2="540" y2="140" stroke="#0284c7" stroke-width="4"/>
+                <line x1="320" y1="232" x2="540" y2="232" stroke="#334155" stroke-width="4"/>
+                <circle cx="320" cy="140" r="6" fill="#0284c7"/>
+
+                <!-- R1 -->
+                <rect x="276" y="72" width="88" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+                <text id="vdSvgR1" x="320" y="99" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R1: 1 kΩ</text>
+
+                <!-- R2 -->
+                <rect x="276" y="164" width="88" height="44" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+                <text id="vdSvgR2" x="320" y="191" text-anchor="middle" fill="#7c2d12" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R2: 1 kΩ</text>
+
+                <!-- Optional Load RL -->
+                <g id="vdLoadGroup" opacity="0.22">
+                  <line x1="460" y1="140" x2="460" y2="232" stroke="#dc2626" stroke-width="4"/>
+                  <rect x="416" y="164" width="88" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                  <text id="vdSvgRL" x="460" y="191" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">RL: 1 kΩ</text>
+                </g>
+
+                <!-- Vout Meter -->
+                <rect x="525" y="158" width="118" height="56" rx="12" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+                <text x="584" y="179" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="700">Vout</text>
+                <text id="vdSvgVout" x="584" y="201" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">6.00 V</text>
+              </svg>
+
+              <div class="meter-strip three-meters">
+                <div class="meter-box blue"><span class="m-label">V<sub>out</sub> (ไม่มีโหลด)</span><strong class="m-val" id="vdMNoLoad">6.00 V</strong></div>
+                <div class="meter-box teal"><span class="m-label">V<sub>out</sub> (ปัจจุบัน)</span><strong class="m-val" id="vdMActual">6.00 V</strong></div>
+                <div class="meter-box amber"><span class="m-label">กระแสรวม I<sub>S</sub></span><strong class="m-val" id="vdMI">6.00 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head"><label for="vdVin">แรงดัน V<sub>in</sub></label><strong class="mono-badge" id="vdVinBadge">12.0 V</strong></div>
+                <input type="range" id="vdVin" min="0" max="24" step="0.5" value="12" class="slider blue-slider">
+              </div>
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="field"><label for="vdR1">R<sub>1</sub> (Ω)</label><input type="number" id="vdR1" value="1000" min="1"></div>
+                  <div class="field"><label for="vdR2">R<sub>2</sub> (Ω)</label><input type="number" id="vdR2" value="1000" min="1"></div>
+                </div>
+                <div class="field" style="margin-top:8px;">
+                  <label for="vdRL">ความต้านทานโหลด R<sub>L</sub> (Ω)</label>
+                  <input type="number" id="vdRL" value="1000" min="1">
+                  <div class="mini-chips" style="margin-top:6px;">
+                    <button type="button" class="mini-chip" data-rl-mult="0.1">0.1×R₂</button>
+                    <button type="button" class="mini-chip" data-rl-mult="0.5">0.5×R₂</button>
+                    <button type="button" class="mini-chip" data-rl-mult="1">1×R₂</button>
+                    <button type="button" class="mini-chip" data-rl-mult="5">5×R₂</button>
+                    <button type="button" class="mini-chip" data-rl-mult="10">10×R₂</button>
+                    <button type="button" class="mini-chip" data-rl-mult="100">100×R₂</button>
+                  </div>
+                </div>
+              </div>
+              <div class="info-box" id="vdLoadingSummary" style="padding:10px 12px;font-size:12.5px;">
+                <div>อัตราส่วน R<sub>L</sub> / R₂: <strong id="vdRatioText">—</strong></div>
+                <div>แรงดันตกลง (ΔV): <strong id="vdDropText">0.00 V</strong> | Error: <strong id="vdLoadErrText">0.0%</strong></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btnRecordVd">＋ บันทึกค่าลงตาราง 4.1</button>
+            </div>
+          </div>
+
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row"><h4>ตารางที่ 4.1: ผลการทดลองวงจรแบ่งแรงดันไฟฟ้า</h4></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>V<sub>in</sub> (V)</th><th>R₁ (Ω)</th><th>R₂ (Ω)</th><th>โหลด R<sub>L</sub></th>
+                    <th>V<sub>out</sub> คำนวณ (V)</th><th>V<sub>out</sub> วัดได้ (V)</th><th>% Error</th>
+                    <th class="no-print" style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="vdTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 4.2 Loading Effect -->
+        <section class="card sim-card" id="sec-loading">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 4.2: ศึกษาผลของการต่อโหลด (Loading Effect)</h3>
+                <p>เปรียบเทียบแรงดัน V<sub>out</sub> เมื่อเปลี่ยนค่า R<sub>L</sub> ตั้งแต่ 0.1×R₂ (โหลดหนัก) จนถึง 100×R₂ (โหลดเบา) พร้อมกราฟและกฎ 10 เท่า</p>
+              </div>
+              <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnRecordLoadPoint">＋ บันทึกค่า R<sub>L</sub> ปัจจุบัน</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAutoSweepLoad">⚡ จำลองชุด R<sub>L</sub> (0.1×–100×R₂)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearLoadTable">ล้างตาราง</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 4.2 (Simulation: ศึกษา Loading Effect)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กดปุ่ม <strong>"⚡ จำลองชุด R<sub>L</sub> (0.1×–100×R₂)"</strong> (หรือบันทึกทีละค่าจากส่วนที่ 4.1)</span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกตกราฟ Log Scale ว่าเมื่อ R<sub>L</sub> เข้าสู่โซนสีเขียว (<code>R<sub>L</sub> ≥ 10×R₂</code>) แรงดัน V<sub>out</sub> ใกล้เคียงค่า No-load อย่างไร</span></label></li>
+            </ul>
+          </div>
+          <div class="info-box" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong>💡 กฎทั่วไป (Rule of Thumb):</strong> หากต้องการให้ผลของการต่อโหลดน้อยกว่า ~10% (หรือต่ำกว่านั้น) ควรเลือกใช้ <code>R<sub>L</sub> ≥ 10 × R₂</code>
+            </div>
+            <div class="graph-stats" id="loadRefBadge">
+              อ้างอิงจากส่วนที่ 4.1: V<sub>in</sub> = 12 V | R₁ = 1 kΩ | R₂ = 1 kΩ
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>R<sub>L</sub> (Ω)</th>
+                  <th>R<sub>L</sub> / R₂</th>
+                  <th>R<sub>eq</sub> = R₂‖R<sub>L</sub> (Ω)</th>
+                  <th>V<sub>out</sub> ไม่มีโหลด (V)</th>
+                  <th>V<sub>out</sub> มีโหลด (V)</th>
+                  <th>ΔV ตกลง (V)</th>
+                  <th>% Loading Error</th>
+                  <th>ผลประเมิน</th>
+                  <th class="no-print" style="width:40px;"></th>
+                </tr>
+              </thead>
+              <tbody id="loadTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="graph-section">
+            <div class="table-header-row">
+              <div>
+                <h4>กราฟแสดงผลของการต่อโหลด: V<sub>out</sub> เทียบกับอัตราส่วน R<sub>L</sub> / R₂ (Log Scale)</h4>
+                <p class="muted-small">เส้นประสีฟ้า = V<sub>out</sub> กรณีไม่มีโหลด | พื้นที่สีเขียวอ่อน = ช่วงแนะนำ R<sub>L</sub> ≥ 10 × R₂</p>
+              </div>
+              <div class="graph-stats" id="loadGraphStats">
+                Error ที่ R<sub>L</sub> = 10×R₂: <strong>—</strong>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="loadingChartCanvas" width="840" height="300"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Exp 4.3 Current Divider -->
+        <section class="card sim-card" id="sec-cd">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div>
+              <h3>การทดลองที่ 4.3: วงจรแบ่งกระแสไฟฟ้า (Current Divider)</h3>
+              <p>ปรับกระแสรวม I<sub>T</sub> (mA) และ R₁, R₂ เพื่อสังเกตการแบ่งกระแส I₁ และ I₂ ตามสัดส่วนผกผัน</p>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 4.3 (Simulation: แบ่งกระแสไฟฟ้า)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. ปรับกระแสรวม <strong>I<sub>T</sub></strong> (เช่น 90 mA หรือ 100 mA) และค่า R₁, R₂</span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกตว่าสาขาที่มี R น้อยกว่าจะได้กระแสไหลมากกว่า แล้วกด <strong>"＋ บันทึกค่าลงตาราง 4.3"</strong></span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg viewBox="0 0 680 270" class="circuit-svg" aria-label="วงจรแบ่งกระแสไฟฟ้า">
+                <rect width="680" height="270" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="270" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Current Source -->
+                <g transform="translate(55, 86)">
+                  <circle cx="48" cy="48" r="44" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+                  <text x="48" y="34" text-anchor="middle" fill="#94a3b8" font-size="11">I_T</text>
+                  <text id="cdSvgIt" x="48" y="56" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">100 mA</text>
+                  <text x="48" y="75" text-anchor="middle" fill="#22c55e" font-size="13">↑</text>
+                </g>
+
+                <path d="M 103 86 L 103 52 L 540 52 L 540 222 L 103 222 L 103 182" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="340" y1="52" x2="340" y2="222" stroke="#334155" stroke-width="5"/>
+
+                <!-- R1 -->
+                <rect x="292" y="108" width="96" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                <text id="cdSvgR1" x="340" y="132" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R1: 100 Ω</text>
+                <text id="cdSvgI1" x="340" y="152" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">I1 = 66.7 mA</text>
+
+                <!-- R2 -->
+                <rect x="492" y="108" width="96" height="58" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                <text id="cdSvgR2" x="540" y="132" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R2: 200 Ω</text>
+                <text id="cdSvgI2" x="540" y="152" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">I2 = 33.3 mA</text>
+              </svg>
+
+              <div class="meter-strip three-meters">
+                <div class="meter-box violet"><span class="m-label">I<sub>T</sub> (กระแสรวม)</span><strong class="m-val" id="cdMT">100.0 mA</strong></div>
+                <div class="meter-box teal"><span class="m-label">I<sub>1</sub> (ผ่าน R₁)</span><strong class="m-val" id="cdM1">66.7 mA</strong></div>
+                <div class="meter-box blue"><span class="m-label">I<sub>2</sub> (ผ่าน R₂)</span><strong class="m-val" id="cdM2">33.3 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head"><label for="cdIt">กระแสรวม I<sub>T</sub> (mA)</label><strong class="mono-badge" id="cdItBadge">100 mA</strong></div>
+                <input type="range" id="cdIt" min="10" max="500" step="5" value="100" class="slider amber-slider">
+              </div>
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="field"><label for="cdR1">R<sub>1</sub> (Ω)</label><input type="number" id="cdR1" value="100" min="1"></div>
+                  <div class="field"><label for="cdR2">R<sub>2</sub> (Ω)</label><input type="number" id="cdR2" value="200" min="1"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btnRecordCd">＋ บันทึกค่าลงตาราง 4.3</button>
+            </div>
+          </div>
+
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row"><h4>ตารางที่ 4.3: ผลการทดลองวงจรแบ่งกระแสไฟฟ้า</h4></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>I<sub>T</sub> (mA)</th><th>R₁ (Ω)</th><th>R₂ (Ω)</th>
+                    <th>I₁ คำนวณ</th><th>I₁ วัดได้</th><th>I₂ คำนวณ</th><th>I₂ วัดได้</th><th>รวม I₁+I₂</th>
+                    <th class="no-print" style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="cdTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">5</div>
+            <div><h3>สรุปผลการทดลองและคำถามท้ายการทดลอง</h3><p>ตรวจสอบความเข้าใจเรื่อง Voltage Divider, Loading Effect &amp; Current Divider</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> ถ้า V<sub>in</sub> = 12 V, R₁ = 1 kΩ, R₂ = 2 kΩ (ไม่มีโหลด) จะได้ V<sub>out</sub> เท่าใด?</p>
+              <div class="quiz-inline"><input type="number" step="any" id="q1" data-save="q1" placeholder="V"><span>V</span></div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> ถ้า I<sub>T</sub> = 90 mA แบ่งผ่าน R₁ = 100 Ω ขนาน R₂ = 200 Ω กระแส I₁ ที่ไหลผ่าน R₁ มีค่ากี่ mA?</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="q2" data-save="q2" placeholder="mA"><span>mA</span>
+              </div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 3 (Loading Effect):</strong> เพื่อลดผลของการต่อโหลด (Loading Effect) ในวงจรแบ่งแรงดัน ควรเลือกค่าความต้านทานโหลด R<sub>L</sub> อย่างน้อยกี่เท่าของ R₂?</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="q3" data-save="q3" placeholder="เท่า เช่น 10"><span>เท่าของ R₂</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q3"></div>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 4</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปผลของการแบ่งแรงดัน การต่อโหลด R_L และการแบ่งกระแสไฟฟ้า..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 4: การแบ่งแรงดันไฟฟ้าและกระแสไฟฟ้า</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab4.js"></script>
+</body>
+</html>

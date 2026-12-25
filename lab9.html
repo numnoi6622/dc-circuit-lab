@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 9: ระบบไฟฟ้ากระแสสลับ 3 เฟส (Simulation ครบชุด) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .scope-wrap { background:#0b1220; border:3px solid #334155; border-radius:14px; padding:12px; box-shadow:inset 0 0 24px rgba(0,0,0,.65); }
+    .scope-wrap canvas { width:100%; height:auto; display:block; border-radius:8px; background:#041713; }
+    .scope-hud { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px; font-family:var(--font-mono); font-size:11.5px; color:#cbd5e1; }
+    .pa { color:#f87171; font-weight:700; }
+    .pb { color:#facc15; font-weight:700; }
+    .pc { color:#38bdf8; font-weight:700; }
+    .pn { color:#4ade80; font-weight:700; }
+    .sim-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+    .sim-toolbar-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 9</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-wave"><span class="nav-dot" id="dot-wave">2</span>การทดลอง 1: สโคป &amp; เฟสเซอร์หมุน</a></li>
+          <li><a href="#sec-wye"><span class="nav-dot" id="dot-wye">3</span>การทดลอง 2: โหลดวาย (Y) &amp; สาย N</a></li>
+          <li><a href="#sec-delta"><span class="nav-dot" id="dot-delta">4</span>การทดลอง 3: โหลดเดลต้า (Δ)</a></li>
+          <li><a href="#sec-compare"><span class="nav-dot">5</span>การทดลอง 4: เทียบ Y vs Δ (3 เท่า)</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">6</span>คำถาม 3 ข้อ &amp; สรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item active"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • Simulation ครบชุด</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">อ้างอิง: LAB 10 3ph_sim (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 09</span>
+            <strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส (Simulation ครบชุด)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 9: ระบบไฟฟ้ากระแสสลับ 3 เฟส (3-Phase AC Systems)</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 10 3ph_sim — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 9 • อ้างอิง LAB 10 3ph_sim (FULL INTERACTIVE SIMULATION)</div>
+            <h2>ระบบไฟฟ้ากระแสสลับ 3 เฟส (Wye / Delta / Unbalanced Neutral)</h2>
+            <p>
+              แบบจำลองครบชุดทั้ง <strong>เฟสเซอร์หมุนแบบแอนิเมชัน</strong> ซิงค์กับจอสโคป 3 ช่อง,
+              สลับลำดับเฟส <strong>ABC / ACB</strong>, จำลอง <strong>โหลดวายไม่สมดุลและสาย N ขาด</strong>,
+              <strong>โหลดเดลต้าและเฟสขาด</strong> พร้อมตารางเปรียบเทียบกำลังไฟ <strong>P<sub>Δ</sub> = 3 × P<sub>Y</sub></strong>
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">แรงดันระบบ</span><strong id="statSysV">380 / 220 V</strong></div>
+            <div class="stat-pill"><span class="stat-label">ลำดับเฟส</span><strong id="statSeq">ABC (+)</strong></div>
+            <div class="stat-pill"><span class="stat-label">กระแส Neutral (I<sub>N</sub>)</span><strong id="statIn">0.00 A</strong></div>
+            <div class="stat-pill"><span class="stat-label">กำลังไฟรวม Y</span><strong id="statP3">290 W</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–8</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Objectives & Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และทฤษฎีระบบไฟฟ้า 3 เฟส</h3><p>หลักการสำคัญสำหรับการทดลองโหลดสมดุลและไม่สมดุล</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>เข้าใจการกำเนิดรูปคลื่น 3 เฟส มุมต่างเฟส 120° และลำดับเฟส (ABC / ACB)</li>
+                <li>เข้าใจความสัมพันธ์ระหว่างค่าสาย (Line) และค่าเฟส (Phase) ของโหลด Y และ Δ</li>
+                <li>วิเคราะห์ผลของ <strong>โหลดไม่สมดุล</strong> และหน้าที่ของ <strong>สายนิวทรัล (N)</strong></li>
+                <li>พิสูจน์ว่าโหลดชุดเดียวกันเมื่อต่อแบบ Δ จะกินกำลังไฟฟ้ามากกว่าแบบ Y ถึง 3 เท่า</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ (3-Phase AC)</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">V<sub>L</sub> = √3 · V<sub>P</sub></span><small>แบบวาย (Y): I<sub>L</sub> = I<sub>P</sub></small></div>
+                <div class="formula-card"><span class="formula-eq">I<sub>L</sub> = √3 · I<sub>P</sub></span><small>แบบเดลต้า (Δ): V<sub>L</sub> = V<sub>P</sub></small></div>
+                <div class="formula-card"><span class="formula-eq">I<sub>N</sub> = I<sub>A</sub> + I<sub>B</sub> + I<sub>C</sub></span><small>สมดุล: I<sub>N</sub> = 0 A</small></div>
+                <div class="formula-card"><span class="formula-eq">P<sub>Δ</sub> = 3 × P<sub>Y</sub></span><small>เมื่อใช้โหลด R ค่าเดียวกัน</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 1 Animated Waveform & Rotating Phasor -->
+        <section class="card sim-card" id="sec-wave">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 1: รูปคลื่น 3 เฟส และเฟสเซอร์หมุนแบบเรียลไทม์</h3>
+                <p>ปรับ <strong>V<sub>LN</sub></strong>, ความถี่ <strong>50/60 Hz</strong>, สลับ <strong>ABC/ACB</strong> และกดเล่น/หยุดแอนิเมชัน</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+                <button type="button" class="btn btn-primary btn-sm" id="btnTogglePlay">⏸ หยุดหมุน</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnRecordT1">＋ บันทึกตารางที่ 1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 1 (Simulation: 3-Phase Generator &amp; Scope)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. สังเกตจุดเคลื่อนที่บน <strong>Oscilloscope</strong> ซิงค์กับ <strong>Phasor หมุน</strong> มุมต่างเฟส 120°</span></label></li>
+              <li><label><input type="checkbox"><span>2. สลับระหว่าง <strong>V<sub>LN</sub></strong> กับ <strong>V<sub>LL</sub></strong> และลองสลับลำดับเฟส <strong>ABC ↔ ACB</strong></span></label></li>
+              <li><label><input type="checkbox"><span>3. กด <strong>"＋ บันทึกตารางที่ 1"</strong> เก็บค่าทั้งแบบ Line-to-Neutral และ Line-to-Line</span></label></li>
+            </ul>
+          </div>
+
+          <div class="sim-toolbar no-print">
+            <div class="sim-toolbar-group">
+              <span>V<sub>LN</sub>:</span>
+              <input type="range" id="sysVln" min="100" max="240" step="10" value="220" style="width:120px;">
+              <strong class="mono-badge" id="sysVlnBadge">220 V</strong>
+              <select id="sysFreq" class="select-sm"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select>
+            </div>
+            <div class="sim-toolbar-group">
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-wmode="ln">V<sub>LN</sub></button>
+                <button type="button" class="seg-btn" data-wmode="ll">V<sub>LL</sub></button>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-seq="ABC">ABC (+)</button>
+                <button type="button" class="seg-btn" data-seq="ACB">ACB (−)</button>
+              </div>
+              <label class="toggle-row" style="margin:0;"><input type="checkbox" id="chkShowIR"><span>แสดงกระแส I<sub>A</sub></span></label>
+            </div>
+          </div>
+
+          <div class="ckt-stage">
+            <svg id="probe3phSvg" viewBox="0 0 760 225" aria-label="ชุดทดลองย้ายตำแหน่งโพรบวัดแรงดัน 3 เฟส">
+              <defs>
+                <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/></pattern>
+                <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+              </defs>
+              <rect width="760" height="225" fill="url(#g1)"/>
+              <!-- 3-Phase Source Box -->
+              <rect x="28" y="28" width="170" height="168" rx="14" fill="url(#panelBg)" stroke="#475569" stroke-width="2.5"/>
+              <text x="113" y="52" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">3-PHASE SOURCE</text>
+              <text x="113" y="69" text-anchor="middle" fill="#94a3b8" font-size="10">4-Wire • 50 Hz</text>
+              <!-- Binding Posts A, B, C, N -->
+              <line x1="198" y1="62" x2="430" y2="62" stroke="#dc2626" stroke-width="5"/>
+              <line x1="198" y1="102" x2="430" y2="102" stroke="#eab308" stroke-width="5"/>
+              <line x1="198" y1="142" x2="430" y2="142" stroke="#0284c7" stroke-width="5"/>
+              <line x1="198" y1="180" x2="430" y2="180" stroke="#16a34a" stroke-width="4" stroke-dasharray="6,4"/>
+
+              <circle cx="290" cy="62" r="9" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="242" y="54" fill="#b91c1c" font-size="11.5" font-weight="700">A (L1)</text>
+              <circle cx="290" cy="102" r="9" fill="#eab308" stroke="#fff" stroke-width="2"/><text x="242" y="94" fill="#a16207" font-size="11.5" font-weight="700">B (L2)</text>
+              <circle cx="290" cy="142" r="9" fill="#0284c7" stroke="#fff" stroke-width="2"/><text x="242" y="134" fill="#0369a1" font-size="11.5" font-weight="700">C (L3)</text>
+              <circle cx="290" cy="180" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"/><text x="242" y="172" fill="#15803d" font-size="11.5" font-weight="700">N (Neutral)</text>
+
+              <!-- Dynamic Movable Voltmeter Probe Leads -->
+              <g id="movableProbeLeads"></g>
+
+              <!-- Digital AC Voltmeter -->
+              <rect x="520" y="42" width="206" height="142" rx="16" fill="url(#panelBg)" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="623" y="68" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">DIGITAL AC VOLTMETER</text>
+              <rect x="540" y="80" width="166" height="58" rx="9" fill="#041713" stroke="#1e293b"/>
+              <text id="mvSvgPair" x="556" y="98" fill="#86efac" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">VAN</text>
+              <text id="mvSvgVal" x="623" y="126" text-anchor="middle" fill="#38bdf8" font-size="25" font-weight="700" font-family="JetBrains Mono, monospace">220.0 V</text>
+              <text id="mvSvgSub" x="623" y="160" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="JetBrains Mono, monospace">Vpeak = 311.1 V | ∠0°</text>
+              <circle cx="520" cy="86" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="520" cy="138" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div class="sim-toolbar no-print">
+            <div class="sim-toolbar-group">
+              <span>ย้ายสายวัดโวลต์มิเตอร์ไปที่:</span>
+              <button type="button" class="chip active" data-probe="VAN">V<sub>AN</sub></button>
+              <button type="button" class="chip" data-probe="VBN">V<sub>BN</sub></button>
+              <button type="button" class="chip" data-probe="VCN">V<sub>CN</sub></button>
+              <button type="button" class="chip" data-probe="VAB">V<sub>AB</sub></button>
+              <button type="button" class="chip" data-probe="VBC">V<sub>BC</sub></button>
+              <button type="button" class="chip" data-probe="VCA">V<sub>CA</sub></button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRecordProbeV">＋ บันทึกค่าที่วัดลงตาราง</button>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table class="data-table compact-table">
+              <thead>
+                <tr><th>V<sub>AN</sub> (V)</th><th>V<sub>BN</sub> (V)</th><th>V<sub>CN</sub> (V)</th><th>V<sub>AB</sub> (V)</th><th>V<sub>BC</sub> (V)</th><th>V<sub>CA</sub> (V)</th></tr>
+              </thead>
+              <tbody id="probe6Body"></tbody>
+            </table>
+          </div>
+
+          <div class="circuit-layout">
+            <div class="scope-wrap">
+              <canvas id="ph3ScopeCanvas" width="600" height="270"></canvas>
+              <div class="scope-hud">
+                <span><span class="pa">A</span> • <span class="pb">B</span> • <span class="pc">C</span> • <span class="pn" id="irHudTag" style="display:none;">I<sub>A</sub> (ประ)</span></span>
+                <span id="ph3HudMeta">Vrms = 220 V | Vpeak = 311.1 V | T = 20.0 ms</span>
+              </div>
+            </div>
+            <div class="canvas-wrap" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <canvas id="ph3PhasorCanvas" width="280" height="270"></canvas>
+              <small style="color:var(--text-muted);font-family:var(--font-mono);" id="phasorAngleLbl">θ = 0°</small>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:12px;">
+            <table class="data-table compact-table">
+              <thead><tr><th>รูปแบบแรงดัน</th><th>ลำดับเฟส</th><th>V<sub>rms</sub> (V)</th><th>V<sub>peak</sub> (V)</th><th>T (ms)</th><th>Δt (ms)</th></tr></thead>
+              <tbody id="t1Body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 2 Wye (Y) Load & Unbalanced Neutral -->
+        <section class="card sim-card" id="sec-wye">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 2: โหลดแบบวาย (Y) — สมดุล / ไม่สมดุล / ทดลองตัดสาย N</h3>
+                <p>แก้ไขค่า <strong>R<sub>A</sub>, R<sub>B</sub>, R<sub>C</sub></strong> บนผังวงจรโดยตรง และทดลอง <strong>ตัดสายนิวทรัล (N)</strong> เมื่อโหลดไม่สมดุล</p>
+              </div>
+              <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="chip active" data-ypreset="500,500,500">สมดุล 500Ω</button>
+                <button type="button" class="chip" data-ypreset="484,484,484">หลอด 100W</button>
+                <button type="button" class="chip" data-ypreset="200,500,1000">ไม่สมดุล</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnRecordWye">＋ บันทึกตารางที่ 2</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 2 (Simulation: Wye Load &amp; Neutral Wire)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือก <strong>สมดุล 500Ω</strong> สังเกตว่า I<sub>N</sub> = 0.00 A และแรงดันทั้ง 3 เฟสเท่ากัน</span></label></li>
+              <li><label><input type="checkbox"><span>2. กด <strong>ไม่สมดุล</strong> (200 / 500 / 1000 Ω) สังเกตว่า <strong>I<sub>N</sub> ≠ 0 A</strong> แต่แรงดันทุกเฟสยังคงที่ 220 V</span></label></li>
+              <li><label><input type="checkbox"><span>3. ปลดติ๊ก <strong>ต่อสาย Neutral (N)</strong> สังเกตจุดดาวเลื่อน (V<sub>NO</sub> &gt; 0) ทำให้เฟสที่โหลดเบามีแรงดันพุ่งสูงเกิน 220 V!</span></label></li>
+            </ul>
+          </div>
+
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 230" aria-label="วงจรโหลด 3 เฟสแบบวาย Y">
+              <defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/></pattern></defs>
+              <rect width="760" height="230" fill="url(#g1)"/>
+              <line x1="56" y1="42" x2="430" y2="42" stroke="#dc2626" stroke-width="4"/><text x="34" y="47" fill="#b91c1c" font-size="12" font-weight="700">L1</text>
+              <line x1="56" y1="102" x2="430" y2="102" stroke="#eab308" stroke-width="4"/><text x="34" y="107" fill="#a16207" font-size="12" font-weight="700">L2</text>
+              <line x1="56" y1="162" x2="430" y2="162" stroke="#0284c7" stroke-width="4"/><text x="34" y="167" fill="#0369a1" font-size="12" font-weight="700">L3</text>
+              <line id="yNeutralLine" x1="56" y1="204" x2="545" y2="204" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="6,4"/><text x="34" y="208" fill="#15803d" font-size="12" font-weight="700">N</text>
+
+              <!-- Wattmeters -->
+              <rect x="110" y="26" width="128" height="32" rx="7" fill="#041713" stroke="#dc2626" stroke-width="2"/><text id="ySvgW1" x="174" y="46" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">W1: 96.8W | 0.44A</text>
+              <rect x="110" y="86" width="128" height="32" rx="7" fill="#041713" stroke="#eab308" stroke-width="2"/><text id="ySvgW2" x="174" y="106" text-anchor="middle" fill="#fef08a" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">W2: 96.8W | 0.44A</text>
+              <rect x="110" y="146" width="128" height="32" rx="7" fill="#041713" stroke="#0284c7" stroke-width="2"/><text id="ySvgW3" x="174" y="166" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">W3: 96.8W | 0.44A</text>
+
+              <!-- Star Branches -->
+              <line x1="430" y1="42" x2="545" y2="102" stroke="#dc2626" stroke-width="4.5"/>
+              <line x1="430" y1="102" x2="545" y2="102" stroke="#eab308" stroke-width="4.5"/>
+              <line x1="430" y1="162" x2="545" y2="102" stroke="#0284c7" stroke-width="4.5"/>
+              <line id="yNeutralVert" x1="545" y1="102" x2="545" y2="204" stroke="#16a34a" stroke-width="3.5"/>
+              <circle cx="545" cy="102" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+              <text x="562" y="96" fill="#15803d" font-size="11.5" font-weight="700">Star Point (N')</text>
+              <text id="ySvgVno" x="562" y="114" fill="#475569" font-size="10.5" font-family="JetBrains Mono, monospace">V_N'N = 0.0 V</text>
+              <text id="ySvgIn" x="562" y="196" fill="#15803d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">I_N = 0.00 A</text>
+              <!-- Phase voltage readouts -->
+              <text id="ySvgVa" x="420" y="28" text-anchor="end" fill="#b91c1c" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">VA = 220V</text>
+              <text id="ySvgVb" x="420" y="88" text-anchor="end" fill="#a16207" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">VB = 220V</text>
+              <text id="ySvgVc" x="420" y="148" text-anchor="end" fill="#0369a1" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">VC = 220V</text>
+            </svg>
+            <!-- In-circuit editable resistors -->
+            <div class="ckt-node-input" style="left:41%; top:18.5%;"><input type="number" id="yRA" value="500" min="10" step="50"><span>Ω</span></div>
+            <div class="ckt-node-input" style="left:41%; top:44.5%;"><input type="number" id="yRB" value="500" min="10" step="50"><span>Ω</span></div>
+            <div class="ckt-node-input" style="left:41%; top:70.5%;"><input type="number" id="yRC" value="500" min="10" step="50"><span>Ω</span></div>
+            <button type="button" class="ckt-node-btn active" id="btnNeutralToggle" style="left:36%; top:88.5%;">สาย N: ต่ออยู่</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>โหลด (R<sub>A</sub>/R<sub>B</sub>/R<sub>C</sub>)</th><th>สาย N</th><th>V<sub>A</sub>/V<sub>B</sub>/V<sub>C</sub> (V)</th><th>I<sub>A</sub>/I<sub>B</sub>/I<sub>C</sub> (A)</th><th>I<sub>N</sub> (A)</th><th>P<sub>รวม</sub> (W)</th><th class="no-print" style="width:40px;"></th></tr></thead>
+              <tbody id="wyeBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Exp 3 Delta (Δ) Load -->
+        <section class="card sim-card" id="sec-delta">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3: โหลดแบบเดลต้า (Δ) และจำลองเฟสขาด</h3>
+                <p>ปรับค่า <strong>R<sub>AB</sub>, R<sub>BC</sub>, R<sub>CA</sub></strong> บนวงจร หรือจำลอง <strong>เฟส AB ขาด</strong> เพื่อดูผลกระทบต่อกระแสสาย</p>
+              </div>
+              <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="chip active" data-dpreset="1444,1444,1444">1 หลอด 380V/100W</button>
+                <button type="button" class="chip" data-dpreset="722,722,722">2 หลอด/เฟส</button>
+                <button type="button" class="chip" data-dpreset="500,500,500">R = 500Ω</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnRecordDelta">＋ บันทึกตารางที่ 3</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3 (Simulation: Delta Load &amp; Open-Phase Fault)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือก <strong>1 หลอด 380V/100W</strong> ตรวจสอบอัตราส่วน <strong>I<sub>L</sub> / I<sub>P</sub> = 1.732 (√3)</strong></span></label></li>
+              <li><label><input type="checkbox"><span>2. กด <strong>2 หลอด/เฟส</strong> หรือติ๊ก <strong>จำลองเฟส AB ขาด</strong> เพื่อสังเกตกระแสสาย I<sub>A</sub>, I<sub>B</sub>, I<sub>C</sub> ที่ไม่สมดุล</span></label></li>
+            </ul>
+          </div>
+
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 215" aria-label="วงจรโหลด 3 เฟสแบบเดลต้า Delta">
+              <rect width="760" height="215" fill="url(#g1)"/>
+              <line x1="56" y1="42" x2="430" y2="42" stroke="#dc2626" stroke-width="4"/><text x="34" y="47" fill="#b91c1c" font-size="12" font-weight="700">L1</text>
+              <line x1="56" y1="106" x2="565" y2="106" stroke="#eab308" stroke-width="4"/><text x="34" y="111" fill="#a16207" font-size="12" font-weight="700">L2</text>
+              <line x1="56" y1="170" x2="430" y2="170" stroke="#0284c7" stroke-width="4"/><text x="34" y="175" fill="#0369a1" font-size="12" font-weight="700">L3</text>
+              <polygon points="430,42 565,106 430,170" fill="rgba(254,240,138,0.28)" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round"/>
+              <line id="dFaultAB" x1="430" y1="42" x2="565" y2="106" stroke="transparent" stroke-width="6"/>
+              <circle cx="430" cy="42" r="7" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="565" cy="106" r="7" fill="#eab308" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="430" cy="170" r="7" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+              <text id="dSvgIA" x="180" y="32" fill="#b91c1c" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">IA = 0.456 A</text>
+              <text id="dSvgIB" x="180" y="96" fill="#a16207" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">IB = 0.456 A</text>
+              <text id="dSvgIC" x="180" y="160" fill="#0369a1" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">IC = 0.456 A</text>
+              <text id="dSvgP" x="670" y="106" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">P3φ = 300 W</text>
+              <text id="dSvgRatio" x="670" y="128" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace">IL/IP = 1.732</text>
+            </svg>
+            <div class="ckt-node-input" style="left:65%; top:31%;"><input type="number" id="dRAB" value="1444" min="10" step="50"><span>Ω</span></div>
+            <div class="ckt-node-input" style="left:65%; top:69%;"><input type="number" id="dRBC" value="1444" min="10" step="50"><span>Ω</span></div>
+            <div class="ckt-node-input" style="left:50%; top:50%;"><input type="number" id="dRCA" value="1444" min="10" step="50"><span>Ω</span></div>
+            <button type="button" class="ckt-node-btn" id="btnDeltaFault" style="left:36%; top:84%;">จำลองเฟส AB ขาด: ปกติ</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>โหลด (Δ)</th><th>V<sub>LL</sub> (V)</th><th>I<sub>P</sub> (A)</th><th>I<sub>L</sub> (I<sub>A</sub>/I<sub>B</sub>/I<sub>C</sub>)</th><th>P<sub>3φ</sub> (W)</th><th class="no-print" style="width:40px;"></th></tr></thead>
+              <tbody id="deltaBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 5: Exp 4 Y vs Delta Comparison -->
+        <section class="card" id="sec-compare">
+          <div class="card-header">
+            <div class="section-num">5</div>
+            <div><h3>การทดลองที่ 4: เปรียบเทียบโหลด R ค่าเดียวกันเมื่อต่อแบบ Y กับ Δ</h3><p>พิสูจน์ความสัมพันธ์ <code>I<sub>L(Δ)</sub> = 3 × I<sub>L(Y)</sub></code> และ <code>P<sub>Δ</sub> = 3 × P<sub>Y</sub></code></p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>การเปรียบเทียบ (R = <span id="cmpRLbl">500</span> Ω, V<sub>LL</sub> = <span id="cmpVLbl">380</span> V)</th><th>แบบวาย (Y)</th><th>แบบเดลต้า (Δ)</th><th>อัตราส่วน Δ / Y</th></tr></thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 6: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">6</div>
+            <div><h3>คำถามท้ายการทดลอง 3 ข้อและสรุปผล</h3><p>ตรวจสอบความเข้าใจเรื่องระบบไฟฟ้ากระแสสลับ 3 เฟส</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 1:</strong> ระบบ 3 เฟส แรงดันแต่ละเฟสมีมุมต่างกันกี่องศา?</p>
+              <div class="quiz-inline"><input type="number" step="any" id="q1" data-save="q1" placeholder="องศา"><span>°</span></div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 2:</strong> ถ้าระบบ 3 เฟสมีแรงดันเฟส V<sub>LN</sub> = 220 V จะมีแรงดันสาย V<sub>LL</sub> ประมาณกี่โวลต์?</p>
+              <div class="quiz-inline"><input type="number" step="any" id="q2" data-save="q2" placeholder="V"><span>V</span></div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 3:</strong> เมื่อนำตัวต้านทาน 3 ตัวค่าเท่ากันจากแบบ Y เปลี่ยนเป็นแบบ Δ กำลังไฟรวมจะเพิ่มเป็นกี่เท่า?</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="q3" data-save="q3" placeholder="เท่า"><span>เท่า</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q3"></div>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 9 (3-Phase AC)</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปความต่างระหว่าง Y/Δ ลำดับเฟส ABC/ACB และผลของการตัดสาย Neutral..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 9: ระบบไฟฟ้ากระแสสลับ 3 เฟส (อ้างอิง LAB 10 3ph_sim)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab9.js"></script>
+</body>
+</html>

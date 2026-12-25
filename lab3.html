@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 3: กฎของเคอร์ชอฟฟ์ (KVL / KCL) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 3</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>ทฤษฎี KVL &amp; KCL</a></li>
+          <li><a href="#sec-kvl"><span class="nav-dot" id="dot-kvl">2</span>การทดลอง 6.1: กฎแรงดัน (KVL)</a></li>
+          <li><a href="#sec-kcl"><span class="nav-dot" id="dot-kcl">3</span>การทดลอง 6.2: กฎกระแส (KCL)</a></li>
+          <li><a href="#sec-mesh"><span class="nav-dot">4</span>แก้สมการ 2 ลูป (Matrix)</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item active"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • Divider Lab</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus">
+          <span class="status-dot"></span>
+          <span>บันทึกอัตโนมัติในเบราว์เซอร์</span>
+        </div>
+        <div class="footer-note">อ้างอิง: LAB 6 kvl (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 03</span>
+            <strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson">💾 JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 3: กฎของเคอร์ชอฟฟ์ (KVL / KCL)</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 6 kvl — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 3 • อ้างอิง LAB 6 kvl (Fundamental of Electrical)</div>
+            <h2>กฎแรงดัน (KVL) และกฎกระแส (KCL) ของเคอร์ชอฟฟ์</h2>
+            <p>
+              ทดลองวัดแรงดันตกคร่อมในวงจรปิด (E = V₁ + V₂ + V₃) และวัดกระแสไหลเข้า–ออกจากโหนดที่ 5 V และ 12 V
+              (I₁ = I₂ + I₃) พร้อมเครื่องมือแก้สมการ 2 ลูปแบบเมทริกซ์ตามตัวอย่างที่ 5 ในคู่มือ
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">การทดลอง 6.1 (KVL)</span><strong id="statKvl">0 จุดวัด</strong></div>
+            <div class="stat-pill"><span class="stat-label">การทดลอง 6.2 (KCL)</span><strong id="statKcl">0 / 2 ค่าไฟ</strong></div>
+            <div class="stat-pill"><span class="stat-label">ตรวจสอบสมดุล</span><strong id="statBalance">ΣV=0 | ΣI=0</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานอื่นในระบบ</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>ทฤษฎีกฎของเคอร์ชอฟฟ์ (Kirchhoff's Laws)</h3><p>หลักการสำคัญ 2 ข้อตามคู่มือปฏิบัติการ LAB 6</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>⚡ กฎแรงดันของเคอร์ชอฟฟ์ (KVL)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">ΣE = ΣV  ⇒  E − V₁ − V₂ − V₃ = 0</span>
+                <small>ผลรวมแรงดันรอบวงจรปิดมีค่าเท่ากับศูนย์</small>
+              </div>
+              <p class="muted-small">ใส่เครื่องหมาย + เมื่อกระแสไหลเข้าตัวต้านทาน และ − เมื่อกระแสไหลออก</p>
+            </div>
+            <div class="info-box">
+              <h4>🔀 กฎกระแสของเคอร์ชอฟฟ์ (KCL)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">ΣI<sub>เข้า</sub> = ΣI<sub>ออก</sub>  ⇒  I₁ = I₂ + I₃</span>
+                <small>ผลรวมกระแสที่ไหลเข้าโหนดเท่ากับผลรวมกระแสที่ไหลออก</small>
+              </div>
+              <p class="muted-small">ใช้ตรวจสอบความถูกต้องของการแบ่งกระแสในแต่ละสาขาของวงจร</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 6.1 KVL -->
+        <section class="card sim-card" id="sec-kvl">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 6.1: กฎแรงดันของเคอร์ชอฟฟ์ (KVL)</h3>
+                <p>ปรับแรงดัน E (ค่าเริ่มต้น 12 V) และ R₁, R₂, R₃ เพื่อวัด V₁, V₂, V₃ และพิสูจน์ว่า E = V₁ + V₂ + V₃</p>
+              </div>
+              <button type="button" class="power-switch on" id="kvlPowerSwitch" aria-pressed="true">
+                <span class="switch-knob"></span><span class="switch-text" id="kvlPowerText">ON</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 6.1 (Simulation: กฎแรงดัน KVL)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เปิดสวิตช์ <strong>ON</strong> ปรับแหล่งจ่าย <strong>E = 12 V</strong> (หรือลองเปลี่ยน R₁, R₂, R₃)</span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกตสมการ KVL บนวงจรว่า V₁ + V₂ + V₃ เท่ากับ E หรือไม่</span></label></li>
+              <li><label><input type="checkbox"><span>3. กด <strong>"＋ บันทึกค่าลงตารางที่ 1 (KVL)"</strong> และตรวจสอบ % Error</span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg viewBox="0 0 680 280" class="circuit-svg" aria-label="วงจรทดลอง KVL">
+                <defs>
+                  <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+                  </pattern>
+                </defs>
+                <rect width="680" height="280" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="280" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Loop -->
+                <path d="M 95 95 L 95 56 L 590 56 L 590 226 L 95 226 L 95 190" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Loop Arrow -->
+                <text x="340" y="150" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="600">↻ ทิศทางลูป KVL (ΣV = 0)</text>
+
+                <!-- Power Supply -->
+                <g transform="translate(38, 94)">
+                  <rect width="114" height="96" rx="12" fill="#0f172a"/>
+                  <text x="57" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">แหล่งจ่าย E</text>
+                  <rect x="10" y="28" width="94" height="36" rx="6" fill="#020617"/>
+                  <text id="kvlSvgE" x="57" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                  <text x="16" y="83" fill="#ef4444" font-size="12" font-weight="700">+</text>
+                  <text x="90" y="83" fill="#94a3b8" font-size="13" font-weight="700">−</text>
+                </g>
+
+                <!-- R1 -->
+                <g transform="translate(175, 36)">
+                  <rect width="108" height="40" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+                  <text id="kvlSvgR1" x="54" y="25" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R1: 100 Ω</text>
+                </g>
+                <text id="kvlSvgV1" x="229" y="96" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">+ V1 = 1.52V −</text>
+
+                <!-- R2 -->
+                <g transform="translate(320, 36)">
+                  <rect width="108" height="40" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+                  <text id="kvlSvgR2" x="54" y="25" text-anchor="middle" fill="#7c2d12" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R2: 220 Ω</text>
+                </g>
+                <text id="kvlSvgV2" x="374" y="96" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">+ V2 = 3.34V −</text>
+
+                <!-- R3 -->
+                <g transform="translate(465, 36)">
+                  <rect width="108" height="40" rx="8" fill="#e9d5ff" stroke="#7c3aed" stroke-width="2.5"/>
+                  <text id="kvlSvgR3" x="54" y="25" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">R3: 470 Ω</text>
+                </g>
+                <text id="kvlSvgV3" x="519" y="96" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">+ V3 = 7.14V −</text>
+
+                <!-- Equation bar -->
+                <rect x="160" y="196" width="380" height="40" rx="20" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+                <text id="kvlSvgEq" x="350" y="221" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">V1+V2+V3 = 12.00 V = E (12.00 V)</text>
+              </svg>
+
+              <div class="meter-strip four-meters">
+                <div class="meter-box blue"><span class="m-label">V<sub>1</sub></span><strong class="m-val" id="kvlM1">1.52 V</strong></div>
+                <div class="meter-box teal"><span class="m-label">V<sub>2</sub></span><strong class="m-val" id="kvlM2">3.34 V</strong></div>
+                <div class="meter-box violet"><span class="m-label">V<sub>3</sub></span><strong class="m-val" id="kvlM3">7.14 V</strong></div>
+                <div class="meter-box amber"><span class="m-label">กระแส I</span><strong class="m-val" id="kvlMI">15.2 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label for="kvlESlider">แรงดันแหล่งจ่าย (E)</label>
+                  <strong class="mono-badge" id="kvlEBadge">12.0 V</strong>
+                </div>
+                <input type="range" id="kvlESlider" min="0" max="24" step="0.5" value="12" class="slider blue-slider">
+                <div class="mini-chips">
+                  <button type="button" class="mini-chip" data-kvle="5">5V</button>
+                  <button type="button" class="mini-chip" data-kvle="9">9V</button>
+                  <button type="button" class="mini-chip" data-kvle="12">12V</button>
+                  <button type="button" class="mini-chip" data-kvle="24">24V</button>
+                </div>
+              </div>
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                  <div class="field"><label for="kvlR1">R<sub>1</sub> (Ω)</label><input type="number" id="kvlR1" value="100" min="1"></div>
+                  <div class="field"><label for="kvlR2">R<sub>2</sub> (Ω)</label><input type="number" id="kvlR2" value="220" min="1"></div>
+                  <div class="field"><label for="kvlR3">R<sub>3</sub> (Ω)</label><input type="number" id="kvlR3" value="470" min="1"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btnRecordKvl">＋ บันทึกค่าลงตารางที่ 1 (KVL)</button>
+            </div>
+          </div>
+
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row"><h4>ตารางที่ 1: การทดลองวัดแรงดันตกคร่อม (KVL)</h4></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>E (V)</th>
+                    <th>V₁ ทดลอง</th><th>V₂ ทดลอง</th><th>V₃ ทดลอง</th><th>รวม (V₁+V₂+V₃)</th>
+                    <th>V₁ คำนวณ</th><th>V₂ คำนวณ</th><th>V₃ คำนวณ</th><th>% Error</th>
+                    <th class="no-print" style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="kvlTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="kvlConclusion"><strong>สรุปผลการทดลองที่ 6.1 (KVL)</strong></label>
+            <textarea id="kvlConclusion" data-save="kvlConclusion" rows="2" placeholder="สรุปความสัมพันธ์ระหว่างแรงดันแหล่งจ่าย E และผลรวมแรงดันตกคร่อม..."></textarea>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 6.2 KCL -->
+        <section class="card sim-card" id="sec-kcl">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 6.2: กฎกระแสของเคอร์ชอฟฟ์ (KCL)</h3>
+                <p>ป้อนแรงดัน <strong>5 V และ 12 V</strong> วัดกระแส I₁ (ไหลเข้าโหนด), I₂ และ I₃ (ไหลออกจากโหนด)</p>
+              </div>
+              <div class="mini-chips" style="margin:0;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnKcl5">ตั้งไฟ 5 V</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnKcl12">ตั้งไฟ 12 V</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 6.2 (Simulation: กฎกระแส KCL)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กดปุ่ม <strong>ตั้งไฟ 5 V</strong> สังเกตค่า I₁, I₂, I₃ ที่โหนด A แล้วกด <strong>"＋ บันทึกค่าลงตารางที่ 6.2"</strong></span></label></li>
+              <li><label><input type="checkbox"><span>2. กดปุ่ม <strong>ตั้งไฟ 12 V</strong> แล้วกดบันทึกอีกครั้ง (หรือกด <strong>จำลองทั้ง 5 V และ 12 V</strong>)</span></label></li>
+              <li><label><input type="checkbox"><span>3. เปรียบเทียบค่า I₁ (ไหลเข้า) กับผลรวม I₂ + I₃ (ไหลออก) แล้วเขียนสรุปผล</span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg viewBox="0 0 680 270" class="circuit-svg" aria-label="วงจรทดลอง KCL">
+                <rect width="680" height="270" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="270" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Power Supply -->
+                <g transform="translate(45, 88)">
+                  <rect width="115" height="94" rx="12" fill="#0f172a"/>
+                  <text x="57" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">DC SUPPLY</text>
+                  <rect x="10" y="28" width="95" height="36" rx="6" fill="#020617"/>
+                  <text id="kclSvgE" x="57" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                </g>
+
+                <!-- Wires -->
+                <path d="M 102 88 L 102 56 L 560 56 L 560 220 L 102 220 L 102 182" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="380" y1="56" x2="380" y2="220" stroke="#334155" stroke-width="5"/>
+
+                <!-- Node A -->
+                <circle cx="380" cy="56" r="9" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="380" y="34" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700">Node A: I₁ = I₂ + I₃</text>
+
+                <!-- I1 badge -->
+                <rect x="195" y="38" width="120" height="34" rx="17" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+                <text id="kclSvgI1" x="255" y="59" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">I1 → 174.5 mA</text>
+
+                <!-- R1 branch (I2) -->
+                <rect x="336" y="106" width="88" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                <text id="kclSvgR1" x="380" y="130" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">R1: 100 Ω</text>
+                <text id="kclSvgI2" x="380" y="149" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">I2: 120.0 mA</text>
+
+                <!-- R2 branch (I3) -->
+                <rect x="516" y="106" width="88" height="58" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+                <text id="kclSvgR2" x="560" y="130" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">R2: 220 Ω</text>
+                <text id="kclSvgI3" x="560" y="149" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">I3: 54.5 mA</text>
+              </svg>
+              <div class="meter-strip three-meters">
+                <div class="meter-box violet"><span class="m-label">I<sub>1</sub> (ไหลเข้า)</span><strong class="m-val" id="kclM1">174.5 mA</strong></div>
+                <div class="meter-box teal"><span class="m-label">I<sub>2</sub> (สาขา 1)</span><strong class="m-val" id="kclM2">120.0 mA</strong></div>
+                <div class="meter-box blue"><span class="m-label">I<sub>3</sub> (สาขา 2)</span><strong class="m-val" id="kclM3">54.5 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label for="kclESlider">แรงดันแหล่งจ่าย (E)</label>
+                  <strong class="mono-badge" id="kclEBadge">12.0 V</strong>
+                </div>
+                <input type="range" id="kclESlider" min="0" max="24" step="0.5" value="12" class="slider blue-slider">
+              </div>
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="field"><label for="kclR1">R<sub>1</sub> (Ω)</label><input type="number" id="kclR1" value="100" min="1"></div>
+                  <div class="field"><label for="kclR2">R<sub>2</sub> (Ω)</label><input type="number" id="kclR2" value="220" min="1"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btnRecordKcl">＋ บันทึกค่าลงตารางที่ 6.2</button>
+              <button type="button" class="btn btn-outline btn-block btn-sm" id="btnSimKclBoth">⚡ จำลองทั้ง 5 V และ 12 V</button>
+            </div>
+          </div>
+
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row"><h4>ตารางที่ 6.2: แสดงค่ากระแสไฟฟ้า (KCL)</h4></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>แรงดัน E</th>
+                    <th>I₁ ทดลอง</th><th>I₂ ทดลอง</th><th>I₃ ทดลอง</th><th>I₂+I₃</th>
+                    <th>I₁ คำนวณ</th><th>I₂ คำนวณ</th><th>I₃ คำนวณ</th><th>% Error</th>
+                  </tr>
+                </thead>
+                <tbody id="kclTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="kclConclusion"><strong>สรุปผลการทดลองที่ 6.2 (KCL)</strong></label>
+            <textarea id="kclConclusion" data-save="kclConclusion" rows="2" placeholder="สรุปความสัมพันธ์ระหว่างกระแสไหลเข้า I₁ กับผลรวมกระแสไหลออก I₂ + I₃..."></textarea>
+          </div>
+        </section>
+
+        <!-- Section 4: 2-Loop Matrix Solver (Bonus from Example 5) -->
+        <section class="card" id="sec-mesh">
+          <div class="card-header">
+            <div class="section-num">4</div>
+            <div>
+              <h3>เครื่องมือเสริม: แก้สมการเคอร์ชอฟฟ์ 2 ลูป (ตัวอย่างที่ 5 ใน LAB 6)</h3>
+              <p>ป้อนเมทริกซ์ <code>[R]·[I] = [V]</code> (ค่าเริ่มต้นตรงกับตัวอย่าง MatLab ในคู่มือ: R=[40 30; 30 50], V=[9; 4.5])</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                <div class="field"><label>R₁₁ (Ω)</label><input type="number" id="mR11" value="40" step="any"></div>
+                <div class="field"><label>R₁₂ (Ω)</label><input type="number" id="mR12" value="30" step="any"></div>
+                <div class="field"><label>V₁ (V)</label><input type="number" id="mV1" value="9" step="any"></div>
+                <div class="field"><label>R₂₁ (Ω)</label><input type="number" id="mR21" value="30" step="any"></div>
+                <div class="field"><label>R₂₂ (Ω)</label><input type="number" id="mR22" value="50" step="any"></div>
+                <div class="field"><label>V₂ (V)</label><input type="number" id="mV2" value="4.5" step="any"></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnSolveMesh" style="margin-top:12px;">คำนวณกระแสลูป</button>
+            </div>
+            <div class="info-box" style="display:flex;flex-direction:column;justify-content:center;">
+              <div id="meshResult" style="font-family:var(--font-mono);font-size:15px;line-height:1.9;"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 3: กฎของเคอร์ชอฟฟ์ (KVL / KCL) อ้างอิง LAB 6
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab3.js"></script>
+</body>
+</html>

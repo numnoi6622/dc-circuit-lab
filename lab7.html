@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 7: การวัด AC 1 เฟส และการปรับปรุง Power Factor | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 7</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-lamp"><span class="nav-dot" id="dot-lamp">2</span>การทดลอง 1: โหลดหลอดไฟ &amp; C</a></li>
+          <li><a href="#sec-pfc"><span class="nav-dot" id="dot-pfc">3</span>การทดลอง 2: Power Triangle &amp; PFC</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">4</span>คำถาม 5 ข้อ &amp; สรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item active"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">อ้างอิง: LAB 8 pf_sim (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 07</span>
+            <strong>AC 1 เฟส &amp; Power Factor Correction</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 7: การวัดในวงจรไฟฟ้ากระแสสลับ 1 เฟส และการปรับปรุงค่าเพาเวอร์แฟคเตอร์</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 8 pf_sim — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 7 • อ้างอิง LAB 8 pf_sim (Fundamental of Electrical)</div>
+            <h2>การวัดในวงจรไฟฟ้ากระแสสลับ 1 เฟส &amp; การปรับปรุง Power Factor</h2>
+            <p>
+              ทดลองเปิด/ปิดสวิตช์โหลดหลอดอินแคนเดสเซนต์และตัวเก็บประจุ (<code>20 µF, 40 µF</code>) บนผังวงจรจริง
+              พร้อมจำลอง <strong>Power Triangle</strong> เพื่อคำนวณขนาดคาปาซิเตอร์แก้ไข Power Factor ให้ได้ตามเป้าหมาย
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">ตารางที่ 1</span><strong id="statLampRows">0 / 4 เงื่อนไข</strong></div>
+            <div class="stat-pill"><span class="stat-label">PF ปัจจุบัน (วงจร 1)</span><strong id="statPfNow">1.00</strong></div>
+            <div class="stat-pill"><span class="stat-label">C แก้ไข (ส่วนที่ 2)</span><strong id="statCapFix">91.9 µF</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–6</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Objectives & Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และทฤษฎี</h3><p>เครื่องวัดไฟฟ้ากระแสสลับ 1 เฟส และสามเหลี่ยมกำลังไฟฟ้า (Power Triangle)</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>เพิ่มทักษะในการใช้เครื่องมือวัดในวงจรไฟฟ้ากระแสสลับ 1 เฟส (V, A, W, kWh, PF Meter)</li>
+                <li>ศึกษาการวัดและคำนวณกำลังไฟฟ้าจริง (P), รีแอกทีฟ (Q), ปรากฏ (S) และ Power Factor</li>
+                <li>ศึกษาวิธีการปรับปรุงค่า Power Factor และเลือกขนาด Capacitance (C) ให้เหมาะสม</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ (Power Triangle)</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">S = V × I</span><small>กำลังไฟฟ้าปรากฏ (VA)</small></div>
+                <div class="formula-card"><span class="formula-eq">P = V·I·cos φ</span><small>กำลังไฟฟ้าจริง (W)</small></div>
+                <div class="formula-card"><span class="formula-eq">Q = V·I·sin φ</span><small>กำลังไฟฟ้ารีแอกทีฟ (var)</small></div>
+                <div class="formula-card"><span class="formula-eq">Q<sub>C</sub> = P(tan φ₁−tan φ₂)</span><small>C = Q<sub>C</sub> / (2πfV²)</small></div>
+              </div>
+              <p class="formula-note">
+                ข้อดีของการแก้ PF: กระแสรวมลดลง → ลดกำลังสูญเสียในสาย → ระดับแรงดันดีขึ้น → ลดค่าปรับของการไฟฟ้า
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 1 Lamp + Capacitor -->
+        <section class="card sim-card" id="sec-lamp">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 1: การวัดในวงจร AC 1 เฟส (หลอดอินแคนเดสเซนต์ + ตัวเก็บประจุ)</h3>
+                <p>คลิกสวิตช์ <strong>S1, S2, S3, S4</strong> บนแผนภาพวงจรเพื่อบันทึกค่าลงตารางที่ 1 (ตรงตามคู่มือ LAB 8)</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="btnRecordLamp">＋ บันทึกค่าลงตารางที่ 1</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 1 (Simulation: S1–S4)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เปิดเฉพาะ <strong>S1</strong> (หลอดไฟ 1 ดวง) อ่านค่า V, I, P, cos φ จากเพาเวอร์มิเตอร์ แล้วกดบันทึก</span></label></li>
+              <li><label><input type="checkbox"><span>2. เปิด <strong>S1 + S2</strong> (หลอดไฟ 3 ดวง) สังเกตกระแส I และกำลังไฟฟ้า P ที่เพิ่มขึ้น แล้วกดบันทึก</span></label></li>
+              <li><label><input type="checkbox"><span>3. เปิดเพิ่ม <strong>S3</strong> (<code>+20 µF</code>) และ <strong>S4</strong> (<code>+40 µF</code>) สังเกตการเปลี่ยนเครื่องหมายและค่า cos φ (Leading) แล้วกดบันทึก</span></label></li>
+            </ul>
+          </div>
+
+          <!-- Interactive Circuit -->
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 225" aria-label="วงจรการทดลอง AC 1 เฟส">
+              <defs>
+                <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="225" fill="url(#g1)"/>
+              <!-- AC Source -->
+              <rect x="28" y="64" width="120" height="96" rx="12" fill="#0f172a"/>
+              <text x="88" y="88" text-anchor="middle" fill="#94a3b8" font-size="10.5">AC 1-PHASE</text>
+              <text x="88" y="116" text-anchor="middle" fill="#38bdf8" font-size="17" font-weight="700" font-family="JetBrains Mono, monospace">220 V</text>
+              <text x="88" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="JetBrains Mono, monospace">50 Hz</text>
+              <!-- Bus Wires -->
+              <path d="M 148 76 L 690 76 M 148 148 L 148 190 L 690 190" stroke="#334155" stroke-width="4" fill="none"/>
+              <!-- Power Meter box -->
+              <rect x="172" y="48" width="124" height="58" rx="9" fill="#041713" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="234" y="68" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">POWER METER</text>
+              <text id="pmSvgText" x="234" y="90" text-anchor="middle" fill="#facc15" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">0.0W | PF=1.00</text>
+              <!-- 4 Branch lines -->
+              <line x1="365" y1="76" x2="365" y2="190" stroke="#334155" stroke-width="3.5"/>
+              <line x1="470" y1="76" x2="470" y2="190" stroke="#334155" stroke-width="3.5"/>
+              <line x1="575" y1="76" x2="575" y2="190" stroke="#0284c7" stroke-width="3.5"/>
+              <line x1="675" y1="76" x2="675" y2="190" stroke="#0284c7" stroke-width="3.5"/>
+              <!-- Lamps -->
+              <circle id="lamp1Glow" cx="365" cy="148" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <text x="365" y="152" text-anchor="middle" font-size="11" font-weight="700">1 หลอด</text>
+              <circle id="lamp2Glow" cx="470" cy="148" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <text x="470" y="152" text-anchor="middle" font-size="10.5" font-weight="700">2 หลอด</text>
+              <!-- Caps -->
+              <rect x="548" y="130" width="54" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="575" y="152" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">20 µF</text>
+              <rect x="648" y="130" width="54" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="675" y="152" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">20 µF</text>
+            </svg>
+            <!-- Clickable Switches right on the circuit -->
+            <button type="button" class="ckt-node-btn active" id="btnS1" style="left:48%; top:46%;">S1: ON</button>
+            <button type="button" class="ckt-node-btn" id="btnS2" style="left:61.8%; top:46%;">S2: OFF</button>
+            <button type="button" class="ckt-node-btn" id="btnS3" style="left:75.6%; top:46%;">S3: OFF</button>
+            <button type="button" class="ckt-node-btn" id="btnS4" style="left:88.8%; top:46%;">S4: OFF</button>
+          </div>
+
+          <div class="meter-strip four-meters">
+            <div class="meter-box blue"><span class="m-label">กระแส I (A)</span><strong class="m-val" id="lMI">0.455 A</strong></div>
+            <div class="meter-box teal"><span class="m-label">กำลังจริง P (W)</span><strong class="m-val" id="lMP">100.0 W</strong></div>
+            <div class="meter-box amber"><span class="m-label">รีแอกทีฟ Q (var)</span><strong class="m-val" id="lMQ">0.0 var</strong></div>
+            <div class="meter-box violet"><span class="m-label">Power Factor (cos φ)</span><strong class="m-val" id="lMPf">1.00 Unity</strong></div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:14px;">
+            <table class="data-table compact-table">
+              <thead>
+                <tr><th>เงื่อนไข</th><th>V (V)</th><th>I (A)</th><th>P (W)</th><th>S = VI (VA)</th><th>Q (var)</th><th>cos φ</th><th class="no-print" style="width:40px;"></th></tr>
+              </thead>
+              <tbody id="lampTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 2 Power Triangle & PFC -->
+        <section class="card sim-card" id="sec-pfc">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 2: การปรับปรุงค่าเพาเวอร์แฟคเตอร์ (Power Triangle &amp; PFC)</h3>
+                <p>ปรับค่าโหลด <strong>P</strong>, <strong>PF เดิม</strong> และ <strong>PF เป้าหมาย</strong> เพื่อคำนวณขนาด Capacitor (<code>kvar / µF</code>) และดูสามเหลี่ยมกำลัง</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm no-print" id="btnLoadEx5">📌 โหลดโจทย์ข้อ 5 (2,500 W → 0.95)</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 2 (Simulation: Power Factor Correction)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กำหนดกำลังไฟฟ้า P, PF เดิม (Lagging) และ PF เป้าหมายที่ต้องการปรับปรุง (หรือกดโหลดโจทย์ข้อ 5)</span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกต <strong>Power Triangle</strong> ว่าการเพิ่ม C ช่วยลดค่า Q และขนาด S (กระแสรวม I) ลงอย่างไร</span></label></li>
+            </ul>
+          </div>
+
+          <div class="circuit-layout">
+            <div class="canvas-wrap">
+              <canvas id="powerTriangleCanvas" width="600" height="300"></canvas>
+            </div>
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="field"><label for="pfcP">กำลัง P (W)</label><input type="number" id="pfcP" value="2500" min="100" step="100"></div>
+                  <div class="field"><label for="pfcV">แรงดัน V (V)</label><input type="number" id="pfcV" value="220" min="100" step="10"></div>
+                  <div class="field"><label for="pfcPf1">PF เดิม (cos φ₁)</label><input type="number" id="pfcPf1" value="0.75" min="0.2" max="0.99" step="0.01"></div>
+                  <div class="field"><label for="pfcPf2">PF ใหม่ (cos φ₂)</label><input type="number" id="pfcPf2" value="0.95" min="0.5" max="1" step="0.01"></div>
+                </div>
+              </div>
+              <div class="meter-strip" style="grid-template-columns:1fr 1fr;">
+                <div class="meter-box blue"><span class="m-label">Q<sub>C</sub> ที่ต้องชดเชย</span><strong class="m-val" id="pfcQc">1.38 kvar</strong></div>
+                <div class="meter-box teal"><span class="m-label">ขนาด Capacitor</span><strong class="m-val" id="pfcCap">90.9 µF</strong></div>
+                <div class="meter-box amber"><span class="m-label">กระแสเดิม I₁</span><strong class="m-val" id="pfcI1">15.15 A</strong></div>
+                <div class="meter-box violet"><span class="m-label">กระแสใหม่ I₂</span><strong class="m-val" id="pfcI2">11.96 A</strong></div>
+              </div>
+              <div class="info-box" style="padding:10px 12px;font-size:12.5px;" id="pfcSaveNote"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Questions (exact from LAB 8) -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">4</div>
+            <div><h3>คำถามท้ายการทดลอง 5 ข้อและสรุปผล</h3><p>ตรงตามคำถามในคู่มือปฏิบัติการ LAB 8 pf_sim</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 1:</strong> หลอดไฟอินแคนเดสเซนต์ 1 หลอด (100 W, 220 V) มีลักษณะเป็นโหลดแบบใด?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q1" value="R" data-save="q1"> Resistive Load (ความต้านทาน)</label>
+                <label><input type="radio" name="q1" value="L" data-save="q1"> Inductive Load (เหนี่ยวนำ)</label>
+                <label><input type="radio" name="q1" value="C" data-save="q1"> Capacitive Load (เก็บประจุ)</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 2:</strong> หลอดไฟ 100 W จำนวน 6 ดวง เปิดนาน 30 นาที มิเตอร์ kWh จะอ่านได้กี่หน่วย (kWh)?</p>
+              <div class="quiz-inline"><input type="number" step="any" id="q2" data-save="q2" placeholder="เช่น 0.3"><span>kWh</span></div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 3:</strong> บ้านใช้หลอดไส้ 40W×3 (2ชม.), ฟลูออเรสเซนต์ 36W×5 (5ชม.), ทีวี 72W×2 (9ชม.) ค่าไฟ 30 วัน (หน่วยละ 2 บาท) คือกี่บาท?</p>
+              <div class="quiz-inline"><input type="number" step="any" id="q3" data-save="q3" placeholder="บาท"><span>บาท/เดือน</span></div>
+              <div class="quiz-feedback" id="fb-q3"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 4:</strong> เพราะเหตุใดจึงต้องมีการแก้ไขค่า Power Factor ในระบบไฟฟ้า?</p>
+              <textarea id="q4" data-save="q4" rows="2" placeholder="อธิบายเรื่องการลดกระแส กำลังสูญเสีย และค่าปรับ..."></textarea>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>ข้อ 5:</strong> อาคารใช้ P = 2,500 W, 220 V, I = 15.2 A (Lagging) แก้เป็น PF = 0.95 Lagging ต้องใช้ C กี่ µF?</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="q5" data-save="q5" placeholder="µF"><span>µF</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q5"></div>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 7</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปผลการวัดวงจร AC 1 เฟส และการปรับปรุง Power Factor..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 7: AC 1 เฟส &amp; Power Factor (อ้างอิง LAB 8 pf_sim)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab7.js"></script>
+</body>
+</html>

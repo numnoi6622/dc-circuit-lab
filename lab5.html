@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 5: การวัดไฟฟ้ากระแสสลับ (AC Measurement) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .scope-wrap {
+      background: #0b1220;
+      border: 3px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+    .scope-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #041512;
+    }
+    .scope-hud {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+    .ch1-tag { color: #facc15; font-weight: 700; }
+    .ch2-tag { color: #38bdf8; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 5</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-probe"><span class="nav-dot">2</span>การทดลอง 1: ตรวจสอบสาย Probe</a></li>
+          <li><a href="#sec-wave"><span class="nav-dot" id="dot-wave">3</span>การทดลอง 2: รูปคลื่น &amp; ตารางเวลา</a></li>
+          <li><a href="#sec-phase"><span class="nav-dot" id="dot-phase">4</span>การทดลอง 3: Phase Shift (RC)</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">5</span>คำถามและสรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item active"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">อ้างอิง: LAB 2 AC (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 05</span>
+            <strong>การวัดไฟฟ้ากระแสสลับ (AC Measurement)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 5: การวัดไฟฟ้ากระแสสลับ (AC Measurement)</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 2 AC — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 5 • อ้างอิง LAB 2 AC (Fundamental of Electrical)</div>
+            <h2>การวัดไฟฟ้ากระแสสลับและออสซิลโลสโคปเสมือน</h2>
+            <p>
+              ดูผังวงจรการทดลองจริงและ <strong>คลิกปรับค่าอุปกรณ์บนวงจรได้โดยตรง</strong> ทั้งแหล่งจ่าย Function Generator,
+              สายโพรบ (`×1 / ×10`), ตัวต้านทาน `R`, ตัวเก็บประจุ `C` พร้อมหน้าจอออสซิลโลสโคป 2 ช่องแบบเรียลไทม์
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">ตารางที่ 1 (t = 0–1 ms)</span><strong id="statWave">0 / 11 แถว</strong></div>
+            <div class="stat-pill"><span class="stat-label">Phase Shift ปัจจุบัน</span><strong id="statPhase">0.0°</strong></div>
+            <div class="stat-pill"><span class="stat-label">V<sub>rms</sub> (CH2)</span><strong id="statVrms">0.00 V</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–4</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Objectives & Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div>
+              <h3>วัตถุประสงค์และทฤษฎีการวัดไฟฟ้ากระแสสลับ</h3>
+              <p>สรุปหลักการสำคัญจากคู่มือปฏิบัติการ LAB 2 AC</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>ฝึกการใช้เครื่องวัดไฟฟ้ากระแสสลับ (มัลติมิเตอร์ AC) และออสซิลโลสโคป (Oscilloscope)</li>
+                <li>ตรวจสอบและปรับชดเชยสายโพรบ (`Under / Correct / Over`) รวมถึงสวิตช์ `×1 / ×10` ได้</li>
+                <li>อ่านค่าสำคัญของสัญญาณซายน์ ได้แก่ `V_p`, `V_p-p`, `V_rms`, คาบเวลา `T`, ความถี่ `f` และ `ω`</li>
+                <li>วัดมุมต่างเฟส (Phase Shift) ระหว่างแรงดันในวงจร RC และคำนวณค่า `X_C`, `C` ได้</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ (AC &amp; วงจร RC)</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">V<sub>rms</sub> = V<sub>P</sub> / √2</span><small>≈ 0.707 × V<sub>P</sub></small></div>
+                <div class="formula-card"><span class="formula-eq">V<sub>P-P</sub> = 2 × V<sub>P</sub></span><small>แรงดันยอดถึงยอด</small></div>
+                <div class="formula-card"><span class="formula-eq">f = 1 / T , ω = 2πf</span><small>ความถี่ (Hz) &amp; rad/s</small></div>
+                <div class="formula-card"><span class="formula-eq">X<sub>C</sub> = 1 / (2πfC)</span><small>รีแอกแตนซ์ตัวเก็บประจุ</small></div>
+              </div>
+              <p class="formula-note">
+                มุมเฟสวงจร RC: <code>Z = √(R² + X<sub>C</sub>²)</code> , <code>φ = (Δt / T) × 360°</code>
+              </p>
+            </div>
+          </div>
+          <div class="info-box" style="margin-top:12px;font-size:13px;">
+            <strong>⚠️ ข้อควรระวังในการต่อโพรบออสซิลโลสโคป:</strong>
+            สายกราวด์ของโพรบ CH1 และ CH2 เชื่อมถึงกันภายในเครื่อง ดังนั้นต้องต่อสายกราวด์ของทั้งสองช่องที่จุดอ้างอิงเดียวกัน (<strong>G</strong>) เสมอ เพื่อป้องกันการลัดวงจรในวงจรทดลอง
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 1 Probe Compensation -->
+        <section class="card sim-card" id="sec-probe">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div>
+              <h3>การทดลองที่ 1: ตรวจสอบสายนำสัญญาณ (Probe Compensation)</h3>
+              <p>คลิกปรับสกรูชดเชย (<code>Under / Correct / Over</code>) และสวิตช์ <code>×1 / ×10</code> <strong>บนแผนภาพวงจรได้โดยตรง</strong></p>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 1 (Simulation: ตรวจสอบสาย Probe)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. คลิกปุ่ม <strong>Under / Correct / Over</strong> บนกล่องสายโพรบ CH1 แล้วสังเกตการเปลี่ยนแปลงของมุมคลื่นสี่เหลี่ยม CAL 2 Vp-p</span></label></li>
+              <li><label><input type="checkbox"><span>2. คลิกปุ่ม <strong>×10 / ×1</strong> บนกล่องสายโพรบ CH2 เพื่อเปรียบเทียบขนาดสัญญาณเมื่อลดทอน 10 เท่า</span></label></li>
+            </ul>
+          </div>
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 155" aria-label="แผนภาพการต่อสายโพรบกับขั้ว CAL">
+              <defs>
+                <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="155" fill="url(#g1)"/>
+              <!-- CAL Terminal -->
+              <rect x="28" y="32" width="145" height="90" rx="10" fill="#0f172a"/>
+              <text x="100" y="56" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">ขั้ว CAL บนเครื่อง</text>
+              <text x="100" y="80" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">2 Vp-p</text>
+              <text x="100" y="101" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="JetBrains Mono, monospace">1 kHz Square</text>
+              <!-- Wire to CH1 & CH2 probe boxes -->
+              <path d="M 173 60 L 265 60 M 173 95 L 265 95" stroke="#f59e0b" stroke-width="3.5"/>
+              <circle cx="173" cy="60" r="5" fill="#facc15"/>
+              <circle cx="173" cy="95" r="5" fill="#38bdf8"/>
+              <!-- CH1 Probe Box -->
+              <rect x="265" y="24" width="225" height="52" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <text x="280" y="46" fill="#854d0e" font-size="11.5" font-weight="700">สายโพรบ CH1 (×1)</text>
+              <text x="280" y="65" fill="#713f12" font-size="10.5">ปรับสกรูชดเชย:</text>
+              <!-- CH2 Probe Box -->
+              <rect x="265" y="86" width="225" height="50" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="280" y="115" fill="#075985" font-size="11.5" font-weight="700">สายโพรบ CH2 — สวิตช์ลดทอน:</text>
+              <!-- Wires to Scope -->
+              <path d="M 490 50 L 580 50 M 490 111 L 580 111" stroke="#334155" stroke-width="3.5"/>
+              <!-- Scope Input -->
+              <rect x="580" y="30" width="150" height="94" rx="10" fill="#041713" stroke="#334155" stroke-width="2.5"/>
+              <text x="655" y="55" text-anchor="middle" fill="#facc15" font-size="12" font-weight="700">CH1 IN (1 V/DIV)</text>
+              <text x="655" y="86" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">CH2 IN (0.5 V/DIV)</text>
+              <text x="655" y="109" text-anchor="middle" fill="#86efac" font-size="10.5">TIME: 0.5 ms/DIV</text>
+            </svg>
+            <!-- In-circuit clickable controls -->
+            <button type="button" class="ckt-node-btn" data-comp="under" style="left:51%; top:40%;">Under</button>
+            <button type="button" class="ckt-node-btn active" data-comp="correct" style="left:57.5%; top:40%;">Correct</button>
+            <button type="button" class="ckt-node-btn" data-comp="over" style="left:63%; top:40%;">Over</button>
+            <button type="button" class="ckt-node-btn active" id="btnProbeAttToggle" style="left:60%; top:72%;">×10</button>
+          </div>
+
+          <div class="scope-wrap">
+            <canvas id="probeCanvas" width="760" height="250"></canvas>
+            <div class="scope-hud">
+              <span><span class="ch1-tag">CH1:</span> 1 V/DIV | Probe <strong>×1</strong> | สถานะ: <strong id="compBadge">Compensated Correctly</strong></span>
+              <span><span class="ch2-tag">CH2:</span> <strong id="probeCh2Vdiv">0.5 V/DIV</strong> | Probe <strong id="probeCh2Att">×10</strong></span>
+              <span>TIME/DIV: <strong>0.5 ms/DIV</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 2 Sinusoidal Waveform & In-Circuit Controls -->
+        <section class="card sim-card" id="sec-wave">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 2: วงจรแบ่งแรงดัน AC และรูปคลื่นซายน์</h3>
+                <p>ปรับค่า <strong>V<sub>P</sub>, f, R₁, R₂</strong> ได้โดยตรงบนตัวอุปกรณ์ในแผนภาพวงจร (ค่าเริ่มต้นตรงตามคู่มือ <code>2.5 Vp, 1 kHz, 1 kΩ</code>)</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="btnFillWaveTable">⚡ บันทึกค่าเวลา 0.0–1.0 ms ลงตารางที่ 1</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 2 (Simulation: รูปคลื่นซายน์ AC)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. ตั้งค่าบนวงจร: <strong>Vp = 2.5 V</strong>, <strong>f = 1,000 Hz</strong>, <strong>R₁ = R₂ = 1,000 Ω</strong></span></label></li>
+              <li><label><input type="checkbox"><span>2. ปรับสเกล <code>VOLTS/DIV</code> และ <code>TIME/DIV</code> ใต้จอสโคปเพื่ออ่านคลื่น CH1 (Vs) และ CH2 (VR2) ให้ชัดเจน</span></label></li>
+              <li><label><input type="checkbox"><span>3. กด <strong>"⚡ บันทึกค่าเวลา 0.0–1.0 ms ลงตารางที่ 1"</strong> และตรวจสอบค่า V<sub>rms</sub> ในกล่องมัลติมิเตอร์ AC</span></label></li>
+            </ul>
+          </div>
+          <!-- Interactive Circuit with In-Place Editable Controls -->
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 220" aria-label="วงจรการทดลองที่ 2 AC Voltage Divider">
+              <rect width="760" height="220" fill="url(#g1)"/>
+              <!-- Wires -->
+              <path d="M 140 70 L 140 48 L 620 48 L 620 176 L 140 176 L 140 150" fill="none" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Function Generator -->
+              <rect x="42" y="64" width="196" height="92" rx="12" fill="#0f172a"/>
+              <text x="140" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">FUNCTION GENERATOR (~)</text>
+              <text x="140" y="148" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Sine Wave Source</text>
+              <!-- Node 1 & Node 2 & G -->
+              <circle cx="290" cy="48" r="9" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="290" y="52" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">1</text>
+              <circle cx="495" cy="48" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="495" y="52" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">2</text>
+              <circle cx="495" cy="176" r="8" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+              <text x="495" y="198" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">G (GND ร่วม)</text>
+              <!-- R1 box -->
+              <rect x="338" y="26" width="112" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+              <text x="394" y="20" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">R₁ (Ω)</text>
+              <!-- R2 box -->
+              <rect x="564" y="88" width="112" height="44" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+              <text x="620" y="81" text-anchor="middle" fill="#7c2d12" font-size="11.5" font-weight="700">R₂ (Ω)</text>
+              <!-- Probe Callouts -->
+              <path d="M 290 57 L 290 120 L 340 120" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5,4"/>
+              <text x="346" y="124" fill="#a16207" font-size="11" font-weight="700">CH1 → จุด 1–G</text>
+              <path d="M 495 57 L 495 144 L 445 144" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,4"/>
+              <text x="346" y="148" fill="#0369a1" font-size="11" font-weight="700">CH2 → จุด 2–G</text>
+            </svg>
+            <!-- Editable controls directly on circuit components -->
+            <div class="ckt-node-input dark" style="left:13%; top:50%;" title="แรงดันยอด Vp">
+              <input type="number" id="wVp" value="2.5" min="0.5" max="15" step="0.5"><span>Vp</span>
+            </div>
+            <div class="ckt-node-input dark" style="left:24%; top:50%;" title="ความถี่ (Hz)">
+              <input type="number" id="wFreq" value="1000" min="100" max="10000" step="100"><span>Hz</span>
+            </div>
+            <div class="ckt-node-input" style="left:51.8%; top:22%;" title="ความต้านทาน R1">
+              <input type="number" id="wR1" value="1000" min="10" step="100"><span>Ω</span>
+            </div>
+            <div class="ckt-node-input" style="left:81.6%; top:50%;" title="ความต้านทาน R2">
+              <input type="number" id="wR2" value="1000" min="10" step="100"><span>Ω</span>
+            </div>
+          </div>
+
+          <div class="scope-wrap">
+            <canvas id="waveCanvas" width="760" height="290"></canvas>
+            <div class="scope-hud">
+              <span><span class="ch1-tag">CH1 (Vs):</span> <strong id="wHudVs">2.50 Vp</strong></span>
+              <span><span class="ch2-tag">CH2 (VR2):</span> <strong id="wHudVr2">1.25 Vp</strong></span>
+              <span>f = <strong id="wHudF">1000 Hz</strong> | T = <strong id="wHudT">1.00 ms</strong></span>
+              <span>มัลติมิเตอร์ AC (RMS): V<sub>1G</sub>=<strong id="mmV1G">1.77V</strong> • V<sub>12</sub>=<strong id="mmV12">0.88V</strong> • V<sub>2G</sub>=<strong id="mmV2G">0.88V</strong></span>
+            </div>
+            <div class="scope-inline-controls no-print">
+              <div>ปรับสเกลจอ: &nbsp;VOLTS/DIV <select id="wVdiv"><option value="0.5">0.5 V</option><option value="1" selected>1 V</option><option value="2">2 V</option><option value="5">5 V</option></select> &nbsp; TIME/DIV <select id="wTdiv"><option value="0.1" selected>100 µs</option><option value="0.2">200 µs</option><option value="0.5">500 µs</option></select></div>
+              <span id="wHudScale">1 V/DIV • 0.1 ms/DIV</span>
+            </div>
+          </div>
+
+          <div class="table-section" style="margin-top:18px;">
+            <div class="table-header-row"><h4>ตารางที่ 1: แรงดันไฟฟ้า กระแสไฟฟ้า และกำลังไฟฟ้าที่เวลาต่าง ๆ (0.0 – 1.0 ms)</h4></div>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead><tr><th>เวลา t (ms)</th><th>V<sub>S</sub> (V)</th><th>V<sub>R2</sub> (V)</th><th>I (mA)</th><th>P (mW)</th></tr></thead>
+                <tbody id="waveTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-top:14px;">
+            <h4>📋 สรุปคุณลักษณะของรูปคลื่นที่ตัวต้านทาน R₂ (ข้อ 3.1 – 3.10)</h4>
+            <div class="form-grid" id="waveSummaryGrid" style="grid-template-columns:repeat(3,1fr); gap:10px; font-family:var(--font-mono); font-size:12.5px;"></div>
+          </div>
+        </section>
+
+        <!-- Section 4: Exp 3 RC Phase Shift Circuit -->
+        <section class="card sim-card" id="sec-phase">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3: Phase Shift ของวงจร RC</h3>
+                <p>คลิกเลือกวงจร <strong>(ก) / (ข)</strong> และปรับค่า <strong>V<sub>P</sub>, f, R, C</strong> บนตัวอุปกรณ์ในแผนภาพได้โดยตรง</p>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-rc="vc">(ก) V<sub>C</sub> ล้าหลัง V<sub>S</sub></button>
+                <button type="button" class="seg-btn" data-rc="vr">(ข) V<sub>R</sub> นำหน้า V<sub>S</sub></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3 (Simulation: Phase Shift วงจร RC)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือก <strong>(ก) V<sub>C</sub> ล้าหลัง V<sub>S</sub></strong> (<code>3 Vp, 1 kHz, R=1 kΩ, C=0.1 µF</code>) อ่านค่า Δt และมุมเฟส φ บนจอ</span></label></li>
+              <li><label><input type="checkbox"><span>2. สลับเป็น <strong>(ข) V<sub>R</sub> นำหน้า V<sub>S</sub></strong> สังเกตการสลับตำแหน่ง R–C บนวงจรและทิศทางมุมเฟสที่นำหน้า</span></label></li>
+              <li><label><input type="checkbox"><span>3. ลองเปลี่ยนค่า C หรือ f เพื่อสังเกตการเปลี่ยนแปลงของ X<sub>C</sub>, Z และมุมเฟส</span></label></li>
+            </ul>
+          </div>
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 220" aria-label="วงจรการทดลองที่ 3 RC Phase Shift">
+              <rect width="760" height="220" fill="url(#g1)"/>
+              <path d="M 140 64 L 140 48 L 620 48 L 620 176 L 140 176 L 140 156" fill="none" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Function Generator -->
+              <rect x="42" y="64" width="196" height="92" rx="12" fill="#0f172a"/>
+              <text x="140" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">FUNCTION GENERATOR (~)</text>
+              <text x="140" y="148" text-anchor="middle" fill="#cbd5e1" font-size="10.5">AC Signal Source</text>
+              <!-- Nodes -->
+              <circle cx="290" cy="48" r="9" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="290" y="52" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">1</text>
+              <circle cx="495" cy="48" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="495" y="52" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">2</text>
+              <text x="620" y="198" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">G (GND ร่วม)</text>
+              <!-- Series Component (Left) -->
+              <rect x="338" y="26" width="112" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+              <text id="rcTopCompLabel" x="394" y="20" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">R (อนุกรม)</text>
+              <!-- Shunt Component (Right) -->
+              <rect x="564" y="88" width="112" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text id="rcSideCompLabel" x="620" y="81" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="700">C (วัด VC)</text>
+              <!-- Scope note -->
+              <text id="rcProbeNote" x="395" y="138" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700">CH1 → จุด 1–G (Vs) &nbsp;|&nbsp; CH2 → จุด 2–G (Vc)</text>
+            </svg>
+            <!-- In-circuit editable inputs -->
+            <div class="ckt-node-input dark" style="left:13%; top:50%;"><input type="number" id="rcVp" value="3" min="0.5" max="15" step="0.5"><span>Vp</span></div>
+            <div class="ckt-node-input dark" style="left:24%; top:50%;"><input type="number" id="rcFreq" value="1000" min="50" max="10000" step="100"><span>Hz</span></div>
+            <div class="ckt-node-input" id="rcRWrap" style="left:51.8%; top:22%;"><input type="number" id="rcR" value="1000" min="10" step="100"><span>Ω</span></div>
+            <div class="ckt-node-input" id="rcCWrap" style="left:81.6%; top:50%;"><input type="number" id="rcC" value="0.1" min="0.01" step="0.05"><span>µF</span></div>
+          </div>
+
+          <div class="scope-wrap">
+            <canvas id="phaseCanvas" width="760" height="280"></canvas>
+            <div class="scope-hud">
+              <span><span class="ch1-tag">CH1 (Vs):</span> <strong id="pHudVs">3.00 Vp</strong></span>
+              <span><span class="ch2-tag" id="pHudCh2Label">CH2 (Vc):</span> <strong id="pHudV2">0.00 Vp</strong></span>
+              <span>Δt = <strong id="pHudDt">0.000 ms</strong> | φ = <strong id="pHudDeg">0.0°</strong></span>
+            </div>
+          </div>
+
+          <div class="meter-strip four-meters" style="margin-top:12px;">
+            <div class="meter-box blue"><span class="m-label">X<sub>C</sub> = 1/(2πfC)</span><strong class="m-val" id="rcXc">1,591.5 Ω</strong></div>
+            <div class="meter-box teal"><span class="m-label">Z = √(R² + X<sub>C</sub>²)</span><strong class="m-val" id="rcZ">1,879.6 Ω</strong></div>
+            <div class="meter-box violet"><span class="m-label">มุมเฟส (φ)</span><strong class="m-val" id="rcAngle">−32.1°</strong></div>
+            <div class="meter-box amber"><span class="m-label">กระแส I<sub>rms</sub></span><strong class="m-val" id="rcIrms">1.13 mA</strong></div>
+          </div>
+          <div class="info-box" style="margin-top:10px;padding:10px 14px;font-size:13px;" id="rcSummaryText"></div>
+        </section>
+
+        <!-- Section 5: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">5</div>
+            <div><h3>คำถามท้ายการทดลองและสรุปผล</h3><p>อ้างอิงคำถามจากการทดลองที่ 3 ในคู่มือ LAB 2 AC</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> จากการทดลองวงจร RC เพราะเหตุใดรูปคลื่นทั้งสองรูปจึงไม่อินเฟสกัน (In phase)?</p>
+              <textarea id="q1" data-save="q1" rows="2" placeholder="อธิบายคุณสมบัติของตัวเก็บประจุในการเก็บ/คายประจุ..."></textarea>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> ถ้าสัญญาณรูปซายน์มีแรงดันยอด <strong>V<sub>P</sub> = 5 V</strong> จะมีค่า <strong>V<sub>RMS</sub></strong> ประมาณกี่โวลต์?</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="q2" data-save="q2" placeholder="เช่น 3.54"><span>V</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 5 (AC Measurement)</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปการใช้เครื่องออสซิลโลสโคป การอ่านค่า Vp, Vrms, f และมุมเฟส..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 5: การวัดไฟฟ้ากระแสสลับ (อ้างอิง LAB 2 AC)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab5.js"></script>
+</body>
+</html>

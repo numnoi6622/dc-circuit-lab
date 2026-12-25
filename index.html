@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 1: รหัสสีตัวต้านทานและกฎของโอห์ม | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 1</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-resistor-sim"><span class="nav-dot">2</span>การทดลอง 1.1: รหัสสีตัวต้านทาน</a></li>
+          <li><a href="#sec-circuit-sim"><span class="nav-dot">3</span>จำลองวงจรกฎของโอห์ม</a></li>
+          <li><a href="#sec-tables"><span class="nav-dot" id="dot-tables">4</span>ตาราง 1.1–1.4 &amp; กราฟทั้งหมด</a></li>
+          <li><a href="#sec-questions"><span class="nav-dot" id="dot-questions">5</span>สรุปผลและคำถามท้ายแลป</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item active">
+            <a href="index.html" class="lab-link">
+              <span class="lab-num">1</span>
+              <div>
+                <strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong>
+                <small>พร้อมใช้งาน • มี Simulation</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab2.html" class="lab-link">
+              <span class="lab-num">2</span>
+              <div>
+                <strong>วงจรอนุกรมและวงจรขนาน</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 1 DC</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab3.html" class="lab-link">
+              <span class="lab-num">3</span>
+              <div>
+                <strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 6</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab4.html" class="lab-link">
+              <span class="lab-num">4</span>
+              <div>
+                <strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong>
+                <small>พร้อมใช้งาน • Divider Lab</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab5.html" class="lab-link">
+              <span class="lab-num">5</span>
+              <div>
+                <strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab6.html" class="lab-link">
+              <span class="lab-num">6</span>
+              <div>
+                <strong>วงจรเรียงกระแส (Rectifier)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab7.html" class="lab-link">
+              <span class="lab-num">7</span>
+              <div>
+                <strong>AC 1 เฟส &amp; Power Factor</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab8.html" class="lab-link">
+              <span class="lab-num">8</span>
+              <div>
+                <strong>หม้อแปลงไฟฟ้า (Transformer)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab9.html" class="lab-link">
+              <span class="lab-num">9</span>
+              <div>
+                <strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab10.html" class="lab-link">
+              <span class="lab-num">10</span>
+              <div>
+                <strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong>
+                <small>พร้อมใช้งาน • CADe_SIMU Style</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus">
+          <span class="status-dot"></span>
+          <span>บันทึกอัตโนมัติในเบราว์เซอร์</span>
+        </div>
+        <div class="footer-note">Prototype v1.0 • ออกแบบเพื่อการเรียนออนไลน์</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 01</span>
+            <strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>ความคืบหน้า</span>
+              <strong id="progressPct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv" title="ส่งออกตารางเป็น CSV">📊 CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson" title="ส่งออกข้อมูลใบงานทั้งหมด">💾 JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset" title="ล้างข้อมูลทั้งหมด">↺ รีเซ็ต</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Print-only Header -->
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 1: รหัสสีตัวต้านทานและกฎของโอห์ม (Resistor Color Code &amp; Ohm's Law)</h2>
+          <p>รายงานผลการทดลองออนไลน์ — ระบบห้องปฏิบัติการเสมือน</p>
+        </div>
+
+        <!-- Hero Card -->
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 1 • ONLINE INTERACTIVE WORKSHEET</div>
+            <h2>การอ่านรหัสสีตัวต้านทาน และการทดลองกฎของโอห์ม</h2>
+            <p>
+              เลือกแถบสีตัวต้านทานได้เอง ปรับค่าแรงดันไฟฟ้า (V) และค่าความต้านทาน (R)
+              เพื่อจำลองผลการทดลองแบบเรียลไทม์ พร้อมกรอกข้อมูลลงตารางและสร้างกราฟ V–I อัตโนมัติ
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">ตาราง 1 (รหัสสี)</span>
+              <strong id="statColorCount">0 / 5 แถว</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">ตาราง 2 (เปลี่ยน V)</span>
+              <strong id="statOhmCount">0 จุดวัด</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">ตาราง 3 (เปลี่ยน R)</span>
+              <strong id="statVarRCount">0 จุดวัด</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">ตาราง 4 (กำลังไฟฟ้า)</span>
+              <strong id="statPowerCount">0 จุดวัด</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">แรงดันจำลองตอนนี้</span>
+              <strong id="statLiveV">5.0 V</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 0: STUDENT INFO ==================== -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div>
+              <h3>ข้อมูลผู้ทำการทดลอง</h3>
+              <p>กรอกข้อมูลประจำตัวเพื่อแสดงในหัวใบงานเมื่อพิมพ์หรือส่งออกไฟล์ PDF</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="stuName">ชื่อ - นามสกุล</label>
+              <input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี">
+            </div>
+            <div class="field">
+              <label for="stuId">รหัสนักศึกษา</label>
+              <input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567">
+            </div>
+            <div class="field">
+              <label for="stuGroup">กลุ่ม / ตอนเรียน</label>
+              <input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3">
+            </div>
+            <div class="field">
+              <label for="stuDate">วันที่ทำการทดลอง</label>
+              <input type="date" id="stuDate" data-save="student.date">
+            </div>
+            <div class="field">
+              <label for="stuInstructor">อาจารย์ผู้สอน</label>
+              <input type="text" id="stuInstructor" data-save="student.instructor" placeholder="ระบุชื่ออาจารย์ผู้สอน">
+            </div>
+            <div class="field">
+              <label for="stuPartner">เพื่อนร่วมกลุ่ม (ถ้ามี)</label>
+              <input type="text" id="stuPartner" data-save="student.partner" placeholder="ระบุชื่อเพื่อนร่วมกลุ่ม">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 1: OBJECTIVES & THEORY ==================== -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div>
+              <h3>วัตถุประสงค์และทฤษฎีโดยย่อ</h3>
+              <p>สรุปหลักการอ่านค่ารหัสสีตัวต้านทานและความสัมพันธ์ตามกฎของโอห์ม</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>สามารถอ่านค่าความต้านทานและค่าความคลาดเคลื่อนจากแถบสี 4 แถบ และ 5 แถบได้</li>
+                <li>เข้าใจความสัมพันธ์ระหว่างแรงดันไฟฟ้า (V), กระแสไฟฟ้า (I) และความต้านทาน (R)</li>
+                <li>สามารถคำนวณกำลังไฟฟ้า (P) และเขียนกราฟความสัมพันธ์ระหว่างแรงดันและกระแสได้</li>
+                <li>สามารถวิเคราะห์ค่าความคลาดเคลื่อน (% Error) ระหว่างค่าทฤษฎีและค่าที่วัดได้</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ (กฎของโอห์มและกำลังไฟฟ้า)</h4>
+              <div class="formula-grid">
+                <div class="formula-card">
+                  <span class="formula-eq">V = I × R</span>
+                  <small>แรงดันไฟฟ้า (โวลต์, V)</small>
+                </div>
+                <div class="formula-card">
+                  <span class="formula-eq">I = V / R</span>
+                  <small>กระแสไฟฟ้า (แอมแปร์, A)</small>
+                </div>
+                <div class="formula-card">
+                  <span class="formula-eq">R = V / I</span>
+                  <small>ความต้านทาน (โอห์ม, Ω)</small>
+                </div>
+                <div class="formula-card">
+                  <span class="formula-eq">P = V × I = I²R</span>
+                  <small>กำลังไฟฟ้า (วัตต์, W)</small>
+                </div>
+              </div>
+              <p class="formula-note">
+                ค่าความคลาดเคลื่อน (%) = <code>|ค่าที่วัดได้ − ค่าทฤษฎี| / ค่าทฤษฎี × 100</code>
+              </p>
+            </div>
+          </div>
+
+          <details class="ref-collapse">
+            <summary>🎨 ตารางอ้างอิงรหัสสีตัวต้านทาน (คลิกเพื่อเปิด/ซ่อน)</summary>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table class="data-table compact-table" id="colorRefTable">
+                <thead>
+                  <tr>
+                    <th>สี (Color)</th>
+                    <th>หลักที่ 1</th>
+                    <th>หลักที่ 2</th>
+                    <th>หลักที่ 3 (5 แถบ)</th>
+                    <th>ตัวคูณ (Multiplier)</th>
+                    <th>ความคลาดเคลื่อน</th>
+                  </tr>
+                </thead>
+                <tbody id="colorRefBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- ==================== SECTION 2: RESISTOR COLOR CODE SIMULATOR ==================== -->
+        <section class="card sim-card" id="sec-resistor-sim">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>จำลองการเลือกสีตัวต้านทาน (Resistor Color Code Simulator)</h3>
+                <p>เลือกสีแต่ละแถบด้วยตนเอง หรือกรอก/เลือกค่าความต้านทานสำเร็จรูป แล้วกดบันทึกลงตาราง</p>
+              </div>
+              <div class="segmented" role="tablist" aria-label="จำนวนแถบสี">
+                <button type="button" class="seg-btn active" data-bands="4" id="btn4Band">4 แถบสี</button>
+                <button type="button" class="seg-btn" data-bands="5" id="btn5Band">5 แถบสี</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual SVG Resistor Stage -->
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลอง 1.1 (Simulation: รหัสสีตัวต้านทาน)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือกโหมด <strong>4 แถบสี</strong> หรือ <strong>5 แถบสี</strong> จากนั้นคลิกเลือกสีแต่ละแถบ (หรือกด <strong>สุ่มโจทย์แถบสี</strong>)</span></label></li>
+              <li><label><input type="checkbox"><span>2. อ่านค่าความต้านทานตามแถบสีด้วยตนเอง แล้วกด <strong>"＋ บันทึกค่านี้ลงตาราง 1.1"</strong> ให้ครบอย่างน้อย 5 ค่า</span></label></li>
+              <li><label><input type="checkbox"><span>3. พิมพ์ค่าที่อ่านได้ลงในช่อง <em>ค่าที่อ่านได้เอง (Ω)</em> ในตาราง 1.1 เพื่อให้ระบบตรวจคำตอบและคำนวณ % Error</span></label></li>
+            </ul>
+          </div>
+          <div class="resistor-stage">
+            <div class="resistor-svg-wrap" id="resistorSvgWrap">
+              <svg id="resistorSvg" viewBox="0 0 640 160" class="resistor-svg" aria-label="ภาพจำลองตัวต้านทาน">
+                <defs>
+                  <linearGradient id="bodyGrad4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f3dfc1"/>
+                    <stop offset="28%" stop-color="#e7c694"/>
+                    <stop offset="72%" stop-color="#cfa468"/>
+                    <stop offset="100%" stop-color="#9e743c"/>
+                  </linearGradient>
+                  <linearGradient id="bodyGrad5" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8ec5ff"/>
+                    <stop offset="28%" stop-color="#569be6"/>
+                    <stop offset="72%" stop-color="#2f6eb5"/>
+                    <stop offset="100%" stop-color="#1e4b82"/>
+                  </linearGradient>
+                  <linearGradient id="leadGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="45%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                  <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.18"/>
+                  </filter>
+                </defs>
+
+                <!-- Metallic leads -->
+                <rect x="20" y="72" width="600" height="16" rx="4" fill="url(#leadGrad)"/>
+
+                <!-- Resistor Body -->
+                <g filter="url(#dropShadow)">
+                  <path id="resistorBody" d="M 145 36 Q 175 26 200 36 L 440 36 Q 465 26 495 36 Q 515 44 515 80 Q 515 116 495 124 Q 465 134 440 124 L 200 124 Q 175 134 145 124 Q 125 116 125 80 Q 125 44 145 36 Z" fill="url(#bodyGrad4)"/>
+                </g>
+
+                <!-- Specular Highlight -->
+                <path d="M 155 44 L 485 44 Q 495 48 495 54 L 145 54 Q 145 48 155 44 Z" fill="rgba(255,255,255,0.28)"/>
+
+                <!-- Bands Group (rendered dynamically by JS) -->
+                <g id="svgBandsGroup"></g>
+
+                <!-- Band Labels -->
+                <g id="svgBandLabels" font-family="IBM Plex Sans Thai, sans-serif" font-size="11" fill="#475569" text-anchor="middle"></g>
+              </svg>
+            </div>
+
+            <!-- Live Readout Panel -->
+            <div class="resistor-readout">
+              <div class="readout-main">
+                <span class="readout-label">ค่าความต้านทานตามแถบสี</span>
+                <div class="readout-value" id="resNominalDisplay">1 kΩ ±5%</div>
+                <div class="readout-sub" id="resRangeDisplay">ช่วงค่าที่ยอมรับได้: 950 Ω – 1,050 Ω</div>
+              </div>
+              <div class="readout-measured">
+                <div>
+                  <span class="readout-label">ค่าจำลองที่วัดด้วยมัลติมิเตอร์</span>
+                  <div class="measured-value" id="resActualDisplay">1,012 Ω</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnResampleR" title="สุ่มค่าความคลาดเคลื่อนจริงภายใน Tolerance">
+                  🎲 สุ่มค่าจริง
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Preset & Direct Input Bar -->
+          <div class="quick-bar no-print">
+            <div class="quick-presets">
+              <span class="quick-label">ค่าสำเร็จรูป:</span>
+              <button type="button" class="chip" data-preset-r="100">100 Ω</button>
+              <button type="button" class="chip" data-preset-r="220">220 Ω</button>
+              <button type="button" class="chip" data-preset-r="330">330 Ω</button>
+              <button type="button" class="chip" data-preset-r="470">470 Ω</button>
+              <button type="button" class="chip active" data-preset-r="1000">1 kΩ</button>
+              <button type="button" class="chip" data-preset-r="2200">2.2 kΩ</button>
+              <button type="button" class="chip" data-preset-r="4700">4.7 kΩ</button>
+              <button type="button" class="chip" data-preset-r="10000">10 kΩ</button>
+            </div>
+            <div class="direct-r-input">
+              <label for="directRInput">หรือกรอกค่า R (Ω):</label>
+              <input type="number" id="directRInput" min="1" max="99000000" step="any" value="1000">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnApplyDirectR">ตั้งแถบสี</button>
+            </div>
+          </div>
+
+          <!-- Interactive Band Pickers -->
+          <div class="band-pickers no-print" id="bandPickers"></div>
+
+          <div class="sim-footer-actions no-print">
+            <div class="band-summary-text" id="bandSummaryText">แถบสี: น้ำตาล • ดำ • แดง • ทอง</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnRandomResistor">
+                🎲 สุ่มโจทย์แถบสี
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadColorSet">
+                📋 จำลอง 5 ค่ามาตรฐาน
+              </button>
+              <button type="button" class="btn btn-primary" id="btnRecordColor">
+                ＋ บันทึกค่านี้ลงตาราง 1.1
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 3: OHM'S LAW CIRCUIT SIMULATOR ==================== -->
+        <section class="card sim-card" id="sec-circuit-sim">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>จำลองวงจรกฎของโอห์ม (Interactive Ohm's Law Lab)</h3>
+                <p>ปรับแรงดันไฟฟ้า (V) และความต้านทาน (R) เพื่อสังเกตกระแส (I) และกำลังไฟฟ้า (P) ในวงจรจริง</p>
+              </div>
+              <div class="switch-control">
+                <span class="switch-label">สวิตช์จ่ายไฟ</span>
+                <button type="button" class="power-switch on" id="btnPowerSwitch" aria-pressed="true">
+                  <span class="switch-knob"></span>
+                  <span class="switch-text" id="powerSwitchText">ON</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลอง 1.2–1.4 (Simulation: กฎของโอห์มและกำลังไฟฟ้า)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. ตั้งค่า R คงที่ (เช่น <code>1 kΩ</code>) เปิดสวิตช์ <strong>ON</strong> ปรับแรงดัน <strong>V<sub>S</sub></strong> ตั้งแต่ 0–12 V แล้วกดบันทึกลง <strong>ตาราง 1.2</strong> เพื่อดูกราฟ V–I</span></label></li>
+              <li><label><input type="checkbox"><span>2. ตั้งค่า V<sub>S</sub> คงที่ (เช่น <code>10 V</code>) แล้วเปลี่ยนค่า <strong>R</strong> (100 Ω – 4.7 kΩ) กดบันทึกลง <strong>ตาราง 1.3</strong> เพื่อดูกราฟโค้ง I–R</span></label></li>
+              <li><label><input type="checkbox"><span>3. ทดลองเลือกพิกัดวัตต์ (<code>0.25 W – 2 W</code>) และปรับ V<sub>S</sub> สูงขึ้นเพื่อสังเกตคำเตือนกำลังไฟเกินพิกัด แล้วบันทึกลง <strong>ตาราง 1.4</strong></span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <!-- SVG Interactive Circuit -->
+            <div class="circuit-canvas-wrap">
+              <svg id="circuitSvg" viewBox="0 0 680 340" class="circuit-svg" aria-label="วงจรทดลองกฎของโอห์ม">
+                <!-- Background Grid -->
+                <defs>
+                  <pattern id="smallGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+                  </pattern>
+                  <filter id="glowHeat" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="8" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <rect width="680" height="340" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="340" rx="14" fill="url(#smallGrid)"/>
+
+                <!-- Main Wire Loop -->
+                <path id="circuitLoopPath"
+                  d="M 110 120 L 110 60 L 290 60 M 350 60 L 540 60 L 540 120 M 540 240 L 540 290 L 110 290 L 110 210"
+                  fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Complete animated current loop (hidden stroke) -->
+                <path id="currentAnimPath"
+                  d="M 110 60 L 540 60 L 540 290 L 110 290 Z"
+                  fill="none" stroke="transparent"/>
+
+                <!-- Voltmeter Branch (parallel across R) -->
+                <path d="M 540 96 L 620 96 L 620 148 M 620 212 L 620 264 L 540 264"
+                  fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6,4" stroke-linejoin="round"/>
+                <circle cx="540" cy="96" r="5" fill="#0284c7"/>
+                <circle cx="540" cy="264" r="5" fill="#0284c7"/>
+
+                <!-- Animated Current Flow Dots (populated by JS) -->
+                <g id="currentDotsGroup"></g>
+
+                <!-- Power Supply (Left) -->
+                <g transform="translate(50, 118)">
+                  <rect x="0" y="0" width="120" height="94" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                  <text x="60" y="20" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">DC POWER SUPPLY</text>
+                  <rect x="12" y="28" width="96" height="36" rx="6" fill="#020617" stroke="#1e293b"/>
+                  <text id="svgVoltSourceText" x="60" y="53" text-anchor="middle" fill="#38bdf8" font-size="20" font-weight="600" font-family="JetBrains Mono, monospace">5.0 V</text>
+                  <text x="18" y="82" fill="#ef4444" font-size="12" font-weight="700">+</text>
+                  <text x="96" y="82" fill="#94a3b8" font-size="14" font-weight="700">−</text>
+                  <circle id="svgPowerLed" cx="60" cy="78" r="4.5" fill="#22c55e"/>
+                </g>
+
+                <!-- Ammeter (Top, in series) -->
+                <g transform="translate(290, 30)">
+                  <circle cx="30" cy="30" r="30" fill="#ffffff" stroke="#0f766e" stroke-width="4"/>
+                  <text x="30" y="26" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">A</text>
+                  <text id="svgAmmeterText" x="30" y="44" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">5.0mA</text>
+                </g>
+                <text x="320" y="108" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="600" font-family="IBM Plex Sans Thai, sans-serif">แอมมิเตอร์ (ต่ออนุกรม)</text>
+
+                <!-- Overload Glow under Resistor -->
+                <ellipse id="svgHeatGlow" cx="540" cy="180" rx="34" ry="52" fill="#ef4444" opacity="0" filter="url(#glowHeat)"/>
+
+                <!-- Resistor (Right, vertical) -->
+                <g transform="translate(520, 120)">
+                  <rect id="svgCircuitResistorBody" x="0" y="0" width="40" height="120" rx="8" fill="#e7c694" stroke="#9e743c" stroke-width="2"/>
+                  <!-- Synced mini color bands -->
+                  <g id="svgCircuitBands"></g>
+                </g>
+                <text id="svgResistorLabel" x="498" y="176" text-anchor="end" fill="#1e293b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">R = 1 kΩ</text>
+                <text id="svgPowerLabel" x="498" y="196" text-anchor="end" fill="#64748b" font-size="11.5" font-family="JetBrains Mono, monospace">P = 25.0 mW</text>
+
+                <!-- Voltmeter (Far right, parallel) -->
+                <g transform="translate(590, 150)">
+                  <circle cx="30" cy="30" r="30" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+                  <text x="30" y="26" text-anchor="middle" fill="#0284c7" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">V</text>
+                  <text id="svgVoltmeterText" x="30" y="44" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">5.00V</text>
+                </g>
+                <text x="620" y="232" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="600" font-family="IBM Plex Sans Thai, sans-serif">โวลต์มิเตอร์</text>
+
+                <!-- Overload warning badge -->
+                <g id="svgOverloadBadge" transform="translate(220, 210)" opacity="0">
+                  <rect width="200" height="36" rx="18" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+                  <text x="100" y="22" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700" font-family="IBM Plex Sans Thai, sans-serif">⚠ กำลังไฟเกินพิกัดตัวต้านทาน!</text>
+                </g>
+              </svg>
+
+              <!-- Digital Meters Summary -->
+              <div class="meter-strip">
+                <div class="meter-box blue">
+                  <span class="m-label">แรงดันคร่อม R (V)</span>
+                  <strong class="m-val" id="meterV">5.00 V</strong>
+                  <small id="meterVSub">แหล่งจ่าย: 5.0 V</small>
+                </div>
+                <div class="meter-box teal">
+                  <span class="m-label">กระแสที่วัดได้ (I)</span>
+                  <strong class="m-val" id="meterI">5.00 mA</strong>
+                  <small id="meterICalc">ทฤษฎี: 5.00 mA</small>
+                </div>
+                <div class="meter-box amber">
+                  <span class="m-label">กำลังไฟฟ้า (P)</span>
+                  <strong class="m-val" id="meterP">25.0 mW</strong>
+                  <small id="meterPRating">10% ของพิกัด 0.25 W</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls Column -->
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label for="voltageSlider">แรงดันไฟฟ้าแหล่งจ่าย (V<sub>S</sub>)</label>
+                  <div class="num-unit">
+                    <input type="number" id="voltageInput" min="0" max="30" step="0.5" value="5">
+                    <span>V</span>
+                  </div>
+                </div>
+                <input type="range" id="voltageSlider" min="0" max="30" step="0.5" value="5" class="slider blue-slider">
+                <div class="slider-ticks"><span>0V</span><span>5V</span><span>12V</span><span>24V</span><span>30V</span></div>
+                <div class="mini-chips">
+                  <button type="button" class="mini-chip" data-set-v="0">0V</button>
+                  <button type="button" class="mini-chip" data-set-v="2">2V</button>
+                  <button type="button" class="mini-chip" data-set-v="4">4V</button>
+                  <button type="button" class="mini-chip" data-set-v="5">5V</button>
+                  <button type="button" class="mini-chip" data-set-v="8">8V</button>
+                  <button type="button" class="mini-chip" data-set-v="10">10V</button>
+                  <button type="button" class="mini-chip" data-set-v="12">12V</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-head">
+                  <label for="resSimSlider">ความต้านทานในวงจร (R)</label>
+                  <strong class="mono-badge" id="circuitRDisplay">1,000 Ω</strong>
+                </div>
+                <input type="range" id="resSimSlider" min="0" max="100" step="1" value="50" class="slider amber-slider">
+                <div class="slider-ticks"><span>10 Ω</span><span>100 Ω</span><span>1 kΩ</span><span>10 kΩ</span><span>100 kΩ</span></div>
+                <p class="control-hint">เปลี่ยนค่าที่นี่จะอัปเดตแถบสีตัวต้านทานด้านบนให้อัตโนมัติ</p>
+              </div>
+
+              <div class="control-block">
+                <div class="control-head">
+                  <label for="wattageSelect">พิกัดกำลังตัวต้านทาน</label>
+                  <select id="wattageSelect" class="select-sm">
+                    <option value="0.25" selected>1/4 W (0.25 W)</option>
+                    <option value="0.5">1/2 W (0.50 W)</option>
+                    <option value="1">1 W</option>
+                    <option value="2">2 W</option>
+                  </select>
+                </div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="chkNoise" checked>
+                  <span>จำลองความคลาดเคลื่อนจริง (Tolerance + มิเตอร์ ±1%)</span>
+                </label>
+              </div>
+
+              <div class="power-alert" id="powerAlert" style="display:none;">
+                ⚠️ กำลังไฟฟ้าสูงเกินพิกัดตัวต้านทาน! ควรลดแรงดันหรือเพิ่มค่าความต้านทาน
+              </div>
+
+              <div class="control-actions">
+                <button type="button" class="btn btn-primary btn-block" id="btnRecordOhm">
+                  ＋ บันทึกจุดวัดลงตาราง 1.2 (R คงที่, เปลี่ยน V)
+                </button>
+                <div class="action-pair">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnRecordVarR">
+                    ＋ ตาราง 1.3 (เปลี่ยน R)
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnRecordPower">
+                    ＋ ตาราง 1.4 (กำลัง P)
+                  </button>
+                </div>
+                <button type="button" class="btn btn-outline btn-block" id="btnAutoSweep">
+                  ⚡ จำลองตาราง 1.2 อัตโนมัติ (0–12V)
+                </button>
+                <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnDemoAll">
+                  ✨ โหลดข้อมูลตัวอย่างครบทั้งใบงาน (1.1–1.4)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 4: WORKSHEET TABLES & GRAPH ==================== -->
+        <section class="card" id="sec-tables">
+          <div class="card-header">
+            <div class="section-num">4</div>
+            <div>
+              <h3>ตารางบันทึกผลการทดลองและกราฟความสัมพันธ์</h3>
+              <p>ข้อมูลจากเครื่องมือจำลองจะถูกเพิ่มลงตาราง หรือสามารถพิมพ์แก้ไขคำตอบลงในช่องได้โดยตรง</p>
+            </div>
+          </div>
+
+          <!-- Table 1.1: Resistor Color Code -->
+          <div class="table-section">
+            <div class="table-header-row">
+              <h4>ตารางที่ 1.1: การอ่านค่ารหัสสีและตรวจสอบช่วงความคลาดเคลื่อน (Tolerance)</h4>
+              <div class="no-print" style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddColorRow">＋ เพิ่มแถว</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearColorTable">ล้างตาราง</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="colorResultTable">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">ข้อ</th>
+                    <th>แถบสีที่เลือก</th>
+                    <th style="width:128px;">ค่าที่อ่านได้เอง (Ω)</th>
+                    <th style="width:110px;">ค่าทฤษฎี (Ω)</th>
+                    <th style="width:128px;">ช่วงที่ยอมรับได้ (Ω)</th>
+                    <th style="width:105px;">ค่าที่วัดได้ (Ω)</th>
+                    <th style="width:80px;">% Error</th>
+                    <th style="width:92px;">ผลตรวจ</th>
+                    <th class="no-print" style="width:42px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="colorTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 1.2: Ohm's Law (Vary V, Fixed R) -->
+          <div class="table-section" style="margin-top: 28px;">
+            <div class="table-header-row">
+              <h4>ตารางที่ 1.2: กฎของโอห์ม — เปลี่ยนแรงดันไฟฟ้า (V), ค่าความต้านทาน (R) คงที่</h4>
+              <div class="no-print" style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddOhmRow">＋ เพิ่มแถว</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearOhmTable">ล้างตาราง</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="ohmResultTable">
+                <thead>
+                  <tr>
+                    <th style="width:52px;">ครั้งที่</th>
+                    <th>แรงดัน V (V)</th>
+                    <th>ความต้านทาน R (Ω)</th>
+                    <th>กระแสทฤษฎี I<sub>calc</sub> (mA)</th>
+                    <th>กระแสที่วัดได้ I<sub>meas</sub> (mA)</th>
+                    <th>R คำนวณ V/I (Ω)</th>
+                    <th>กำลัง P (mW)</th>
+                    <th>% Error</th>
+                    <th class="no-print" style="width:42px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="ohmTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Live V-I Graph -->
+          <div class="graph-section">
+            <div class="table-header-row">
+              <div>
+                <h4>กราฟที่ 1: ความสัมพันธ์ระหว่างแรงดันไฟฟ้า (V) และกระแสไฟฟ้า (I)</h4>
+                <p class="muted-small">อัปเดตอัตโนมัติจากตารางที่ 1.2 — เส้นตรงแสดงความสัมพันธ์แปรผันตรง (I ∝ V)</p>
+              </div>
+              <div class="graph-stats" id="graphStats">
+                ความชัน (Slope): <strong>—</strong> &nbsp;|&nbsp; R จากกราฟ: <strong>—</strong>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="viChartCanvas" width="840" height="300"></canvas>
+            </div>
+          </div>
+
+          <!-- Table 1.3: Ohm's Law (Vary R, Fixed V) -->
+          <div class="table-section" style="margin-top: 32px; padding-top: 22px; border-top: 2px solid var(--border);">
+            <div class="table-header-row">
+              <div>
+                <h4>ตารางที่ 1.3: กฎของโอห์ม — เปลี่ยนความต้านทาน (R), แรงดันไฟฟ้า (V) คงที่</h4>
+                <p class="muted-small">สังเกตความสัมพันธ์แบบแปรผกผันระหว่างกระแสไฟฟ้า (I) และความต้านทาน (R)</p>
+              </div>
+              <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnAutoSweepR">⚡ จำลองชุด R (100Ω–4.7kΩ)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddVarRRow">＋ เพิ่มแถว</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearVarRTable">ล้างตาราง</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="varRResultTable">
+                <thead>
+                  <tr>
+                    <th style="width:52px;">ครั้งที่</th>
+                    <th>แรงดัน V (V)</th>
+                    <th>ความต้านทาน R (Ω)</th>
+                    <th>กระแสทฤษฎี I<sub>calc</sub> (mA)</th>
+                    <th>กระแสที่วัดได้ I<sub>meas</sub> (mA)</th>
+                    <th>กำลัง P (mW)</th>
+                    <th>% Error</th>
+                    <th class="no-print" style="width:42px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="varRTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Live I-R Graph -->
+          <div class="graph-section">
+            <div class="table-header-row">
+              <div>
+                <h4>กราฟที่ 2: ความสัมพันธ์ระหว่างความต้านทาน (R) และกระแสไฟฟ้า (I)</h4>
+                <p class="muted-small">อัปเดตอัตโนมัติจากตารางที่ 1.3 — เส้นโค้งแสดงความสัมพันธ์แปรผกผัน (I ∝ 1/R)</p>
+              </div>
+              <div class="graph-stats" id="irGraphStats">
+                แรงดันอ้างอิง V: <strong>—</strong> &nbsp;|&nbsp; ค่า I สูงสุด: <strong>—</strong>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="irChartCanvas" width="840" height="300"></canvas>
+            </div>
+          </div>
+
+          <!-- Table 1.4: Power Dissipation & Wattage Safety -->
+          <div class="table-section" style="margin-top: 32px; padding-top: 22px; border-top: 2px solid var(--border);">
+            <div class="table-header-row">
+              <div>
+                <h4>ตารางที่ 1.4: การคำนวณกำลังไฟฟ้า (P) และตรวจสอบพิกัดตัวต้านทาน</h4>
+                <p class="muted-small">เปรียบเทียบสูตร P = V×I, P = V²/R และ P = I²R พร้อมตรวจสอบสถานะความปลอดภัย</p>
+              </div>
+              <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnAutoSweepPower">⚡ จำลองทดสอบพิกัดกำลัง</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddPowerRow">＋ เพิ่มแถว</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearPowerTable">ล้างตาราง</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="powerResultTable">
+                <thead>
+                  <tr>
+                    <th style="width:48px;">ข้อ</th>
+                    <th>V (V)</th>
+                    <th>R (Ω)</th>
+                    <th>I<sub>meas</sub> (mA)</th>
+                    <th>P = V×I (mW)</th>
+                    <th>P = V²/R (mW)</th>
+                    <th>พิกัด (W)</th>
+                    <th>ใช้งาน (%)</th>
+                    <th>สถานะ</th>
+                    <th class="no-print" style="width:42px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="powerTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 5: CONCLUSION & QUESTIONS ==================== -->
+        <section class="card" id="sec-questions">
+          <div class="card-header">
+            <div class="section-num">5</div>
+            <div>
+              <h3>สรุปผลการทดลองและคำถามท้ายการทดลอง</h3>
+              <p>เขียนสรุปผลที่ได้จากการทดลองและตอบคำถามตรวจสอบความเข้าใจ</p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 20px;">
+            <label for="conclusionText"><strong>สรุปและวิเคราะห์ผลการทดลอง</strong></label>
+            <textarea id="conclusionText" data-save="conclusion" rows="4" placeholder="อธิบายความสัมพันธ์ระหว่าง V, I และ R ที่สังเกตได้จากกราฟ พร้อมวิเคราะห์สาเหตุของค่าความคลาดเคลื่อน..."></textarea>
+          </div>
+
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> ตัวต้านทาน 4 แถบสีที่มีแถบสี <em>แดง – ม่วง – น้ำตาล – ทอง</em> มีค่าความต้านทานเท่าใด?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q1" value="27" data-save="q1"> 27 Ω ±5%</label>
+                <label><input type="radio" name="q1" value="270" data-save="q1"> 270 Ω ±5%</label>
+                <label><input type="radio" name="q1" value="2700" data-save="q1"> 2.7 kΩ ±5%</label>
+                <label><input type="radio" name="q1" value="27000" data-save="q1"> 27 kΩ ±10%</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> ถ้าต่อแรงดัน <strong>12 V</strong> เข้ากับตัวต้านทาน <strong>1 kΩ</strong> จะมีกระแสไหลกี่ mA? (ตอบเป็นตัวเลข)</p>
+              <div class="quiz-inline">
+                <input type="number" id="q2Input" data-save="q2" step="any" placeholder="เช่น 10">
+                <span>mA</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 3:</strong> หากเพิ่มแรงดันไฟฟ้าเป็น 2 เท่าโดยที่ค่าความต้านทานคงที่ กระแสไฟฟ้าและกำลังไฟฟ้าจะเปลี่ยนแปลงอย่างไร?</p>
+              <textarea id="q3Text" data-save="q3" rows="2" placeholder="พิมพ์คำตอบอธิบายสั้นๆ..."></textarea>
+            </div>
+
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 4:</strong> จากกราฟที่ 2 (ตารางที่ 1.3) เมื่อแรงดันไฟฟ้าคงที่ ถ้าเพิ่มค่าความต้านทานขึ้น กระแสไฟฟ้าในวงจรจะเป็นอย่างไร?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q4" value="inc" data-save="q4"> เพิ่มขึ้นเป็นเส้นตรง</label>
+                <label><input type="radio" name="q4" value="dec" data-save="q4"> ลดลงแบบแปรผกผัน (I ∝ 1/R)</label>
+                <label><input type="radio" name="q4" value="const" data-save="q4"> คงที่เท่าเดิมตลอด</label>
+                <label><input type="radio" name="q4" value="zero" data-save="q4"> เป็นศูนย์ทันที</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q4"></div>
+            </div>
+
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 5:</strong> ตัวต้านทาน <strong>100 Ω</strong> ต่อกับแรงดัน <strong>10 V</strong> จะเกิดกำลังไฟฟ้ากี่วัตต์ (W) และควรเลือกใช้ตัวต้านทานพิกัดอย่างน้อยเท่าใด?</p>
+              <div class="quiz-inline" style="flex-wrap:wrap;">
+                <input type="number" id="q5Input" data-save="q5" step="any" placeholder="กำลัง (W) เช่น 0.5">
+                <span>W</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz2">ตรวจคำตอบทั้งหมด</button>
+              </div>
+              <div class="quiz-feedback" id="fb-q5"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          ต้นแบบระบบใบงานปฏิบัติการออนไลน์ (Online Lab Worksheet Prototype) • ใบงานที่ 1: รหัสสีตัวต้านทานและกฎของโอห์ม
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

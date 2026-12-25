@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 6: วงจรแปลงไฟฟ้ากระแสสลับเป็นไฟกระแสตรง (Rectifier Circuits) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .scope-wrap {
+      background: #0b1220;
+      border: 3px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+    .scope-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #041713;
+    }
+    .scope-hud {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+    .ch1-tag { color: #facc15; font-weight: 700; }
+    .ch2-tag { color: #38bdf8; font-weight: 700; }
+    .ch3-tag { color: #4ade80; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 6</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-diode"><span class="nav-dot" id="dot-diode">2</span>การทดลอง 3.1: ทดสอบขั้วไดโอด</a></li>
+          <li><a href="#sec-rect"><span class="nav-dot" id="dot-rect">3</span>การทดลอง 3.2–3.4: วงจรเรียงกระแส</a></li>
+          <li><a href="#sec-zener"><span class="nav-dot" id="dot-zener">4</span>การทดลอง 3.5: ซีเนอร์ไดโอด</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">5</span>คำถามและสรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item active"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small></div></a></li>
+          <li class="lab-item"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">อ้างอิง: LAB 3 rec (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 06</span>
+            <strong>วงจรเรียงกระแส (Rectifier Circuits)</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 6: วงจรแปลงไฟฟ้ากระแสสลับเป็นไฟกระแสตรง (Rectifier Circuits)</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 3 rec — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 6 • อ้างอิง LAB 3 rec (Fundamental of Electrical)</div>
+            <h2>วงจรแปลงไฟฟ้ากระแสสลับเป็นไฟกระแสตรง (Rectifier &amp; Zener Regulator)</h2>
+            <p>
+              ทดลองทดสอบขั้วไดโอด, วงจรเรียงกระแส <strong>ครึ่งคลื่น / เต็มคลื่นแทปกลาง / บริดจ์</strong> พร้อมตัวกรองคาปาซิเตอร์
+              (<code>0 µF, 10 µF, 100 µF</code>) และวงจรรักษาระดับแรงดันด้วย <strong>ซีเนอร์ไดโอด</strong> ปรับค่าได้บนผังวงจรโดยตรง
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">วงจรเรียงกระแส</span><strong id="statTopo">ครึ่งคลื่น</strong></div>
+            <div class="stat-pill"><span class="stat-label">V<sub>DC</sub> (เฉลี่ย)</span><strong id="statVdc">0.00 V</strong></div>
+            <div class="stat-pill"><span class="stat-label">Ripple (V<sub>r,p-p</sub>)</span><strong id="statRipple">0.00 V</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0: Student Info -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–5</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1: Objectives & Theory -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และทฤษฎี</h3><p>หลักการไดโอด วงจรเรียงกระแส ตัวกรอง C และซีเนอร์ไดโอด ตามคู่มือ LAB 3 rec</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>เข้าใจคุณสมบัติและการตรวจสอบขั้วของไดโอด (Si ≈ 0.7 V, Ge ≈ 0.3 V) และซีเนอร์ไดโอด</li>
+                <li>เข้าใจการทำงานของวงจรเรียงกระแสครึ่งคลื่น เต็มคลื่นแทปกลาง และเต็มคลื่นแบบบริดจ์</li>
+                <li>เข้าใจผลของตัวเก็บประจุกรองแรงดัน (<code>10 µF</code>, <code>100 µF</code>) ต่อแรงดันกระเพื่อม (Ripple)</li>
+                <li>เข้าใจการทำงานของวงจรรักษาระดับแรงดันไฟตรงด้วยซีเนอร์ไดโอดเมื่อโหลดเปลี่ยนแปลง</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>📐 สมการสำคัญ</h4>
+              <div class="formula-grid">
+                <div class="formula-card"><span class="formula-eq">V<sub>DC</sub> = V<sub>P</sub> / π</span><small>ครึ่งคลื่น (ไม่มี C)</small></div>
+                <div class="formula-card"><span class="formula-eq">V<sub>DC</sub> = 2V<sub>P</sub> / π</span><small>เต็มคลื่น (ไม่มี C)</small></div>
+                <div class="formula-card"><span class="formula-eq">V<sub>r(p-p)</sub> ≈ I<sub>DC</sub> / (f<sub>r</sub>·C)</span><small>แรงดันกระเพื่อม (มี C)</small></div>
+                <div class="formula-card"><span class="formula-eq">V<sub>out</sub> = V<sub>Z</sub></span><small>เมื่อซีเนอร์ทำงาน (Reverse)</small></div>
+              </div>
+              <p class="formula-note">
+                ความถี่กระเพื่อม: ครึ่งคลื่น <code>f<sub>r</sub> = f</code> | เต็มคลื่น/บริดจ์ <code>f<sub>r</sub> = 2f</code>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Exp 3.1 Diode Polarity Test -->
+        <section class="card sim-card" id="sec-diode">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3.1: การทดสอบขั้วไดโอดด้วยมัลติมิเตอร์</h3>
+                <p>คลิกสลับขั้วสายวัดสีแดง (+) / สีดำ (−) ระหว่างขั้ว <strong>ก</strong> และ <strong>ข</strong> แล้วบันทึกผลลงตารางที่ 1</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm no-print" id="btnSwapProbe">⇄ สลับสายวัด (ก ↔ ข)</button>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3.1 (Simulation: ทดสอบขั้วไดโอด)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เริ่มจากสายแดง (+) ต่อขั้ว <strong>ก</strong> / สายดำ (−) ต่อขั้ว <strong>ข</strong> อ่านค่าความต้านทาน แล้วกดบันทึกผลลงตารางที่ 1</span></label></li>
+              <li><label><input type="checkbox"><span>2. กดปุ่ม <strong>"⇄ สลับสายวัด (ก ↔ ข)"</strong> อ่านค่าอีกครั้งแล้วกดบันทึกผล จากนั้นสรุปว่าขั้วใดคือ แอโนด / แคโทด</span></label></li>
+            </ul>
+          </div>
+          <div class="two-col">
+            <div class="info-box" style="text-align:center;">
+              <svg viewBox="0 0 380 120" style="width:100%;max-width:360px;height:auto;">
+                <line x1="30" y1="60" x2="145" y2="60" stroke="#334155" stroke-width="5"/>
+                <line x1="235" y1="60" x2="350" y2="60" stroke="#334155" stroke-width="5"/>
+                <!-- Diode body -->
+                <rect x="145" y="34" width="90" height="52" rx="6" fill="#1e293b"/>
+                <rect x="215" y="34" width="12" height="52" fill="#e2e8f0"/>
+                <text x="56" y="46" fill="#0f172a" font-size="14" font-weight="700">ขั้ว ก</text>
+                <text x="305" y="46" fill="#0f172a" font-size="14" font-weight="700">ขั้ว ข</text>
+                <circle id="probeDotA" cx="56" cy="60" r="8" fill="#ef4444"/>
+                <circle id="probeDotB" cx="324" cy="60" r="8" fill="#0f172a"/>
+                <text id="probeLblA" x="56" y="88" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">สายแดง (+)</text>
+                <text id="probeLblB" x="324" y="88" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">สายดำ (−)</text>
+              </svg>
+              <div class="readout-main" style="margin-top:8px;padding:12px;">
+                <span class="readout-label">ค่าที่อ่านได้ (ย่าน R × 1 Ω)</span>
+                <div class="readout-value" id="diodeMeterVal" style="font-size:22px;">24 Ω (ไบอัสตรง)</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="btnRecordDiode" style="margin-top:10px;">＋ บันทึกผลลงตารางที่ 1</button>
+            </div>
+            <div>
+              <table class="data-table">
+                <thead><tr><th>สายแดง (+)</th><th>สายดำ (−)</th><th>ค่าความต้านทาน</th><th>สถานะ</th></tr></thead>
+                <tbody id="diodeTableBody"></tbody>
+              </table>
+              <div class="quiz-inline" style="margin-top:12px;flex-wrap:wrap;">
+                <span>ขั้ว ก =</span>
+                <select id="diodeAnsA" data-save="diodeAnsA" class="select-sm"><option value="">-- เลือก --</option><option value="anode">แอโนด (Anode / P)</option><option value="cathode">แคโทด (Cathode / N)</option></select>
+                <span>ขั้ว ข =</span>
+                <select id="diodeAnsB" data-save="diodeAnsB" class="select-sm"><option value="">-- เลือก --</option><option value="anode">แอโนด (Anode / P)</option><option value="cathode">แคโทด (Cathode / N)</option></select>
+              </div>
+              <div class="quiz-feedback" id="fb-diode"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Exp 3.2 - 3.4 Rectifier Simulator -->
+        <section class="card sim-card" id="sec-rect">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3.2–3.4: วงจรเรียงกระแสและตัวกรองคาปาซิเตอร์</h3>
+                <p>สลับชนิดวงจรและปรับค่า <strong>V<sub>P</sub>, f, R<sub>L</sub>, C</strong> บนแผนภาพวงจรได้โดยตรง</p>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-topo="half">3.2 ครึ่งคลื่น</button>
+                <button type="button" class="seg-btn" data-topo="ct">3.3 แทปกลาง</button>
+                <button type="button" class="seg-btn" data-topo="bridge">3.4 บริดจ์</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3.2–3.4 (Simulation: วงจรเรียงกระแส &amp; ตัวกรอง C)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือกชนิดวงจร (<strong>ครึ่งคลื่น → แทปกลาง → บริดจ์</strong>) ที่ <code>12 Vp, 50 Hz, RL = 1 kΩ</code> โดยเริ่มจาก <strong>C = 0 µF</strong> แล้วกดบันทึกผล</span></label></li>
+              <li><label><input type="checkbox"><span>2. เปลี่ยนตัวเก็บประจุเป็น <strong>10 µF</strong> และ <strong>100 µF</strong> สังเกตคลื่น Ripple และค่า V<sub>DC</sub> บนจอสโคป แล้วกดบันทึกทุกครั้ง</span></label></li>
+              <li><label><input type="checkbox"><span>3. เปรียบเทียบ Ripple Factor (%) ระหว่างครึ่งคลื่นกับบริดจ์ และผลของชนิดไดโอด (Si / Ge / Ideal)</span></label></li>
+            </ul>
+          </div>
+          <!-- Interactive Rectifier Circuit Diagram -->
+          <div class="ckt-stage">
+            <svg id="rectCktSvg" viewBox="0 0 760 215" aria-label="ผังวงจรเรียงกระแส">
+              <defs>
+                <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="215" fill="url(#g1)"/>
+              <!-- AC Source -->
+              <rect x="34" y="58" width="160" height="98" rx="12" fill="#0f172a"/>
+              <text x="114" y="80" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">AC TRANSFORMER</text>
+              <text x="114" y="144" text-anchor="middle" fill="#cbd5e1" font-size="10">Sine Source (~)</text>
+              <!-- Main bus -->
+              <path d="M 194 78 L 260 78 M 194 140 L 260 140" stroke="#334155" stroke-width="4"/>
+              <g id="rectSvgTopoGroup"></g>
+              <!-- Filter C & Load RL -->
+              <line x1="470" y1="68" x2="670" y2="68" stroke="#334155" stroke-width="4"/>
+              <line x1="470" y1="158" x2="670" y2="158" stroke="#334155" stroke-width="4"/>
+              <!-- Capacitor C -->
+              <line x1="518" y1="68" x2="518" y2="104" stroke="#0284c7" stroke-width="3.5"/>
+              <line x1="498" y1="104" x2="538" y2="104" stroke="#0284c7" stroke-width="4"/>
+              <line x1="498" y1="116" x2="538" y2="116" stroke="#0284c7" stroke-width="4"/>
+              <line x1="518" y1="116" x2="518" y2="158" stroke="#0284c7" stroke-width="3.5"/>
+              <text x="518" y="56" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700">ตัวกรอง C (µF)</text>
+              <!-- Load RL -->
+              <rect x="615" y="88" width="102" height="46" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+              <text x="666" y="80" text-anchor="middle" fill="#7c2d12" font-size="11.5" font-weight="700">โหลด Rʟ (Ω)</text>
+              <line x1="666" y1="68" x2="666" y2="88" stroke="#334155" stroke-width="4"/>
+              <line x1="666" y1="134" x2="666" y2="158" stroke="#334155" stroke-width="4"/>
+              <text x="666" y="180" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">G (GND)</text>
+            </svg>
+            <!-- In-circuit editable controls -->
+            <div class="ckt-node-input dark" style="left:11%; top:49%;"><input type="number" id="rVp" value="12" min="2" max="30" step="1"><span>Vp</span></div>
+            <div class="ckt-node-input dark" style="left:20%; top:49%;"><input type="number" id="rFreq" value="50" min="20" max="1000" step="10"><span>Hz</span></div>
+            <div class="ckt-node-input" style="left:68.2%; top:65%;"><input type="number" id="rCap" value="0" min="0" max="2200" step="10"><span>µF</span></div>
+            <div class="ckt-node-input" style="left:87.6%; top:52%;"><input type="number" id="rLoad" value="1000" min="50" step="100"><span>Ω</span></div>
+          </div>
+
+          <!-- Quick C & Diode Type Bar -->
+          <div class="quick-bar no-print" style="margin-top:0;margin-bottom:12px;">
+            <div class="quick-presets">
+              <span class="quick-label">ค่าตัวเก็บประจุ C (ตามคู่มือ):</span>
+              <button type="button" class="chip active" data-set-c="0">ไม่มี C (0 µF)</button>
+              <button type="button" class="chip" data-set-c="10">10 µF</button>
+              <button type="button" class="chip" data-set-c="100">100 µF</button>
+              <button type="button" class="chip" data-set-c="470">470 µF</button>
+            </div>
+            <div class="direct-r-input">
+              <label for="diodeTypeSel">ชนิดไดโอด:</label>
+              <select id="diodeTypeSel" class="select-sm">
+                <option value="0.7" selected>Si (Vf ≈ 0.7 V)</option>
+                <option value="0.3">Ge (Vf ≈ 0.3 V)</option>
+                <option value="0">Ideal (0 V)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Virtual Oscilloscope -->
+          <div class="scope-wrap">
+            <canvas id="rectScopeCanvas" width="760" height="290"></canvas>
+            <div class="scope-hud">
+              <span><span class="ch1-tag">CH1 (Vin):</span> <strong id="rHudVin">12.0 Vp</strong></span>
+              <span><span class="ch2-tag">CH2 (Vout):</span> <strong id="rHudVout">11.3 Vp</strong></span>
+              <span><span class="ch3-tag">VDC (เฉลี่ย):</span> <strong id="rHudVdc">3.60 V</strong></span>
+              <span>f<sub>r</sub> = <strong id="rHudFr">50 Hz</strong></span>
+            </div>
+          </div>
+
+          <div class="meter-strip four-meters" style="margin-top:12px;">
+            <div class="meter-box blue"><span class="m-label">V<sub>out(peak)</sub></span><strong class="m-val" id="mRectVp">11.30 V</strong></div>
+            <div class="meter-box teal"><span class="m-label">V<sub>DC</sub> (เฉลี่ย)</span><strong class="m-val" id="mRectVdc">3.60 V</strong></div>
+            <div class="meter-box amber"><span class="m-label">Ripple V<sub>r(p-p)</sub></span><strong class="m-val" id="mRectRipple">11.30 V</strong></div>
+            <div class="meter-box violet"><span class="m-label">Ripple Factor</span><strong class="m-val" id="mRectRF">121%</strong></div>
+          </div>
+          <div style="margin-top:10px;text-align:right;" class="no-print">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRecordRect">＋ บันทึกผลการทดลองนี้ลงตารางสรุป</button>
+          </div>
+
+          <div class="table-wrap" style="margin-top:12px;">
+            <table class="data-table compact-table">
+              <thead><tr><th>วงจร</th><th>C (µF)</th><th>V<sub>out(peak)</sub></th><th>V<sub>DC</sub> (V)</th><th>V<sub>ripple(p-p)</sub></th><th>Ripple (%)</th><th class="no-print" style="width:40px;"></th></tr></thead>
+              <tbody id="rectTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Exp 3.5 Zener Diode Regulator -->
+        <section class="card sim-card" id="sec-zener">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3.5: วงจรรักษาระดับแรงดันด้วยซีเนอร์ไดโอด</h3>
+                <p>ปรับแรงดัน V<sub>in</sub>, ตัวต้านทาน R<sub>S</sub>, แรงดันซีเนอร์ V<sub>Z</sub> และโหลด R<sub>L</sub> (+ ทดลองขนานโหลด 500 Ω ตามขั้นตอนที่ 6)</p>
+              </div>
+              <label class="toggle-row" style="margin:0;font-weight:600;">
+                <input type="checkbox" id="zExtra500">
+                <span>ขนานโหลดเพิ่ม 500 Ω (ขั้นตอนที่ 6)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3.5 (Simulation: ซีเนอร์ไดโอดรักษาระดับแรงดัน)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. ตั้งค่าบนวงจร: <code>Vin = 12 V, Rs = 220 Ω, Vz = 5.1 V, RL = 1 kΩ</code> สังเกตว่า V<sub>out</sub> คงที่ที่ V<sub>Z</sub></span></label></li>
+              <li><label><input type="checkbox"><span>2. ลดแรงดัน <strong>Vin</strong> ลงต่ำกว่า 6.5 V เพื่อสังเกตจังหวะที่ซีเนอร์หยุดทำงาน (Regulating OFF)</span></label></li>
+              <li><label><input type="checkbox"><span>3. ตั้ง Vin กลับเป็น 12 V แล้วติ๊ก <strong>ขนานโหลดเพิ่ม 500 Ω</strong> เพื่อดูการเปลี่ยนแปลงของ I<sub>L</sub>, I<sub>Z</sub> และ P<sub>Z</sub></span></label></li>
+            </ul>
+          </div>
+          <div class="ckt-stage">
+            <svg viewBox="0 0 760 200" aria-label="วงจร Zener Voltage Regulator">
+              <rect width="760" height="200" fill="url(#g1)"/>
+              <path d="M 105 64 L 105 48 L 620 48 L 620 156 L 105 156 L 105 140" fill="none" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="38" y="64" width="135" height="76" rx="10" fill="#0f172a"/>
+              <text x="105" y="84" text-anchor="middle" fill="#94a3b8" font-size="10">DC INPUT (Vin)</text>
+              <!-- Rs -->
+              <rect x="230" y="28" width="108" height="40" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+              <text x="284" y="21" text-anchor="middle" fill="#78350f" font-size="11" font-weight="700">R<sub>S</sub> (Ω)</text>
+              <!-- Zener -->
+              <line x1="450" y1="48" x2="450" y2="156" stroke="#7c3aed" stroke-width="4"/>
+              <rect x="396" y="82" width="108" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <text x="450" y="75" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="700">Zener V<sub>Z</sub> (V)</text>
+              <!-- Load RL -->
+              <rect x="566" y="82" width="108" height="42" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+              <text x="620" y="75" text-anchor="middle" fill="#7c2d12" font-size="11" font-weight="700">โหลด Rʟ (Ω)</text>
+              <text id="zSvgStatus" x="450" y="182" text-anchor="middle" fill="#15803d" font-size="12" font-weight="700">สถานะ: กำลังรักษาระดับแรงดันคงที่</text>
+            </svg>
+            <div class="ckt-node-input dark" style="left:13.8%; top:55%;"><input type="number" id="zVin" value="12" min="0" max="30" step="0.5"><span>V</span></div>
+            <div class="ckt-node-input" style="left:37.4%; top:24%;"><input type="number" id="zRs" value="220" min="10" step="20"><span>Ω</span></div>
+            <div class="ckt-node-input" style="left:59.2%; top:51%;"><input type="number" id="zVz" value="5.1" min="2.4" max="20" step="0.1"><span>V</span></div>
+            <div class="ckt-node-input" style="left:81.6%; top:51%;"><input type="number" id="zRL" value="1000" min="50" step="50"><span>Ω</span></div>
+          </div>
+
+          <div class="meter-strip four-meters">
+            <div class="meter-box blue"><span class="m-label">V<sub>out</sub> (คร่อมโหลด)</span><strong class="m-val" id="zMVout">5.10 V</strong></div>
+            <div class="meter-box teal"><span class="m-label">กระแสโหลด I<sub>L</sub></span><strong class="m-val" id="zMIl">5.1 mA</strong></div>
+            <div class="meter-box violet"><span class="m-label">กระแสซีเนอร์ I<sub>Z</sub></span><strong class="m-val" id="zMIz">26.3 mA</strong></div>
+            <div class="meter-box amber"><span class="m-label">กำลัง P<sub>Z</sub></span><strong class="m-val" id="zMPz">134 mW</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 5: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">5</div>
+            <div><h3>คำถามท้ายการทดลองและสรุปผล</h3><p>ตรงตามคำถามท้ายการทดลองในคู่มือ LAB 3 rec</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> เมื่อดูลักษณะภายนอกของไดโอดจะบอกขั้วไดโอดได้อย่างไร?</p>
+              <textarea id="q1" data-save="q1" rows="2" placeholder="สังเกตแถบสีคาดบนตัวไดโอด..."></textarea>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> ซีเนอร์ไดโอดจะรักษาระดับแรงดันให้คงที่ (V<sub>Z</sub>) เมื่อได้รับไบอัสแบบใด?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q2" value="fwd" data-save="q2"> ไบอัสตรง (Forward Bias)</label>
+                <label><input type="radio" name="q2" value="rev" data-save="q2"> ไบอัสกลับ (Reverse Bias)</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q2"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 3:</strong> ค่าของตัวเก็บประจุ C ที่นำมาขนานกับโหลด มีผลอย่างไรต่อรูปคลื่นแรงดันขาออก (Ripple)?</p>
+              <textarea id="q3" data-save="q3" rows="2" placeholder="เปรียบเทียบเมื่อใช้ 0 µF, 10 µF และ 100 µF..."></textarea>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 6</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปผลการทดลองวงจรเรียงกระแสและซีเนอร์ไดโอด..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz" style="margin-top:10px;">ตรวจคำตอบ</button>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 6: วงจรเรียงกระแส (อ้างอิง LAB 3 rec)</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab6.js"></script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 2: วงจรอนุกรม วงจรขนาน และวงจรผสม | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 2</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>ทฤษฎีและสมการสำคัญ</a></li>
+          <li><a href="#sec-series"><span class="nav-dot" id="dot-series">2</span>การทดลองที่ 2: วงจรอนุกรม</a></li>
+          <li><a href="#sec-parallel"><span class="nav-dot" id="dot-parallel">3</span>การทดลองที่ 3: วงจรขนาน</a></li>
+          <li><a href="#sec-combo"><span class="nav-dot" id="dot-combo">4</span>การทดลองที่ 4: วงจรผสม</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item">
+            <a href="index.html" class="lab-link">
+              <span class="lab-num">1</span>
+              <div>
+                <strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong>
+                <small>พร้อมใช้งาน • มี Simulation</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item active">
+            <a href="lab2.html" class="lab-link">
+              <span class="lab-num">2</span>
+              <div>
+                <strong>วงจรอนุกรมและวงจรขนาน</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 1 DC</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab3.html" class="lab-link">
+              <span class="lab-num">3</span>
+              <div>
+                <strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 6</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab4.html" class="lab-link">
+              <span class="lab-num">4</span>
+              <div>
+                <strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong>
+                <small>พร้อมใช้งาน • Divider Lab</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab5.html" class="lab-link">
+              <span class="lab-num">5</span>
+              <div>
+                <strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab6.html" class="lab-link">
+              <span class="lab-num">6</span>
+              <div>
+                <strong>วงจรเรียงกระแส (Rectifier)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab7.html" class="lab-link">
+              <span class="lab-num">7</span>
+              <div>
+                <strong>AC 1 เฟส &amp; Power Factor</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab8.html" class="lab-link">
+              <span class="lab-num">8</span>
+              <div>
+                <strong>หม้อแปลงไฟฟ้า (Transformer)</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab9.html" class="lab-link">
+              <span class="lab-num">9</span>
+              <div>
+                <strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong>
+                <small>พร้อมใช้งาน • อ้างอิง LAB 10 3ph</small>
+              </div>
+            </a>
+          </li>
+          <li class="lab-item">
+            <a href="lab10.html" class="lab-link">
+              <span class="lab-num">10</span>
+              <div>
+                <strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong>
+                <small>พร้อมใช้งาน • CADe_SIMU Style</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus">
+          <span class="status-dot"></span>
+          <span>บันทึกอัตโนมัติในเบราว์เซอร์</span>
+        </div>
+        <div class="footer-note">อ้างอิง: LAB 1 DC (Fundamental of Electrical)</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 02</span>
+            <strong>วงจรอนุกรม วงจรขนาน และวงจรผสม</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>ความคืบหน้า</span>
+              <strong id="progressPct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDemoAll" title="เติมข้อมูลตัวอย่างครบทุกการทดลอง">✨ ตัวอย่างครบชุด</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson">💾 JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 2: การนำความต้านทานต่ออนุกรม ขนาน และวงจรผสม</h2>
+          <p>อ้างอิงคู่มือปฏิบัติการ LAB 1 DC — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <!-- Hero Card -->
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 2 • อ้างอิง LAB 1 DC (Fundamental of Electrical)</div>
+            <h2>วงจรอนุกรม วงจรขนาน และวงจรผสม</h2>
+            <p>
+              จำลองการต่อและวัดค่าจริงตามคู่มือปฏิบัติการ ครบทั้ง <strong>การทดลองที่ 2 (อนุกรม)</strong>,
+              <strong>การทดลองที่ 3 (ขนาน)</strong> และ <strong>การทดลองที่ 4 (ผสม)</strong>
+              พร้อมปรับแรงดัน ค่าความต้านทาน สวิตช์แยกสาขา คำนวณ % ความผิดพลาด และตรวจคำตอบอัตโนมัติ
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">การทดลองที่ 2 (อนุกรม)</span>
+              <strong id="statSeries">0 / 2 วงจร</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">การทดลองที่ 3 (ขนาน)</span>
+              <strong id="statParallel">0 / 4 สาขา</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">การทดลองที่ 4 (ผสม)</span>
+              <strong id="statCombo">0 / 4 ตัว</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 0: STUDENT INFO ==================== -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div>
+              <h3>ข้อมูลผู้ทำการทดลอง</h3>
+              <p>กรอกข้อมูลประจำตัว (ซิงค์อัตโนมัติกับใบงานที่ 1)</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="stuName">ชื่อ - นามสกุล</label>
+              <input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี">
+            </div>
+            <div class="field">
+              <label for="stuId">รหัสนักศึกษา</label>
+              <input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567">
+            </div>
+            <div class="field">
+              <label for="stuGroup">กลุ่ม / ตอนเรียน</label>
+              <input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3">
+            </div>
+            <div class="field">
+              <label for="stuDate">วันที่ทำการทดลอง</label>
+              <input type="date" id="stuDate" data-save="student.date">
+            </div>
+            <div class="field">
+              <label for="stuInstructor">อาจารย์ผู้สอน</label>
+              <input type="text" id="stuInstructor" data-save="student.instructor" placeholder="ระบุชื่ออาจารย์ผู้สอน">
+            </div>
+            <div class="field">
+              <label for="stuPartner">เพื่อนร่วมกลุ่ม (ถ้ามี)</label>
+              <input type="text" id="stuPartner" data-save="student.partner" placeholder="ระบุชื่อเพื่อนร่วมกลุ่ม">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 1: THEORY ==================== -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div>
+              <h3>ทฤษฎีและสมการสำคัญ</h3>
+              <p>คุณสมบัติหลักของวงจรอนุกรม วงจรขนาน และวงจรผสมตามคู่มือปฏิบัติการ LAB 1 DC</p>
+            </div>
+          </div>
+          <div class="three-col">
+            <div class="info-box">
+              <h4>🔗 วงจรอนุกรม (Series)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub></span>
+                <small>ความต้านทานรวมเพิ่มขึ้น</small>
+              </div>
+              <ul class="clean-list">
+                <li>กระแสเท่ากันทุกจุด: <code>I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub></code></li>
+                <li>แรงดันแบ่งตกคร่อม: <code>V<sub>S</sub> = V<sub>R1</sub> + V<sub>R2</sub></code></li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🔀 วงจรขนาน (Parallel)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">1/R<sub>T</sub> = Σ(1/R<sub>n</sub>)</span>
+                <small>ความต้านทานรวมน้อยกว่าค่าน้อยสุด</small>
+              </div>
+              <ul class="clean-list">
+                <li>แรงดันเท่ากันทุกสาขา: <code>V<sub>S</sub> = V<sub>1</sub> = V<sub>2</sub> = ...</code></li>
+                <li>กระแสรวมเท่ากับผลบวก: <code>I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + ...</code></li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🧩 วงจรผสม (Combination)</h4>
+              <div class="formula-card" style="margin-bottom:8px;">
+                <span class="formula-eq">R<sub>T</sub> = R<sub>1</sub> + (R<sub>2</sub>‖R<sub>3</sub>‖R<sub>4</sub>)</span>
+                <small>ยุบวงจรขนานก่อน แล้วบวกอนุกรม</small>
+              </div>
+              <ul class="clean-list">
+                <li><code>V<sub>S</sub> = V<sub>R1</sub> + V<sub>ขนาน</sub></code></li>
+                <li><code>I<sub>T</sub> = I<sub>R1</sub> = I<sub>R2</sub> + I<sub>R3</sub> + I<sub>R4</sub></code></li>
+              </ul>
+            </div>
+          </div>
+          <div class="formula-note" style="margin-top:12px;">
+            สูตรเปอร์เซ็นต์ความผิดพลาดตามใบงาน: <code>% ความผิดพลาด = |ค่าคำนวณ − ค่าที่อ่านจากมิเตอร์| / ค่าที่อ่านจากมิเตอร์ × 100</code>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 2: EXPERIMENT 2 (SERIES) ==================== -->
+        <section class="card sim-card" id="sec-series">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 2: การนำความต้านทานต่ออนุกรม</h3>
+                <p>เลือกวงจร (ก) R<sub>1</sub>=500 Ω, R<sub>2</sub>=1 kΩ หรือวงจร (ข) R<sub>1</sub>=100 kΩ, R<sub>2</sub>=200 kΩ แล้วปรับแหล่งจ่าย 12 V</p>
+              </div>
+              <div class="segmented" role="tablist">
+                <button type="button" class="seg-btn active" data-series-mode="a">วงจร (ก): 500 Ω + 1 kΩ</button>
+                <button type="button" class="seg-btn" data-series-mode="b">วงจร (ข): 100 kΩ + 200 kΩ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 2 (Simulation: วงจรอนุกรม)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เลือก <strong>วงจร (ก): 500 Ω + 1 kΩ</strong> เปิดสวิตช์ <strong>ON</strong> ปรับแหล่งจ่าย <strong>V<sub>S</sub> = 12 V</strong></span></label></li>
+              <li><label><input type="checkbox"><span>2. สังเกตค่า V<sub>1</sub> [1–2], V<sub>2</sub> [2–3] และกระแส I บนวงจร จากนั้นกด <strong>"＋ บันทึกค่าลงตารางที่ 4"</strong></span></label></li>
+              <li><label><input type="checkbox"><span>3. สลับเป็น <strong>วงจร (ข): 100 kΩ + 200 kΩ</strong> ที่ 12 V แล้วกดบันทึกอีกครั้ง จากนั้นคำนวณ I<sub>(ก)</sub>, I<sub>(ข)</sub> และกดตรวจคำตอบ</span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg id="seriesSvg" viewBox="0 0 680 310" class="circuit-svg" aria-label="วงจรอนุกรม">
+                <rect width="680" height="310" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="310" rx="14" fill="url(#gridPat)"/>
+                <defs>
+                  <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+                  </pattern>
+                </defs>
+
+                <!-- Wires -->
+                <path d="M 105 115 L 105 62 L 600 62 L 600 250 L 105 250 L 105 205"
+                  fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+                <path id="seriesAnimPath" d="M 105 62 L 600 62 L 600 250 L 105 250 Z" fill="none" stroke="transparent"/>
+                <g id="seriesDots"></g>
+
+                <!-- Nodes 1, 2, 3 -->
+                <circle cx="190" cy="62" r="10" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="190" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+                <circle cx="380" cy="62" r="10" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="380" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
+                <circle cx="560" cy="62" r="10" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                <text x="560" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+
+                <!-- Power Supply -->
+                <g transform="translate(45, 112)">
+                  <rect width="120" height="94" rx="12" fill="#0f172a"/>
+                  <text x="60" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">DC SUPPLY</text>
+                  <rect x="12" y="28" width="96" height="36" rx="6" fill="#020617"/>
+                  <text id="sSvgVs" x="60" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                  <circle id="sSvgLed" cx="60" cy="79" r="4.5" fill="#22c55e"/>
+                  <text x="18" y="83" fill="#ef4444" font-size="12" font-weight="700">+</text>
+                  <text x="96" y="83" fill="#94a3b8" font-size="13" font-weight="700">−</text>
+                </g>
+
+                <!-- R1 -->
+                <g transform="translate(230, 42)">
+                  <rect width="110" height="40" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+                  <text x="55" y="18" text-anchor="middle" fill="#78350f" font-size="11" font-weight="700">R1</text>
+                  <text id="sSvgR1" x="55" y="33" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">500 Ω</text>
+                </g>
+                <!-- VR1 voltmeter callout -->
+                <g transform="translate(245, 102)">
+                  <rect width="80" height="44" rx="10" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
+                  <text x="40" y="18" text-anchor="middle" fill="#0284c7" font-size="10.5" font-weight="700">V1 [1–2]</text>
+                  <text id="sSvgV1" x="40" y="35" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">4.00 V</text>
+                </g>
+                <path d="M 190 72 L 190 124 L 245 124 M 325 124 L 380 124 L 380 72" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+
+                <!-- R2 -->
+                <g transform="translate(415, 42)">
+                  <rect width="110" height="40" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+                  <text x="55" y="18" text-anchor="middle" fill="#7c2d12" font-size="11" font-weight="700">R2</text>
+                  <text id="sSvgR2" x="55" y="33" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">1 kΩ</text>
+                </g>
+                <!-- VR2 voltmeter callout -->
+                <g transform="translate(430, 102)">
+                  <rect width="80" height="44" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2.5"/>
+                  <text x="40" y="18" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700">V2 [2–3]</text>
+                  <text id="sSvgV2" x="40" y="35" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">8.00 V</text>
+                </g>
+                <path d="M 380 72 L 380 124 L 430 124 M 510 124 L 560 124 L 560 72" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,4"/>
+
+                <!-- Bottom Ammeter -->
+                <g transform="translate(310, 222)">
+                  <rect width="140" height="56" rx="28" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+                  <text x="70" y="21" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700">AMMETER (I รวม)</text>
+                  <text id="sSvgI" x="70" y="42" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">8.00 mA</text>
+                </g>
+              </svg>
+
+              <div class="meter-strip four-meters">
+                <div class="meter-box blue"><span class="m-label">V<sub>R1</sub> [1–2]</span><strong class="m-val" id="sMeterV1">4.00 V</strong></div>
+                <div class="meter-box teal"><span class="m-label">V<sub>R2</sub> [2–3]</span><strong class="m-val" id="sMeterV2">8.00 V</strong></div>
+                <div class="meter-box amber"><span class="m-label">R<sub>T</sub> รวม</span><strong class="m-val" id="sMeterRt">1.5 kΩ</strong></div>
+                <div class="meter-box violet"><span class="m-label">กระแส I</span><strong class="m-val" id="sMeterI">8.00 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label>สวิตช์จ่ายไฟ DC</label>
+                  <button type="button" class="power-switch on" id="sPowerSwitch" aria-pressed="true">
+                    <span class="switch-knob"></span><span class="switch-text" id="sPowerText">ON</span>
+                  </button>
+                </div>
+                <div class="control-head" style="margin-top:10px;">
+                  <label for="sVSlider">แรงดันแหล่งจ่าย (V<sub>S</sub>)</label>
+                  <strong class="mono-badge" id="sVBadge">12.0 V</strong>
+                </div>
+                <input type="range" id="sVSlider" min="0" max="24" step="0.5" value="12" class="slider blue-slider">
+                <div class="mini-chips">
+                  <button type="button" class="mini-chip" data-sv="6">6V</button>
+                  <button type="button" class="mini-chip" data-sv="9">9V</button>
+                  <button type="button" class="mini-chip" data-sv="12">12V</button>
+                  <button type="button" class="mini-chip" data-sv="24">24V</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="field">
+                    <label for="sR1Input">R<sub>1</sub> (Ω)</label>
+                    <input type="number" id="sR1Input" min="1" step="any" value="500">
+                  </div>
+                  <div class="field">
+                    <label for="sR2Input">R<sub>2</sub> (Ω)</label>
+                    <input type="number" id="sR2Input" min="1" step="any" value="1000">
+                  </div>
+                </div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="sNoiseChk" checked>
+                  <span>จำลองความคลาดเคลื่อนมิเตอร์จริง (±1.5%)</span>
+                </label>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" class="btn btn-primary btn-block" id="btnRecordSeries">
+                  ＋ บันทึกค่าลงตารางที่ 4 (วงจรที่เลือก)
+                </button>
+                <button type="button" class="btn btn-outline btn-block btn-sm" id="btnSimBothSeries">
+                  ⚡ จำลองทั้งวงจร (ก) และ (ข)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table 4: Series Circuit -->
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row">
+              <h4>ตารางที่ 4: ผลการทดลองที่ 2 (วงจรอนุกรม)</h4>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>วงจร</th>
+                    <th>V<sub>S</sub> (V)</th>
+                    <th>V<sub>R1</sub> คำนวณ (V)</th>
+                    <th>V<sub>R1</sub> มิเตอร์ (V)</th>
+                    <th>% ผิดพลาด V<sub>R1</sub></th>
+                    <th>V<sub>R2</sub> คำนวณ (V)</th>
+                    <th>V<sub>R2</sub> มิเตอร์ (V)</th>
+                    <th>% ผิดพลาด V<sub>R2</sub></th>
+                    <th>กระแส I<sub>คำนวณ</sub></th>
+                  </tr>
+                </thead>
+                <tbody id="seriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:16px;">
+            <div class="field">
+              <label><strong>คำนวณกระแสในวงจร (ก) และ (ข)</strong></label>
+              <div class="quiz-inline" style="flex-wrap:wrap; gap:10px;">
+                <span>I<sub>(ก)</sub> =</span>
+                <input type="number" step="any" id="sqIa" data-save="sqIa" placeholder="mA" style="width:95px;"><span>mA</span>
+                <span>I<sub>(ข)</sub> =</span>
+                <input type="number" step="any" id="sqIb" data-save="sqIb" placeholder="mA" style="width:95px;"><span>mA</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckSeriesI">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-seriesI"></div>
+            </div>
+            <div class="field">
+              <label for="sConclusion"><strong>สรุปผลการทดลองที่ 2</strong></label>
+              <textarea id="sConclusion" data-save="sConclusion" rows="2" placeholder="สรุปคุณสมบัติของวงจรอนุกรมที่ได้จากการทดลอง..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 3: EXPERIMENT 3 (PARALLEL) ==================== -->
+        <section class="card sim-card" id="sec-parallel">
+          <div class="card-header">
+            <div class="section-num accent">3</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 3: การนำความต้านทานต่อขนาน</h3>
+                <p>ต่อขนาน 4 ตัวต้านทาน: <strong>56 Ω, 100 Ω, 220 Ω, 470 Ω</strong> — เปิด/ปิดสวิตช์แยกแต่ละสาขาเพื่อดูการเปลี่ยนแปลงของ I<sub>T</sub></p>
+              </div>
+              <div class="switch-control">
+                <span class="switch-label">แรงดัน V<sub>S</sub></span>
+                <strong class="mono-badge" id="pTopV">12.0 V</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 3 (Simulation: วงจรขนาน)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. เปิดสวิตช์จ่ายไฟ <strong>ON</strong> ที่ <strong>12 V</strong> และเปิด <strong>SW1–SW4</strong> ครบทั้ง 4 สาขา (56, 100, 220, 470 Ω)</span></label></li>
+              <li><label><input type="checkbox"><span>2. ทดลองปิด/เปิดสวิตช์ทีละสาขาเพื่อสังเกตการเปลี่ยนแปลงของความต้านทานรวม R<sub>T</sub> และกระแสรวม I<sub>T</sub></span></label></li>
+              <li><label><input type="checkbox"><span>3. เปิดครบทุกสาขาแล้วกด <strong>"＋ บันทึกค่าลงตารางที่ 5"</strong> จากนั้นคำนวณและตรวจคำตอบ I<sub>T</sub></span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg id="parallelSvg" viewBox="0 0 680 320" class="circuit-svg" aria-label="วงจรขนาน">
+                <rect width="680" height="320" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="320" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Main Top & Bottom Buses -->
+                <path d="M 105 112 L 105 58 L 605 58 M 105 206 L 105 262 L 605 262" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Power Supply -->
+                <g transform="translate(45, 112)">
+                  <rect width="120" height="94" rx="12" fill="#0f172a"/>
+                  <text x="60" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">DC SUPPLY</text>
+                  <rect x="12" y="28" width="96" height="36" rx="6" fill="#020617"/>
+                  <text id="pSvgVs" x="60" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                  <circle id="pSvgLed" cx="60" cy="79" r="4.5" fill="#22c55e"/>
+                  <text x="18" y="83" fill="#ef4444" font-size="12" font-weight="700">+</text>
+                  <text x="96" y="83" fill="#94a3b8" font-size="13" font-weight="700">−</text>
+                </g>
+
+                <!-- 4 Parallel Branches rendered dynamically -->
+                <g id="parallelBranchesGroup"></g>
+
+                <!-- Total Current Badge -->
+                <g transform="translate(178, 30)">
+                  <rect width="138" height="34" rx="17" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+                  <text id="pSvgIt" x="69" y="21" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">It = 398.0 mA</text>
+                </g>
+              </svg>
+
+              <div class="meter-strip three-meters">
+                <div class="meter-box blue"><span class="m-label">แรงดันทุกสาขา (V)</span><strong class="m-val" id="pMeterV">12.00 V</strong></div>
+                <div class="meter-box amber"><span class="m-label">ความต้านทานรวม R<sub>T</sub></span><strong class="m-val" id="pMeterRt">30.15 Ω</strong></div>
+                <div class="meter-box violet"><span class="m-label">กระแสรวม I<sub>T</sub></span><strong class="m-val" id="pMeterIt">398.0 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label>สวิตช์จ่ายไฟ DC</label>
+                  <button type="button" class="power-switch on" id="pPowerSwitch" aria-pressed="true">
+                    <span class="switch-knob"></span><span class="switch-text" id="pPowerText">ON</span>
+                  </button>
+                </div>
+                <div class="control-head" style="margin-top:10px;">
+                  <label for="pVSlider">แรงดันแหล่งจ่าย (V<sub>S</sub>)</label>
+                  <strong class="mono-badge" id="pVBadge">12.0 V</strong>
+                </div>
+                <input type="range" id="pVSlider" min="0" max="24" step="0.5" value="12" class="slider blue-slider">
+              </div>
+
+              <div class="control-block">
+                <div class="control-head"><label>สวิตช์เปิด/ปิดแต่ละสาขา</label></div>
+                <div id="pBranchToggles" class="branch-toggle-grid"></div>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" class="btn btn-primary btn-block" id="btnRecordParallel">
+                  ＋ บันทึกค่าลงตารางที่ 5 (ครบ 4 สาขา)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table 5: Parallel Circuit -->
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row">
+              <h4>ตารางที่ 5: บันทึกผลการทดลองที่ 3 (วงจรขนาน)</h4>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ค่าความต้านทาน</th>
+                    <th>กระแสที่วัดได้ (mA)</th>
+                    <th>กระแสคำนวณ (mA)</th>
+                    <th>% ผิดพลาด I</th>
+                    <th>แรงดันที่วัดได้ (V)</th>
+                    <th>แรงดันคำนวณ (V)</th>
+                  </tr>
+                </thead>
+                <tbody id="parallelTableBody"></tbody>
+                <tfoot id="parallelTableFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="quiz-list" style="margin-top:16px;">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> จงอธิบายหลักการทำงานของวงจรขนานมาพอเข้าใจ</p>
+              <textarea id="pq1" data-save="pq1" rows="2" placeholder="อธิบายเรื่องแรงดันแต่ละสาขา กระแสรวม และความต้านทานรวม..."></textarea>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> ให้หาค่ากระแสไฟฟ้ารวม (I<sub>T</sub>) ของวงจรทั้งหมดเมื่อต่อครบทั้ง 4 ตัวที่ V<sub>S</sub> = 12 V</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="pq2" data-save="pq2" placeholder="mA">
+                <span>mA</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckParallelI">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-parallelI"></div>
+            </div>
+            <div class="field">
+              <label for="pConclusion"><strong>สรุปผลการทดลองที่ 3</strong></label>
+              <textarea id="pConclusion" data-save="pConclusion" rows="2" placeholder="สรุปผลการทดลองวงจรขนาน..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 4: EXPERIMENT 4 (COMBINATION) ==================== -->
+        <section class="card sim-card" id="sec-combo">
+          <div class="card-header">
+            <div class="section-num accent">4</div>
+            <div class="header-flex">
+              <div>
+                <h3>การทดลองที่ 4: การต่อวงจรผสม (Series–Parallel Circuit)</h3>
+                <p><strong>R<sub>1</sub> = 100 Ω</strong> ต่ออนุกรมกับกลุ่มขนาน <strong>(220 Ω ‖ 500 Ω ‖ 1,000 Ω)</strong> — ทดสอบที่ 12 V และ 24 V</p>
+              </div>
+              <div class="mini-chips" style="margin:0;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCombo12">ตั้งไฟ 12 V</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCombo24">ตั้งไฟ 24 V (ข้อ 2)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลองที่ 4 (Simulation: วงจรผสม)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กดปุ่ม <strong>ตั้งไฟ 12 V</strong> ตรวจสอบค่า R₁=100 Ω อนุกรมกับกลุ่มขนาน (220 ‖ 500 ‖ 1,000 Ω)</span></label></li>
+              <li><label><input type="checkbox"><span>2. กด <strong>"＋ บันทึกค่าลงตารางที่ 6"</strong> และตรวจสอบว่า I₂ + I₃ + I₄ ≈ I₁</span></label></li>
+              <li><label><input type="checkbox"><span>3. กดปุ่ม <strong>ตั้งไฟ 24 V (ข้อ 2)</strong> สังเกตกระแสรวม I<sub>T</sub> แล้วนำไปตอบคำถามท้ายการทดลอง</span></label></li>
+            </ul>
+          </div>
+          <div class="circuit-layout">
+            <div class="circuit-canvas-wrap">
+              <svg id="comboSvg" viewBox="0 0 680 320" class="circuit-svg" aria-label="วงจรผสม">
+                <rect width="680" height="320" rx="14" fill="#f8fafc"/>
+                <rect width="680" height="320" rx="14" fill="url(#gridPat)"/>
+
+                <!-- Power Supply -->
+                <g transform="translate(40, 112)">
+                  <rect width="115" height="94" rx="12" fill="#0f172a"/>
+                  <text x="57" y="20" text-anchor="middle" fill="#94a3b8" font-size="10.5">DC SUPPLY</text>
+                  <rect x="10" y="28" width="95" height="36" rx="6" fill="#020617"/>
+                  <text id="cSvgVs" x="57" y="53" text-anchor="middle" fill="#38bdf8" font-size="19" font-weight="600" font-family="JetBrains Mono, monospace">12.0 V</text>
+                  <circle id="cSvgLed" cx="57" cy="79" r="4.5" fill="#22c55e"/>
+                </g>
+
+                <!-- Wires -->
+                <path d="M 97 112 L 97 60 L 600 60 M 97 206 L 97 262 L 600 262" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- R1 (100 ohm in series) -->
+                <g transform="translate(155, 40)">
+                  <rect width="108" height="40" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+                  <text x="54" y="17" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">R1 (อนุกรม)</text>
+                  <text id="cSvgR1" x="54" y="33" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">100 Ω</text>
+                </g>
+                <text id="cSvgR1VI" x="209" y="102" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">5.16V | 51.6mA</text>
+
+                <!-- 3 Parallel Branches -->
+                <g id="comboBranchesGroup"></g>
+
+                <!-- Total Current & Node Label -->
+                <circle cx="318" cy="60" r="6" fill="#0284c7"/>
+                <text x="318" y="42" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Node A</text>
+                <circle cx="318" cy="262" r="6" fill="#0284c7"/>
+                <text x="318" y="284" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Node B</text>
+              </svg>
+
+              <div class="meter-strip four-meters">
+                <div class="meter-box blue"><span class="m-label">V ตกคร่อม R1</span><strong class="m-val" id="cMeterV1">5.16 V</strong></div>
+                <div class="meter-box teal"><span class="m-label">V กลุ่มขนาน</span><strong class="m-val" id="cMeterVp">6.84 V</strong></div>
+                <div class="meter-box amber"><span class="m-label">R<sub>T</sub> รวมทั้งวงจร</span><strong class="m-val" id="cMeterRt">232.5 Ω</strong></div>
+                <div class="meter-box violet"><span class="m-label">กระแสรวม I<sub>T</sub></span><strong class="m-val" id="cMeterIt">51.6 mA</strong></div>
+              </div>
+            </div>
+
+            <div class="circuit-controls no-print">
+              <div class="control-block">
+                <div class="control-head">
+                  <label>สวิตช์จ่ายไฟ DC</label>
+                  <button type="button" class="power-switch on" id="cPowerSwitch" aria-pressed="true">
+                    <span class="switch-knob"></span><span class="switch-text" id="cPowerText">ON</span>
+                  </button>
+                </div>
+                <div class="control-head" style="margin-top:10px;">
+                  <label for="cVSlider">แรงดันแหล่งจ่าย (V<sub>S</sub>)</label>
+                  <strong class="mono-badge" id="cVBadge">12.0 V</strong>
+                </div>
+                <input type="range" id="cVSlider" min="0" max="30" step="0.5" value="12" class="slider blue-slider">
+              </div>
+
+              <div class="control-block">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="field"><label for="cR1">R<sub>1</sub> (Ω)</label><input type="number" id="cR1" value="100" min="1"></div>
+                  <div class="field"><label for="cR2">R<sub>2</sub> (Ω)</label><input type="number" id="cR2" value="220" min="1"></div>
+                  <div class="field"><label for="cR3">R<sub>3</sub> (Ω)</label><input type="number" id="cR3" value="500" min="1"></div>
+                  <div class="field"><label for="cR4">R<sub>4</sub> (Ω)</label><input type="number" id="cR4" value="1000" min="1"></div>
+                </div>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" class="btn btn-primary btn-block" id="btnRecordCombo">
+                  ＋ บันทึกค่าลงตารางที่ 6 (ครบ 4 ตัว)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table 6: Combination Circuit -->
+          <div class="table-section" style="margin-top:20px;">
+            <div class="table-header-row">
+              <h4>ตารางที่ 6: กระแสและแรงดันที่ไหลผ่านความต้านทาน (วงจรผสม)</h4>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ค่าความต้านทาน</th>
+                    <th>กระแสคำนวณ (mA)</th>
+                    <th>กระแสวัดได้ (mA)</th>
+                    <th>% ผิดพลาด I</th>
+                    <th>แรงดันคำนวณ (V)</th>
+                    <th>แรงดันวัดได้ (V)</th>
+                  </tr>
+                </thead>
+                <tbody id="comboTableBody"></tbody>
+                <tfoot id="comboTableFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="quiz-list" style="margin-top:16px;">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> จงอธิบายหลักการทำงานของวงจรผสมมาพอเข้าใจ</p>
+              <textarea id="cq1" data-save="cq1" rows="2" placeholder="อธิบายการยุบวงจรขนานและอนุกรม..."></textarea>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> จากวงจรการทดลองที่ 4 ถ้าแหล่งจ่ายไฟฟ้าเปลี่ยนเป็น <strong>24 V</strong> จงหากระแสไฟฟ้ารวมทั้งหมดในวงจร</p>
+              <div class="quiz-inline">
+                <input type="number" step="any" id="cq2" data-save="cq2" placeholder="mA">
+                <span>mA</span>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckComboI">ตรวจคำตอบ</button>
+              </div>
+              <div class="quiz-feedback" id="fb-comboI"></div>
+            </div>
+            <div class="field">
+              <label for="cConclusion"><strong>สรุปผลการทดลองที่ 4</strong></label>
+              <textarea id="cConclusion" data-save="cConclusion" rows="2" placeholder="สรุปผลการทดลองวงจรผสม..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          ระบบใบงานปฏิบัติการออนไลน์ (Online Lab Worksheet) • ใบงานที่ 2: วงจรอนุกรม ขนาน และผสม (อ้างอิง LAB 1 DC)
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab2.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 10: ควบคุมทิศทางการหมุนมอเตอร์ 3 เฟส (CADe_SIMU Style) | ระบบแลปออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cade-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:14px; }
+    .cade-panel { background:#ffffff; border:2px solid #cbd5e1; border-radius:12px; overflow:hidden; }
+    .cade-head { background:#0f172a; color:#f8fafc; padding:8px 14px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .cade-panel svg { width:100%; height:auto; display:block; background:#f8fafc; }
+    .op-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; background:#0f172a; border-radius:12px; padding:12px 16px; margin-bottom:14px; }
+    .pb { border:none; border-radius:9px; padding:10px 16px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; color:#fff; transition:transform .08s, filter .15s; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+    .pb:active { transform:translateY(2px); }
+    .pb-cb { background:#475569; }
+    .pb-cb.on { background:#0284c7; }
+    .pb-stop { background:#dc2626; }
+    .pb-fwd { background:#16a34a; }
+    .pb-rev { background:#d97706; }
+    .pb-trip { background:#991b1b; }
+    .pb-rst { background:#0f766e; }
+    .interlock-msg { text-align:center; font-size:12.5px; font-weight:600; min-height:22px; margin-bottom:10px; color:#b45309; }
+    .lamp-row { display:flex; gap:14px; align-items:center; }
+    .pilot { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#e2e8f0; font-family:var(--font-mono); }
+    .bulb { width:14px; height:14px; border-radius:999px; background:#334155; border:1px solid #64748b; }
+    .bulb.fwd.on { background:#22c55e; box-shadow:0 0 12px #22c55e; }
+    .bulb.rev.on { background:#f59e0b; box-shadow:0 0 12px #f59e0b; }
+    .bulb.err.on { background:#ef4444; box-shadow:0 0 12px #ef4444; }
+    @media (max-width:980px){ .cade-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚡ ONLINE LAB WORKBOOK</div>
+        <h1 class="brand-title">ระบบทำแลปออนไลน์</h1>
+        <p class="brand-sub">วิชาวงจรไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น</p>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">สารบัญใบงานที่ 10</div>
+        <ul class="section-nav" id="sectionNav">
+          <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot-student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
+          <li><a href="#sec-theory"><span class="nav-dot">1</span>วัตถุประสงค์และทฤษฎี</a></li>
+          <li><a href="#sec-sim"><span class="nav-dot" id="dot-sim">2</span>จำลอง CADe_SIMU (FWD/REV)</a></li>
+          <li><a href="#sec-table"><span class="nav-dot" id="dot-table">3</span>ตารางบันทึกการทำงาน</a></li>
+          <li><a href="#sec-quiz"><span class="nav-dot" id="dot-quiz">4</span>คำถามและสรุปผล</a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top: 20px;">
+          <span>รายการใบงานในระบบ</span>
+          <span class="badge-mini">ครบ 10/10</span>
+        </div>
+        <ul class="lab-catalog">
+          <li class="lab-item"><a href="index.html" class="lab-link"><span class="lab-num">1</span><div><strong>รหัสสีตัวต้านทานและกฎของโอห์ม</strong><small>พร้อมใช้งาน • 4 การทดลอง</small></div></a></li>
+          <li class="lab-item"><a href="lab2.html" class="lab-link"><span class="lab-num">2</span><div><strong>วงจรอนุกรมและวงจรขนาน</strong><small>พร้อมใช้งาน • อนุกรม/ขนาน/ผสม</small></div></a></li>
+          <li class="lab-item"><a href="lab3.html" class="lab-link"><span class="lab-num">3</span><div><strong>กฎของเคอร์ชอฟฟ์ (KVL / KCL)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 6</small></div></a></li>
+          <li class="lab-item"><a href="lab4.html" class="lab-link"><span class="lab-num">4</span><div><strong>การแบ่งแรงดันและกระแสไฟฟ้า</strong><small>พร้อมใช้งาน • รวม Loading Effect</small></div></a></li>
+          <li class="lab-item"><a href="lab5.html" class="lab-link"><span class="lab-num">5</span><div><strong>การวัดไฟฟ้ากระแสสลับ (AC)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 2 AC</small></div></a></li>
+          <li class="lab-item"><a href="lab6.html" class="lab-link"><span class="lab-num">6</span><div><strong>วงจรเรียงกระแส (Rectifier)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 3 rec</small></div></a></li>
+          <li class="lab-item"><a href="lab7.html" class="lab-link"><span class="lab-num">7</span><div><strong>AC 1 เฟส &amp; Power Factor</strong><small>พร้อมใช้งาน • อ้างอิง LAB 8 pf</small></div></a></li>
+          <li class="lab-item"><a href="lab8.html" class="lab-link"><span class="lab-num">8</span><div><strong>หม้อแปลงไฟฟ้า (Transformer)</strong><small>พร้อมใช้งาน • อ้างอิง LAB 9 Tr</small></div></a></li>
+          <li class="lab-item"><a href="lab9.html" class="lab-link"><span class="lab-num">9</span><div><strong>ระบบไฟฟ้ากระแสสลับ 3 เฟส</strong><small>พร้อมใช้งาน • Simulation ครบชุด</small></div></a></li>
+          <li class="lab-item active"><a href="lab10.html" class="lab-link"><span class="lab-num">10</span><div><strong>ควบคุมทิศทางมอเตอร์ 3 เฟส</strong><small>พร้อมใช้งาน • CADe_SIMU Style</small></div></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveStatus"><span class="status-dot"></span><span>บันทึกอัตโนมัติในเบราว์เซอร์</span></div>
+        <div class="footer-note">Motor Control Simulator • Forward / Reverse</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
+          <div class="topbar-title">
+            <span class="course-pill">LAB 10</span>
+            <strong>ควบคุมทิศทางการหมุนมอเตอร์เหนี่ยวนำ 3 เฟส</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>ความคืบหน้า</span><strong id="progressPct">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">📊 CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">↺ รีเซ็ต</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="print-header print-only">
+          <h2>ใบงานที่ 10: การควบคุมทิศทางการหมุนมอเตอร์เหนี่ยวนำ 3 เฟส (Forward / Reverse)</h2>
+          <p>แบบจำลองคล้าย CADe_SIMU — ระบบห้องปฏิบัติการออนไลน์</p>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-text">
+            <div class="hero-eyebrow">ใบงานปฏิบัติการที่ 10 • CADe_SIMU STYLE MOTOR CONTROL LAB</div>
+            <h2>การควบคุมกลับทางหมุนมอเตอร์เหนี่ยวนำ 3 เฟส (FWD / REV)</h2>
+            <p>
+              จำลองทั้ง <strong>วงจรกำลัง (Power Circuit)</strong> และ <strong>วงจรควบคุม (Control Circuit)</strong> แบบเรียลไทม์
+              ครบทั้งหน้าสัมผัสล็อกตัวเอง (<code>Self-holding 13–14</code>), อินเตอร์ล็อกไฟฟ้า (<code>Interlock 21–22</code>),
+              และระบบป้องกันโอเวอร์โหลด (<code>FR1 95–96</code>)
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-label">สถานะมอเตอร์</span><strong id="statMotor">STOP</strong></div>
+            <div class="stat-pill"><span class="stat-label">KM1 / KM2</span><strong id="statKm">OFF / OFF</strong></div>
+            <div class="stat-pill"><span class="stat-label">บันทึกเหตุการณ์</span><strong id="statLog">0 ครั้ง</strong></div>
+          </div>
+        </section>
+
+        <!-- Section 0 -->
+        <section class="card" id="sec-student">
+          <div class="card-header">
+            <div class="section-num">0</div>
+            <div><h3>ข้อมูลผู้ทำการทดลอง</h3><p>ซิงค์อัตโนมัติกับใบงานที่ 1–9</p></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="stuName">ชื่อ - นามสกุล</label><input type="text" id="stuName" data-save="student.name" placeholder="เช่น นายสมชาย ใจดี"></div>
+            <div class="field"><label for="stuId">รหัสนักศึกษา</label><input type="text" id="stuId" data-save="student.id" placeholder="เช่น 6701234567"></div>
+            <div class="field"><label for="stuGroup">กลุ่ม / ตอนเรียน</label><input type="text" id="stuGroup" data-save="student.group" placeholder="เช่น SEC 01 / กลุ่ม 3"></div>
+            <div class="field"><label for="stuDate">วันที่ทำการทดลอง</label><input type="date" id="stuDate" data-save="student.date"></div>
+            <div class="field"><label for="stuInstructor">อาจารย์ผู้สอน</label><input type="text" id="stuInstructor" data-save="student.instructor"></div>
+            <div class="field"><label for="stuPartner">เพื่อนร่วมกลุ่ม</label><input type="text" id="stuPartner" data-save="student.partner"></div>
+          </div>
+        </section>
+
+        <!-- Section 1 -->
+        <section class="card" id="sec-theory">
+          <div class="card-header">
+            <div class="section-num">1</div>
+            <div><h3>วัตถุประสงค์และหลักการกลับทางหมุนมอเตอร์ 3 เฟส</h3><p>ความรู้พื้นฐานสำหรับการออกแบบวงจรควบคุมมอเตอร์อุตสาหกรรม</p></div>
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>🎯 วัตถุประสงค์การทดลอง</h4>
+              <ol class="clean-list">
+                <li>เข้าใจหลักการกลับทางหมุนของมอเตอร์เหนี่ยวนำ 3 เฟส (สลับสายเฟส 2 เส้น เช่น L1 ↔ L3)</li>
+                <li>เข้าใจการทำงานของวงจรล็อกตัวเอง (<code>Self-holding 13–14</code>)</li>
+                <li>เข้าใจการป้องกันการลัดวงจรด้วย <strong>Electrical Interlock (21–22 NC)</strong></li>
+                <li>เข้าใจการทำงานและการรีเซ็ต <strong>Thermal Overload Relay (FR1: 95–96)</strong></li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>🛡️ อุปกรณ์หลักในวงจร</h4>
+              <ul class="clean-list">
+                <li><strong>Q1 (MCB 3P):</strong> เบรกเกอร์ป้องกันกระแสลัดวงจรหลัก</li>
+                <li><strong>KM1 / KM2:</strong> แมกเนติกคอนแทคเตอร์เดินหน้า (FWD) และถอยหลัง (REV)</li>
+                <li><strong>FR1 (Overload Relay):</strong> ป้องกันมอเตอร์ไหม้จากกระแสเกิน (95–96 ตัดวงจรควบคุม)</li>
+                <li><strong>S0 / S1 / S2:</strong> สวิตช์กดหยุด (NC), เดินหน้า (NO), และถอยหลัง (NO)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: CADe_SIMU Simulator -->
+        <section class="card sim-card" id="sec-sim">
+          <div class="card-header">
+            <div class="section-num accent">2</div>
+            <div>
+              <h3>ห้องจำลองควบคุมมอเตอร์ 3 เฟส (คล้าย CADe_SIMU)</h3>
+              <p>กดปุ่มสั่งงานด้านล่างเพื่อดูการเปิด–ปิดหน้าสัมผัส ไฟเลี้ยงสาย และการหมุนของโรเตอร์แบบเรียลไทม์</p>
+            </div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-box-title">📝 ขั้นตอนการทดลอง (Simulation: Forward / Reverse Control)</div>
+            <ul class="step-checklist">
+              <li><label><input type="checkbox"><span>1. กด <strong>Q1 (เบรกเกอร์ ON)</strong> เพื่อจ่ายไฟ 380 V เข้าวงจรกำลังและไฟควบคุม</span></label></li>
+              <li><label><input type="checkbox"><span>2. กด <strong>S1 (FWD)</strong> สังเกต KM1 ทำงาน, Self-holding (13–14) ต่อค้าง, Interlock (21–22) เปิด และมอเตอร์หมุนขวา ↻</span></label></li>
+              <li><label><input type="checkbox"><span>3. ขณะมอเตอร์หมุนขวา ลองกด <strong>S2 (REV)</strong> — ระบบต้องป้องกันไม่ให้ KM2 ทำงานพร้อม KM1</span></label></li>
+              <li><label><input type="checkbox"><span>4. กด <strong>S0 (STOP)</strong> แล้วกด <strong>S2 (REV)</strong> เพื่อกลับทางหมุนเป็นซ้าย ↺ (สังเกตสาย L1 ↔ L3 สลับกัน)</span></label></li>
+              <li><label><input type="checkbox"><span>5. กด <strong>TEST TRIP (FR1)</strong> เพื่อจำลองโหลดเกิน สังเกตไฟแดง H3 ติด จากนั้นกด <strong>RESET FR1</strong></span></label></li>
+            </ul>
+          </div>
+
+          <!-- Operator Pushbutton Panel -->
+          <div class="op-bar no-print">
+            <button type="button" class="pb pb-cb" id="btnCB">Q1: OFF</button>
+            <button type="button" class="pb pb-stop" id="btnS0">S0 STOP</button>
+            <button type="button" class="pb pb-fwd" id="btnS1">S1 FWD ↻</button>
+            <button type="button" class="pb pb-rev" id="btnS2">S2 REV ↺</button>
+            <button type="button" class="pb pb-trip" id="btnTrip">⚡ TEST TRIP (FR1)</button>
+            <button type="button" class="pb pb-rst" id="btnResetFR">↻ RESET FR1</button>
+            <div class="lamp-row">
+              <span class="pilot"><span class="bulb fwd" id="bulbH1"></span>H1:FWD</span>
+              <span class="pilot"><span class="bulb rev" id="bulbH2"></span>H2:REV</span>
+              <span class="pilot"><span class="bulb err" id="bulbH3"></span>H3:TRIP</span>
+            </div>
+          </div>
+          <div class="interlock-msg" id="interlockMsg">กด Q1 เพื่อเริ่มจ่ายไฟเข้าวงจร</div>
+
+          <!-- Dual Side-by-Side CADe_SIMU Schematics -->
+          <div class="cade-grid">
+            <!-- Power Circuit SVG -->
+            <div class="cade-panel">
+              <div class="cade-head"><span>วงจรกำลัง (Power Circuit — 380V 3~)</span><span id="pwrBadge">OFF</span></div>
+              <svg id="pwrSvg" viewBox="0 0 380 430" aria-label="วงจรกำลังมอเตอร์ 3 เฟส">
+                <defs><pattern id="sg" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.6"/></pattern></defs>
+                <rect width="380" height="430" fill="url(#sg)"/>
+                <!-- Supply L1, L2, L3 -->
+                <text x="80" y="20" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">L1</text>
+                <text x="140" y="20" text-anchor="middle" fill="#a16207" font-size="11" font-weight="700">L2</text>
+                <text x="200" y="20" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">L3</text>
+                <g id="pwrLinesGroup"></g>
+                <!-- Q1 MCB -->
+                <rect x="62" y="54" width="156" height="32" rx="6" fill="#fff" stroke="#475569" stroke-width="2"/>
+                <text x="48" y="74" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">Q1</text>
+                <g id="pwrQ1Contacts"></g>
+                <!-- KM1 (FWD) -->
+                <rect x="62" y="138" width="156" height="40" rx="6" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+                <text x="48" y="162" text-anchor="end" font-size="11" font-weight="700" fill="#15803d">KM1</text>
+                <g id="pwrKM1Contacts"></g>
+                <!-- KM2 (REV) shifted right -->
+                <rect x="236" y="138" width="118" height="40" rx="6" fill="#fff" stroke="#d97706" stroke-width="2"/>
+                <text x="366" y="162" text-anchor="start" font-size="10.5" font-weight="700" fill="#b45309">KM2</text>
+                <g id="pwrKM2Contacts"></g>
+                <!-- Phase Swap L1 <-> L3 label -->
+                <text x="295" y="216" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">สลับเฟส L1 ↔ L3</text>
+                <!-- FR1 Thermal Overload -->
+                <rect x="62" y="246" width="156" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+                <text x="140" y="268" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">FR1 (Overload)</text>
+                <!-- Induction Motor with Spinning Rotor -->
+                <circle cx="140" cy="356" r="48" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+                <circle cx="140" cy="356" r="36" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <g id="motorRotor" transform="translate(140,356) rotate(0)">
+                  <line x1="-26" y1="0" x2="26" y2="0" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="0" y1="-26" x2="0" y2="26" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                  <circle r="7" fill="#facc15"/>
+                </g>
+                <text id="motorDirText" x="140" y="420" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">M 3~ : STOP</text>
+                <text x="80" y="302" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">U1</text>
+                <text x="140" y="302" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">V1</text>
+                <text x="200" y="302" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">W1</text>
+              </svg>
+            </div>
+
+            <!-- Control Circuit SVG -->
+            <div class="cade-panel">
+              <div class="cade-head"><span>วงจรควบคุม (Control Circuit — 220V AC)</span><span id="ctlBadge">STANDBY</span></div>
+              <svg id="ctlSvg" viewBox="0 0 430 430" aria-label="วงจรควบคุมกลับทางหมุน">
+                <rect width="430" height="430" fill="url(#sg)"/>
+                <text x="20" y="32" fill="#dc2626" font-size="11" font-weight="700">L</text>
+                <text x="20" y="406" fill="#0369a1" font-size="11" font-weight="700">N</text>
+                <line x1="34" y1="28" x2="405" y2="28" stroke="#dc2626" stroke-width="3.5"/>
+                <line x1="34" y1="402" x2="405" y2="402" stroke="#0284c7" stroke-width="3.5"/>
+                <g id="ctlDynamicGroup"></g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Truth / Log Table -->
+        <section class="card" id="sec-table">
+          <div class="card-header">
+            <div class="section-num">3</div>
+            <div class="header-flex">
+              <div><h3>ตารางบันทึกผลการทดลอง (Auto-log ตามการกดปุ่มจริง)</h3><p>ระบบบันทึกทุกเหตุการณ์จากการกดปุ่มในห้องจำลองโดยอัตโนมัติ</p></div>
+              <button type="button" class="btn btn-ghost btn-sm no-print" id="btnClearLog">ล้างตาราง</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>ลำดับ</th><th>การทำงาน / ปุ่มที่กด</th><th>Q1</th><th>KM1</th><th>KM2</th><th>H1/H2/H3</th><th>ทิศทางการหมุน</th></tr></thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Questions -->
+        <section class="card" id="sec-quiz">
+          <div class="card-header">
+            <div class="section-num">4</div>
+            <div><h3>คำถามท้ายการทดลองและสรุปผล</h3><p>ตรวจสอบความเข้าใจเรื่องวงจรควบคุมมอเตอร์ 3 เฟส</p></div>
+          </div>
+          <div class="quiz-list">
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 1:</strong> หน้าสัมผัส <strong>21–22 (NC)</strong> ของ KM1 ที่ต่ออนุกรมกับคอยล์ KM2 ทำหน้าที่อะไร?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q1" value="hold" data-save="q1"> ล็อกตัวเอง (Self-holding)</label>
+                <label><input type="radio" name="q1" value="interlock" data-save="q1"> อินเตอร์ล็อกป้องกัน KM1 &amp; KM2 ทำงานพร้อมกัน</label>
+                <label><input type="radio" name="q1" value="ol" data-save="q1"> ป้องกันกระแสเกินแทน FR1</label>
+              </div>
+              <div class="quiz-feedback" id="fb-q1"></div>
+            </div>
+            <div class="quiz-item">
+              <p class="quiz-q"><strong>คำถามที่ 2:</strong> หากต้องการกลับทิศทางการหมุนของมอเตอร์เหนี่ยวนำ 3 เฟส ต้องทำอย่างไร?</p>
+              <textarea id="q2" data-save="q2" rows="2" placeholder="อธิบายการสลับสายเฟสในวงจรกำลัง..."></textarea>
+            </div>
+            <div class="field">
+              <label for="conclusion"><strong>สรุปผลการทดลองใบงานที่ 10</strong></label>
+              <textarea id="conclusion" data-save="conclusion" rows="3" placeholder="สรุปการทำงานของวงจรกลับทางหมุนมอเตอร์ 3 เฟส..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btnCheckQuiz" style="margin-top:10px;">ตรวจคำตอบ</button>
+        </section>
+
+        <footer class="page-footer">ระบบใบงานปฏิบัติการออนไลน์ • ใบงานที่ 10: ควบคุมทิศทางการหมุนมอเตอร์เหนี่ยวนำ 3 เฟส</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+  <script src="lab10.js"></script>
+</body>
+</html>
